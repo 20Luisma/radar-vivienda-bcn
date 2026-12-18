@@ -6,6 +6,7 @@ dist/
 .env
 .env.*
 !.env.example
+!.env.deploy.example
 
 # Caché, logs y reportes de pruebas
 storage/.cache/

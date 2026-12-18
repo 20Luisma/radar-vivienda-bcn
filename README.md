@@ -32,6 +32,22 @@ Para probar en modo 100 % offline con datos de muestra deterministas:
 OFFLINE_FIXTURES=true npm start
 ```
 
+## Despliegue en VPS
+
+1. Copiar `.env.deploy.example` a `.env.deploy` (ignorado por Git) y completar `DEPLOY_HOST`, `DEPLOY_USER`, `DEPLOY_PATH` y `DEPLOY_PUBLIC_URL`.
+2. Configurar en el servidor `.env` (a partir de `.env.example`, `chmod 600 .env`) y las plantillas de `deploy/radar-vivienda-bcn.service` (`systemd`) y `deploy/nginx-radar-vivienda-bcn.conf` (Nginx + HTTPS).
+3. Simular el despliegue sin conectar al servidor:
+
+```bash
+./bin/deploy.sh --dry-run
+```
+
+4. Ejecutar el despliegue real (ejecuta `typecheck`, cobertura, `build`, `audit`, sincroniza `dist/` + `public/`, reinicia el servicio y verifica `HTTP 200` en `/api/health` y `/`):
+
+```bash
+./bin/deploy.sh
+```
+
 ## Endpoints de la API
 
 - `GET /api/health` — Estado del servicio y modo (`live` o `fixtures`).

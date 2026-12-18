@@ -32,6 +32,22 @@ To run completely offline with deterministic fixture data:
 OFFLINE_FIXTURES=true npm start
 ```
 
+## VPS Deployment
+
+1. Copy `.env.deploy.example` to `.env.deploy` (git-ignored) and fill in `DEPLOY_HOST`, `DEPLOY_USER`, `DEPLOY_PATH`, and `DEPLOY_PUBLIC_URL`.
+2. Configure `.env` on the server (from `.env.example`, `chmod 600 .env`) along with the templates in `deploy/radar-vivienda-bcn.service` (`systemd`) and `deploy/nginx-radar-vivienda-bcn.conf` (Nginx + HTTPS).
+3. Run a local dry-run without touching any remote server:
+
+```bash
+./bin/deploy.sh --dry-run
+```
+
+4. Run the real deployment (runs `typecheck`, coverage, `build`, `audit`, syncs `dist/` + `public/`, restarts the service, and checks `HTTP 200` on `/api/health` and `/`):
+
+```bash
+./bin/deploy.sh
+```
+
 ## HTTP API endpoints
 
 - `GET /api/health` — Service health and runtime mode (`live` or `fixtures`).

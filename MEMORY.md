@@ -28,10 +28,11 @@
 ## Estado Actual y Próximos Pasos
 - **Estado actual:** **MVP completo, verificado en vivo (5/5 capas `ok` en Carrer de Balmes 100), ITV 7/7 APTO (100 %)**, corriendo en `/Users/admin/Proyectos/radar-vivienda-bcn` (fuera de iCloud Drive) y publicado en GitHub.
 - **Próximos pasos:**
-  1. Preparar `bin/deploy.sh` y publicar en VPS tras aprobación explícita de Martín (HTTP 200 en `/` y `/api/health`).
+  1. Completar `.env.deploy` en local y desplegar en VPS con `./bin/deploy.sh` tras aprobación explícita de Martín (plantillas `deploy/radar-vivienda-bcn.service` y `deploy/nginx-radar-vivienda-bcn.conf` listas).
   2. Fase 2: cruzar **Catastro** (año de construcción y m² reales de la finca) + **Incasòl / Generalitat** (índice/precio medio oficial del alquiler por barrio).
   3. Valorar capa MCP (`/mcp`) reutilizando `RadiografiaService` para agentes IA.
 
 ## Historial de Sesiones
 - **2026-12-17 (Sesión 1):** Definición de producto, verificación inicial de fuentes Open Data BCN y bootstrap documental base.
-- **2026-12-18 (Sesión 2):** Implementación completa del MVP, cola secuencial + retry en `httpFetch.ts` contra HTTP 503 de Open Data BCN, migración local fuera de iCloud Drive a `/Users/admin/Proyectos/radar-vivienda-bcn`, suite de tests (`>= 92 %`), Playwright E2E (3/3), ITV **7/7 APTO**, servidor en vivo `http://127.0.0.1:4180`, commit inicial y publicación en GitHub.
+- **2026-12-18 (Sesión 2):** Implementación completa del MVP, cola secuencial + retry en `httpFetch.ts` contra HTTP 503 de Open Data BCN, migración local fuera de iCloud Drive a `/Users/admin/Proyectos/radar-vivienda-bcn`, suite de tests (`>= 92 %`), Playwright E2E (3/3), ITV **7/7 APTO**, servidor en vivo `http://127.0.0.1:4180`, fix `notranslate`/Obras, commit inicial y publicación en GitHub.
+- **2026-12-18 (Sesión 2 — Deploy VPS):** Añadidos `bin/deploy.sh` (con `--dry-run`, pre-flight, `rsync`, reinicio `systemd`/`pm2` y check HTTP 200), `.env.deploy.example`, plantillas `deploy/` (`systemd` + `nginx`) y documentación en ambos READMEs.
