@@ -24,7 +24,12 @@ test.describe('Radar Vivienda BCN E2E', () => {
     await expect(page.locator('#map .radar-pin-obra').first()).toBeVisible();
     await expect(page.locator('#map .radar-pin-bicing').first()).toBeVisible();
     await expect(page.locator('#map .radar-pin-terrace').first()).toBeVisible();
-    await expect(page.locator('#report-content article.info-card')).toHaveCount(6);
+    await expect(page.locator('#report-content article.info-card')).toHaveCount(7);
+    await expect(page.getByRole('heading', { name: 'Ficha del edificio (Catastro)' })).toBeVisible();
+    await expect(page.getByText('9828208DF2892H')).toBeVisible();
+    await expect(page.getByText('1924')).toBeVisible();
+    await expect(page.getByText('ITE obligatoria (≥ 45 años)')).toBeVisible();
+    await expect(page.getByText('Sede Electrónica del Catastro').first()).toBeVisible();
     await expect(page.getByRole('heading', { name: 'Terrazas a pie de calle (≤ 75 m)' })).toBeVisible();
     await expect(page.getByText('En ejecución')).toBeVisible();
     await expect(page.getByText('En execució')).toHaveCount(0);

@@ -11,13 +11,14 @@ Public, open-source, zero-cost web application (**no mandatory accounts, no paid
 
 ## What it analyzes for any address or map point
 
-1. **Licensed tourist apartments (HUTs):** exact count in the building (`≤ 18 m`), within `100 m`, licensed tourist beds, and neighborhood total.
-2. **Active public-space construction works:** ongoing works (`En execució` / `Aturada`) within `150 m` and `300 m`, scope, status, and estimated completion date.
-3. **Real-time air quality:** nearest official monitoring station with hourly readings for `NO₂`, `PM₁₀`, `PM₂.₅`, and `O₃`.
-4. **Live Bicing bike-sharing availability:** active stations within `250 m`, mechanical/electric bikes, and free docks.
-5. **Acoustic environment (urban noise):** day, night, Lden index, and nightlife bands from Barcelona's Strategic Noise Map.
-6. **Street terraces (`≤ 75 m`):** licensed terrace count, tables, and chairs displayed in a dedicated card.
-7. **Printable report (`@media print`):** clean browser-to-PDF export tailored for homebuyers, tenants, and real-estate advisors.
+1. **Building profile (Cadastre):** official cadastral reference linking to the Spanish Cadastre portal, year built and indicative Catalonia ITE notice (`≥ 45 years`), residential/commercial unit counts, average area, and **estimated HUT share over building residences**.
+2. **Licensed tourist apartments (HUTs):** exact count in the building (`≤ 18 m`), within `100 m`, licensed tourist beds, and neighborhood total.
+3. **Active public-space construction works:** ongoing works (`En execució` / `Aturada`) within `150 m` and `300 m`, scope, status, and estimated completion date.
+4. **Real-time air quality:** nearest official monitoring station with hourly readings for `NO₂`, `PM₁₀`, `PM₂.₅`, and `O₃`.
+5. **Live Bicing bike-sharing availability:** active stations within `250 m`, mechanical/electric bikes, and free docks.
+6. **Acoustic environment (urban noise):** day, night, Lden index, and nightlife bands from Barcelona's Strategic Noise Map.
+7. **Street terraces (`≤ 75 m`):** licensed terrace count, tables, and chairs displayed in a dedicated card.
+8. **Printable report (`@media print`):** clean browser-to-PDF export tailored for homebuyers, tenants, and real-estate advisors.
 
 ## Quick local run (Mac / Linux)
 
@@ -75,10 +76,11 @@ OFFLINE_FIXTURES=true npm start
 - [Open Data BCN — Bicing station status (GBFS)](https://opendata-ajuntament.barcelona.cat/data/ca/dataset/estat-estacions-bicing)
 - [Open Data BCN — Strategic Noise Map & terraces](https://opendata-ajuntament.barcelona.cat/data/ca/dataset/tramer-mapa-estrategic-soroll)
 - [ICGC Catalunya — Official geocoder](https://www.icgc.cat/)
+- [Spanish Cadastre (Sede Electrónica del Catastro)](https://www.sedecatastro.gob.es/)
 
 ## Data ownership & freshness disclaimer
 
-**Radar Vivienda BCN is an independent, unofficial viewer.** This application **does not create, edit, or manually update any of the records displayed**; all data is fetched automatically from public portals operated by **Barcelona City Council (Open Data BCN)**, **Bicing (GBFS)**, and **ICGC Catalunya**.
+**Radar Vivienda BCN is an independent, unofficial viewer.** This application **does not create, edit, or manually update any of the records displayed**; all data is fetched automatically from public portals operated by **Barcelona City Council (Open Data BCN)**, the **Spanish Cadastre (Sede Electrónica del Catastro)**, **Bicing (GBFS)**, and **ICGC Catalunya**.
 
 - **Freshness and accuracy:** update frequency and record accuracy depend solely on each issuing authority (for example, hourly air-quality readings versus periodic updates for HUTs, road works, street terraces, or the Strategic Noise Map).
 - **Outdated or inaccurate records:** if any discrepancy is found, correction or updating belongs exclusively to the official source linked in each report card.

@@ -206,6 +206,29 @@
   margin: 0;
 }
 
+.catastro-meta {
+  margin: 8px 0 0;
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  line-height: 1.45;
+}
+
+.catastro-link {
+  color: var(--brand-primary);
+  font-weight: 600;
+}
+
+.catastro-share-note {
+  margin: 8px 0 0;
+  padding: 7px 10px;
+  background: var(--status-red-bg);
+  border: 1px solid var(--status-red-border);
+  border-radius: var(--radius-sm);
+  color: var(--status-red-fg);
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
 .modal-backdrop {
   position: fixed;
   inset: 0;

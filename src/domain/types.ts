@@ -115,6 +115,20 @@ export interface NoiseTerracesDataset {
   terraces: TerraceRecord[];
 }
 
+export interface CatastroBuilding {
+  cadastralRef: string;
+  address: string;
+  distanceMeters: number;
+  yearBuilt: number | null;
+  builtAreaM2: number | null;
+  avgResidentialAreaM2: number | null;
+  primaryUse: string | null;
+  totalUnits: number;
+  residentialUnits: number;
+  commercialUnits: number;
+  sedeUrl: string;
+}
+
 export interface NearbyHutItem {
   license: string;
   address: string;
@@ -160,7 +174,7 @@ export interface NearbyTerraceItem {
 }
 
 export interface SourceAttribution {
-  key: 'huts' | 'obras' | 'airQuality' | 'bicing' | 'noiseTerraces';
+  key: 'huts' | 'obras' | 'airQuality' | 'bicing' | 'noiseTerraces' | 'catastro';
   status: LayerStatus;
   fetchedAt: string | null;
   publisher: string;
@@ -232,6 +246,24 @@ export interface RadiografiaResult {
     terraceTables75m: number;
     terraceChairs75m: number;
     nearbyTerraces: NearbyTerraceItem[];
+  };
+  catastro: {
+    status: LayerStatus;
+    cadastralRef: string | null;
+    address: string | null;
+    distanceMeters: number | null;
+    yearBuilt: number | null;
+    buildingAgeYears: number | null;
+    iteRequired: boolean;
+    builtAreaM2: number | null;
+    avgResidentialAreaM2: number | null;
+    primaryUse: string | null;
+    totalUnits: number;
+    residentialUnits: number;
+    commercialUnits: number;
+    hutsSharePct: number | null;
+    ageBand: 'new' | 'mid' | 'ite_required' | 'unavailable';
+    sedeUrl: string | null;
   };
   sources: SourceAttribution[];
 }

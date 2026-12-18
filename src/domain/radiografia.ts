@@ -1,3 +1,4 @@
+import { evaluateCatastro } from './catastro.js';
 import {
   evaluateAirQuality,
   evaluateBicing,
@@ -8,6 +9,7 @@ import {
 import type {
   AirQualityDataset,
   BicingStation,
+  CatastroBuilding,
   Coordinates,
   DatasetEnvelope,
   HutRecord,
@@ -26,8 +28,9 @@ export interface RadiografiaInput {
   airQuality: DatasetEnvelope<AirQualityDataset>;
   bicing: DatasetEnvelope<BicingStation[]>;
   noiseTerraces: DatasetEnvelope<NoiseTerracesDataset>;
+  catastro: DatasetEnvelope<CatastroBuilding>;
   sourceMeta: Record<
-    'huts' | 'obras' | 'airQuality' | 'bicing' | 'noiseTerraces',
+    'huts' | 'obras' | 'airQuality' | 'bicing' | 'noiseTerraces' | 'catastro',
     { publisher: string; datasetUrl: string }
   >;
 }
@@ -96,20 +99,24 @@ function buildSourceAttribution(
 
 /** Aggregates all official Barcelona datasets into a single street-level radiografia. */
 export function computeRadiografia(input: RadiografiaInput): RadiografiaResult {
+  const huts = evaluateHuts(input.point, input.huts);
+  const referenceYear = Number(input.generatedAt.slice(0, 4)) || new Date().getUTCFullYear();
   const partial: Omit<RadiografiaResult, 'summary'> = {
     query: input.point,
     generatedAt: input.generatedAt,
-    huts: evaluateHuts(input.point, input.huts),
+    huts,
     obras: evaluateObras(input.point, input.obras),
     airQuality: evaluateAirQuality(input.point, input.airQuality),
     bicing: evaluateBicing(input.point, input.bicing),
     noise: evaluateNoiseAndTerraces(input.point, input.noiseTerraces),
+    catastro: evaluateCatastro(input.catastro, huts.inBuildingCount, huts.status, referenceYear),
     sources: [
       buildSourceAttribution('huts', input.huts, input.sourceMeta.huts),
       buildSourceAttribution('obras', input.obras, input.sourceMeta.obras),
       buildSourceAttribution('airQuality', input.airQuality, input.sourceMeta.airQuality),
       buildSourceAttribution('bicing', input.bicing, input.sourceMeta.bicing),
-      buildSourceAttribution('noiseTerraces', input.noiseTerraces, input.sourceMeta.noiseTerraces)
+      buildSourceAttribution('noiseTerraces', input.noiseTerraces, input.sourceMeta.noiseTerraces),
+      buildSourceAttribution('catastro', input.catastro, input.sourceMeta.catastro)
     ]
   };
 

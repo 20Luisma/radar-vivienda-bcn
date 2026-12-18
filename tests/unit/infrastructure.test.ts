@@ -326,6 +326,30 @@ describe('infrastructure', () => {
         if (u.includes('ca298802')) return new Response(terracesCsv, { status: 200 });
         if (u.includes('2017_tramer')) return new Response(noiseCsv, { status: 200 });
         if (u.includes('geocodificador')) return new Response(JSON.stringify(icgcPayload), { status: 200 });
+        if (u.includes('Consulta_RCCOOR_Distancia')) {
+          return new Response(
+            JSON.stringify({
+              Consulta_RCCOOR_DistanciaResult: {
+                control: { cucoor: 1 },
+                coordenadas_distancias: {
+                  coordd: [{ lpcd: [{ pc: { pc1: '9828208', pc2: 'DF2892H' }, ldt: 'CL BALMES 98', dis: '0' }] }]
+                }
+              }
+            }),
+            { status: 200 }
+          );
+        }
+        if (u.includes('Consulta_DNPRC')) {
+          return new Response(
+            JSON.stringify({
+              consulta_dnprcResult: {
+                control: { cudnp: 1 },
+                lrcdnp: { rcdnp: [{ debi: { luso: 'Residencial', sfc: '120', ant: '1930' } }] }
+              }
+            }),
+            { status: 200 }
+          );
+        }
         return new Response('not found', { status: 404 });
       }
     );
@@ -334,6 +358,7 @@ describe('infrastructure', () => {
     expect((await liveProvider.getAirQuality()).status).toBe('ok');
     expect((await liveProvider.getBicing()).status).toBe('ok');
     expect((await liveProvider.getNoiseTerraces()).status).toBe('ok');
+    expect((await liveProvider.getCatastro({ lat: 41.39207, lng: 2.15916 })).status).toBe('ok');
     expect(await liveProvider.searchAddress('Balmes')).toHaveLength(1);
   });
 });
