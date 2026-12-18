@@ -1,0 +1,245 @@
+export interface Coordinates {
+  lat: number;
+  lng: number;
+}
+
+export type LayerStatus = 'ok' | 'stale' | 'unavailable';
+
+export type TrafficLight = 'green' | 'amber' | 'red' | 'neutral';
+
+export interface DatasetEnvelope<T> {
+  status: LayerStatus;
+  fetchedAt: string | null;
+  data: T | null;
+  error?: string;
+}
+
+export interface HutRecord {
+  expedient: string;
+  license: string;
+  address: string;
+  neighborhood: string;
+  district: string;
+  places: number;
+  lat: number;
+  lng: number;
+}
+
+export interface ObraRecord {
+  code: string;
+  title: string;
+  description: string;
+  type: string;
+  location: string;
+  neighborhood: string;
+  district: string;
+  status: string;
+  startDate: string | null;
+  endDate: string | null;
+  promoter: string;
+  url: string | null;
+  lat: number;
+  lng: number;
+}
+
+export interface AirStation {
+  id: number;
+  name: string;
+  address: string;
+  neighborhood: string;
+  district: string;
+  lat: number;
+  lng: number;
+}
+
+export interface AirPollutantReading {
+  code: number;
+  label: string;
+  value: number;
+  unit: string;
+  measuredAt: string;
+}
+
+export interface AirQualityStationSnapshot {
+  station: AirStation;
+  readings: {
+    no2: AirPollutantReading | null;
+    pm10: AirPollutantReading | null;
+    pm25: AirPollutantReading | null;
+    o3: AirPollutantReading | null;
+  };
+}
+
+export interface AirQualityDataset {
+  stations: AirQualityStationSnapshot[];
+}
+
+export interface BicingStation {
+  id: string;
+  name: string;
+  lat: number;
+  lng: number;
+  capacity: number;
+  bikesAvailable: number;
+  mechanicalBikes: number;
+  ebikes: number;
+  docksAvailable: number;
+  inService: boolean;
+  lastReported: string | null;
+}
+
+export interface TerraceRecord {
+  address: string;
+  neighborhood: string;
+  district: string;
+  tables: number;
+  chairs: number;
+  validity: string;
+  lat: number;
+  lng: number;
+}
+
+export interface NoiseSegment {
+  id: string;
+  lat: number;
+  lng: number;
+  day: string;
+  evening: string;
+  night: string;
+  lden: string;
+  nightlife: string;
+}
+
+export interface NoiseTerracesDataset {
+  noiseSegments: NoiseSegment[];
+  terraces: TerraceRecord[];
+}
+
+export interface NearbyHutItem {
+  license: string;
+  address: string;
+  places: number;
+  distanceMeters: number;
+  lat: number;
+  lng: number;
+}
+
+export interface NearbyObraItem {
+  code: string;
+  title: string;
+  type: string;
+  location: string;
+  status: string;
+  startDate: string | null;
+  endDate: string | null;
+  url: string | null;
+  distanceMeters: number;
+  lat: number;
+  lng: number;
+}
+
+export interface NearbyBicingItem {
+  id: string;
+  name: string;
+  bikesAvailable: number;
+  mechanicalBikes: number;
+  ebikes: number;
+  docksAvailable: number;
+  distanceMeters: number;
+  lat: number;
+  lng: number;
+}
+
+export interface NearbyTerraceItem {
+  address: string;
+  tables: number;
+  chairs: number;
+  distanceMeters: number;
+  lat: number;
+  lng: number;
+}
+
+export interface SourceAttribution {
+  key: 'huts' | 'obras' | 'airQuality' | 'bicing' | 'noiseTerraces';
+  status: LayerStatus;
+  fetchedAt: string | null;
+  publisher: string;
+  datasetUrl: string;
+  error?: string;
+}
+
+export interface RadiografiaSummary {
+  huts: TrafficLight;
+  obras: TrafficLight;
+  airQuality: TrafficLight;
+  bicing: TrafficLight;
+  noise: TrafficLight;
+}
+
+export interface RadiografiaResult {
+  query: Coordinates;
+  generatedAt: string;
+  summary: RadiografiaSummary;
+  huts: {
+    status: LayerStatus;
+    inBuildingCount: number;
+    inRadius100mCount: number;
+    totalPlaces100m: number;
+    neighborhoodName: string | null;
+    districtName: string | null;
+    neighborhoodTotalCount: number;
+    pressureLevel: 'low' | 'moderate' | 'high' | 'very_high' | 'unavailable';
+    nearest: NearbyHutItem[];
+  };
+  obras: {
+    status: LayerStatus;
+    inRadius150mCount: number;
+    inRadius300mCount: number;
+    level: 'none' | 'low' | 'high' | 'unavailable';
+    nearby: NearbyObraItem[];
+  };
+  airQuality: {
+    status: LayerStatus;
+    stationName: string | null;
+    stationDistanceMeters: number | null;
+    level: 'good' | 'moderate' | 'poor' | 'unavailable';
+    no2: AirPollutantReading | null;
+    pm10: AirPollutantReading | null;
+    pm25: AirPollutantReading | null;
+    o3: AirPollutantReading | null;
+  };
+  bicing: {
+    status: LayerStatus;
+    stationsIn250mCount: number;
+    bikesAvailable250m: number;
+    mechanicalBikes250m: number;
+    ebikes250m: number;
+    docksAvailable250m: number;
+    availabilityLevel: 'high' | 'moderate' | 'low' | 'none' | 'unavailable';
+    nearestStation: NearbyBicingItem | null;
+    nearby: NearbyBicingItem[];
+  };
+  noise: {
+    status: LayerStatus;
+    segmentDistanceMeters: number | null;
+    day: string | null;
+    evening: string | null;
+    night: string | null;
+    lden: string | null;
+    nightlife: string | null;
+    noiseLevel: 'quiet' | 'moderate' | 'noisy' | 'very_noisy' | 'unavailable';
+    terracesIn75mCount: number;
+    terraceTables75m: number;
+    terraceChairs75m: number;
+    nearbyTerraces: NearbyTerraceItem[];
+  };
+  sources: SourceAttribution[];
+}
+
+export interface SearchSuggestion {
+  label: string;
+  street: string;
+  postalCode: string | null;
+  lat: number;
+  lng: number;
+}

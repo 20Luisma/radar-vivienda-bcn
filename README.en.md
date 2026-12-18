@@ -1,0 +1,62 @@
+[Español](README.md) | [English]
+
+# Radar Vivienda BCN
+
+[![CI](https://github.com/20Luisma/radar-vivienda-bcn/actions/workflows/ci.yml/badge.svg)](https://github.com/20Luisma/radar-vivienda-bcn/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+
+Public, open-source, zero-cost web application (**no mandatory accounts, no paid API keys**) providing an **objective street-by-street urban report before renting or buying housing in Barcelona**, combining live official datasets from **Open Data BCN** (Barcelona City Council), **Bicing (GBFS)**, and **ICGC Catalunya**.
+
+## What it analyzes for any address or map point
+
+1. **Licensed tourist apartments (HUTs):** exact count in the building (`≤ 18 m`), within `100 m`, licensed tourist beds, and neighborhood total.
+2. **Active public-space construction works:** ongoing works (`En execució` / `Aturada`) within `150 m` and `300 m`, scope, status, and estimated completion date.
+3. **Real-time air quality:** nearest official monitoring station with hourly readings for `NO₂`, `PM₁₀`, `PM₂.₅`, and `O₃`.
+4. **Live Bicing bike-sharing availability:** active stations within `250 m`, mechanical/electric bikes, and free docks.
+5. **Noise levels and street terraces:** day/evening/night/Lden bands from Barcelona's Strategic Noise Map plus active street terraces within `75 m`.
+6. **Printable report (`@media print`):** clean browser-to-PDF export tailored for homebuyers, tenants, and real-estate advisors.
+
+## Quick local run (Mac / Linux)
+
+Requirements: **Node.js >= 22 LTS**.
+
+```bash
+git clone https://github.com/20Luisma/radar-vivienda-bcn.git && cd radar-vivienda-bcn && npm ci && npm run build && npm start
+```
+
+Open in your browser: `http://127.0.0.1:4180`
+
+To run completely offline with deterministic fixture data:
+
+```bash
+OFFLINE_FIXTURES=true npm start
+```
+
+## HTTP API endpoints
+
+- `GET /api/health` — Service health and runtime mode (`live` or `fixtures`).
+- `GET /api/search?q=<address>` — Address autocomplete strictly filtered to Barcelona municipality (ICGC).
+- `GET /api/radiografia?lat=<lat>&lng=<lng>` — Full JSON report across all 5 layers, traffic-light summaries, and source attribution.
+
+## Architecture & quality
+
+- **Lightweight Clean Architecture:**
+  - `src/domain/`: pure geospatial logic (Haversine, ETRS89 UTM 31N to WGS84 projection, CSV parser, report aggregation) with zero Node or network dependencies.
+  - `src/application/`: resilient parallel orchestration (`Promise.allSettled`).
+  - `src/infrastructure/`: official dataset clients with `AbortSignal.timeout`, per-host request queuing + retry on `429/502/503/504`, atomic disk caching (`storage/.cache/`), graceful degradation (`stale` / `unavailable`), and fail-safe JSONL `ErrorLogger`.
+  - `src/interfaces/http/`: native `node:http` server, HTTP security headers (CSP, `nosniff`, `SAMEORIGIN`, `Referrer-Policy`), IP rate limiting, and strict coordinate validation.
+  - `public/`: bilingual UI (**Català / Español**), **Leaflet + OpenStreetMap**, WCAG 2.1 AA compliance, and `@media print` styling.
+- **Verification:** `npm run typecheck`, `npm run test:coverage` (`>= 75 %`), `npm run test:e2e` (Playwright), and `npm run audit:deps` (0 vulnerabilities).
+
+## Official data sources
+
+- [Open Data BCN — Tourist housing (HUTs)](https://opendata-ajuntament.barcelona.cat/data/ca/dataset/habitatges-us-turistic)
+- [Open Data BCN — Road works in public space](https://opendata-ajuntament.barcelona.cat/data/ca/dataset/obres)
+- [Open Data BCN — Air quality stations & hourly detail](https://opendata-ajuntament.barcelona.cat/data/ca/dataset/qualitat-aire-detall-bcn)
+- [Open Data BCN — Bicing station status (GBFS)](https://opendata-ajuntament.barcelona.cat/data/ca/dataset/estat-estacions-bicing)
+- [Open Data BCN — Strategic Noise Map & terraces](https://opendata-ajuntament.barcelona.cat/data/ca/dataset/tramer-mapa-estrategic-soroll)
+- [ICGC Catalunya — Official geocoder](https://www.icgc.cat/)
+
+## License
+
+MIT · Open-source project by **CREAWEBES**.

@@ -1,0 +1,19 @@
+# Dependencias y builds
+node_modules
+dist/
+
+# Entorno y secretos
+.env
+.env.*
+!.env.example
+
+# Caché, logs y reportes de pruebas
+storage/.cache/
+storage/logs/
+coverage/
+playwright-report/
+test-results/
+
+# Sistema operativo
+.DS_Store
+Thumbs.db

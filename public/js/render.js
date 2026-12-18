@@ -1,0 +1,237 @@
+import { DICTIONARIES, t } from './i18n.js';
+
+function el(tag, className, text) {
+  const node = document.createElement(tag);
+  if (className) {
+    node.className = className;
+  }
+  if (text !== undefined && text !== null) {
+    node.textContent = String(text);
+  }
+  return node;
+}
+
+function createMetric(value, label) {
+  const box = el('div', 'metric-box');
+  box.appendChild(el('span', 'metric-value', value));
+  box.appendChild(el('span', 'metric-label', label));
+  return box;
+}
+
+function createCard(title, badgeText, lightClass) {
+  const card = el('article', 'info-card');
+  const head = el('div', 'card-head');
+  head.appendChild(el('h3', '', title));
+  head.appendChild(el('span', `badge light-${lightClass}`, badgeText));
+  card.appendChild(head);
+  return card;
+}
+
+function appendLayerNotice(card, status, lang) {
+  if (status === 'unavailable') {
+    card.appendChild(el('p', 'card-source-note', t(lang, 'unavailableNotice')));
+  } else if (status === 'stale') {
+    card.appendChild(el('p', 'card-source-note', t(lang, 'staleNotice')));
+  }
+}
+
+function appendSourceFooter(card, source, lang) {
+  const timeText = source.fetchedAt ? source.fetchedAt.slice(0, 16).replace('T', ' ') : '—';
+  const badge = DICTIONARIES[lang].statusBadges[source.status] || source.status;
+  card.appendChild(
+    el('p', 'card-source-note', `${t(lang, 'sourceLabel')}: ${source.publisher} · ${badge} (${timeText})`)
+  );
+}
+
+function renderSummaryStrip(data, lang) {
+  const strip = el('div', 'summary-strip');
+  const items = [
+    [t(lang, 'summaryHuts'), `${data.huts.inRadius100mCount}`, data.summary.huts],
+    [t(lang, 'summaryObras'), `${data.obras.inRadius300mCount}`, data.summary.obras],
+    [t(lang, 'summaryAir'), DICTIONARIES[lang].levels[data.airQuality.level], data.summary.airQuality],
+    [t(lang, 'summaryBicing'), `${data.bicing.bikesAvailable250m}`, data.summary.bicing],
+    [t(lang, 'summaryNoise'), data.noise.night || DICTIONARIES[lang].levels[data.noise.noiseLevel], data.summary.noise]
+  ];
+  for (const [label, value, light] of items) {
+    const pill = el('div', `summary-pill light-${light}`);
+    pill.appendChild(el('strong', '', label));
+    pill.appendChild(el('span', '', value));
+    strip.appendChild(pill);
+  }
+  return strip;
+}
+
+function renderHutsCard(data, source, lang) {
+  const levelLabel = DICTIONARIES[lang].levels[data.huts.pressureLevel] || data.huts.pressureLevel;
+  const card = createCard(t(lang, 'cardHutsTitle'), levelLabel, data.summary.huts);
+  const metrics = el('div', 'metrics-row');
+  metrics.appendChild(createMetric(data.huts.inBuildingCount, t(lang, 'inBuilding')));
+  metrics.appendChild(createMetric(data.huts.inRadius100mCount, t(lang, 'in100m')));
+  metrics.appendChild(createMetric(data.huts.totalPlaces100m, t(lang, 'places100m')));
+  if (data.huts.neighborhoodName) {
+    metrics.appendChild(createMetric(data.huts.neighborhoodTotalCount, `${t(lang, 'barrioTotal')} (${data.huts.neighborhoodName})`));
+  }
+  card.appendChild(metrics);
+
+  if (data.huts.nearest.length > 0) {
+    const list = el('ul', 'detail-list');
+    for (const item of data.huts.nearest.slice(0, 4)) {
+      list.appendChild(el('li', '', `${item.address} · ${item.license} · ${item.places} pl. (${item.distanceMeters} m)`));
+    }
+    card.appendChild(list);
+  } else if (data.huts.status !== 'unavailable') {
+    card.appendChild(el('p', 'card-source-note', t(lang, 'noNearbyItems')));
+  }
+  appendLayerNotice(card, data.huts.status, lang);
+  appendSourceFooter(card, source, lang);
+  return card;
+}
+
+function renderObrasCard(data, source, lang) {
+  const levelLabel = DICTIONARIES[lang].obrasLevels[data.obras.level] || data.obras.level;
+  const card = createCard(t(lang, 'cardObrasTitle'), levelLabel, data.summary.obras);
+  const metrics = el('div', 'metrics-row');
+  metrics.appendChild(createMetric(data.obras.inRadius150mCount, t(lang, 'in150m')));
+  metrics.appendChild(createMetric(data.obras.inRadius300mCount, t(lang, 'in300m')));
+  card.appendChild(metrics);
+
+  if (data.obras.nearby.length > 0) {
+    const list = el('ul', 'detail-list');
+    for (const item of data.obras.nearby.slice(0, 4)) {
+      const endText = item.endDate ? ` · ${item.endDate}` : '';
+      list.appendChild(el('li', '', `${item.title} (${item.status}${endText}) — ${item.distanceMeters} m`));
+    }
+    card.appendChild(list);
+  } else if (data.obras.status !== 'unavailable') {
+    card.appendChild(el('p', 'card-source-note', t(lang, 'noNearbyItems')));
+  }
+  appendLayerNotice(card, data.obras.status, lang);
+  appendSourceFooter(card, source, lang);
+  return card;
+}
+
+function renderAirCard(data, source, lang) {
+  const levelLabel = DICTIONARIES[lang].levels[data.airQuality.level] || data.airQuality.level;
+  const card = createCard(t(lang, 'cardAirTitle'), levelLabel, data.summary.airQuality);
+  if (data.airQuality.stationName) {
+    card.appendChild(
+      el('p', 'card-source-note', `${t(lang, 'stationLabel')}: ${data.airQuality.stationName} (${data.airQuality.stationDistanceMeters} m)`)
+    );
+  }
+  const metrics = el('div', 'metrics-row');
+  const pollutants = [data.airQuality.no2, data.airQuality.pm10, data.airQuality.pm25, data.airQuality.o3];
+  for (const p of pollutants) {
+    if (p) {
+      metrics.appendChild(createMetric(`${p.value} ${p.unit}`, `${p.label} (${p.measuredAt})`));
+    }
+  }
+  if (metrics.childElementCount > 0) {
+    card.appendChild(metrics);
+  }
+  appendLayerNotice(card, data.airQuality.status, lang);
+  appendSourceFooter(card, source, lang);
+  return card;
+}
+
+function renderBicingCard(data, source, lang) {
+  const levelLabel = `${data.bicing.bikesAvailable250m} ${t(lang, 'bikes250m').toLowerCase()}`;
+  const card = createCard(t(lang, 'cardBicingTitle'), levelLabel, data.summary.bicing);
+  const metrics = el('div', 'metrics-row');
+  metrics.appendChild(createMetric(data.bicing.bikesAvailable250m, t(lang, 'bikes250m')));
+  metrics.appendChild(createMetric(data.bicing.ebikes250m, t(lang, 'ebikes250m')));
+  metrics.appendChild(createMetric(data.bicing.docksAvailable250m, t(lang, 'docks250m')));
+  card.appendChild(metrics);
+
+  if (data.bicing.nearby.length > 0) {
+    const list = el('ul', 'detail-list');
+    for (const st of data.bicing.nearby.slice(0, 4)) {
+      list.appendChild(
+        el('li', '', `${st.name} — ${st.bikesAvailable} bicis (${st.ebikes} elèct.) · ${st.docksAvailable} anc. (${st.distanceMeters} m)`)
+      );
+    }
+    card.appendChild(list);
+  } else if (data.bicing.nearestStation) {
+    const st = data.bicing.nearestStation;
+    card.appendChild(el('p', 'card-source-note', `${t(lang, 'stationLabel')}: ${st.name} (${st.distanceMeters} m)`));
+  }
+  appendLayerNotice(card, data.bicing.status, lang);
+  appendSourceFooter(card, source, lang);
+  return card;
+}
+
+function renderNoiseCard(data, source, lang) {
+  const levelLabel = DICTIONARIES[lang].levels[data.noise.noiseLevel] || data.noise.noiseLevel;
+  const card = createCard(t(lang, 'cardNoiseTitle'), levelLabel, data.summary.noise);
+  const metrics = el('div', 'metrics-row');
+  metrics.appendChild(createMetric(data.noise.day || '—', t(lang, 'dayNoise')));
+  metrics.appendChild(createMetric(data.noise.night || '—', t(lang, 'nightNoise')));
+  metrics.appendChild(createMetric(data.noise.lden || '—', t(lang, 'ldenNoise')));
+  metrics.appendChild(createMetric(data.noise.terracesIn75mCount, t(lang, 'terraces75m')));
+  metrics.appendChild(
+    createMetric(`${data.noise.terraceTables75m} / ${data.noise.terraceChairs75m}`, t(lang, 'tablesChairs'))
+  );
+  card.appendChild(metrics);
+
+  if (data.noise.nearbyTerraces.length > 0) {
+    const list = el('ul', 'detail-list');
+    for (const item of data.noise.nearbyTerraces.slice(0, 3)) {
+      list.appendChild(el('li', '', `${item.address} (${item.tables} / ${item.chairs}) — ${item.distanceMeters} m`));
+    }
+    card.appendChild(list);
+  }
+  appendLayerNotice(card, data.noise.status, lang);
+  appendSourceFooter(card, source, lang);
+  return card;
+}
+
+export function renderRadiografia(container, printHeader, data, addressLabel, lang) {
+  container.replaceChildren();
+  printHeader.replaceChildren();
+
+  const titleText = addressLabel || `${t(lang, 'reportHeading')} · ${data.query.lat.toFixed(5)}, ${data.query.lng.toFixed(5)}`;
+  const printTitle = el('p', 'print-title', titleText);
+  const printSub = el('p', '', `${t(lang, 'printHeaderSub')} · ${data.generatedAt.slice(0, 16).replace('T', ' ')}`);
+  printHeader.appendChild(printTitle);
+  printHeader.appendChild(printSub);
+  printHeader.hidden = false;
+
+  const headerCard = el('div', 'report-header-card');
+  headerCard.appendChild(el('h2', 'report-header-title', titleText));
+  headerCard.appendChild(
+    el(
+      'p',
+      'report-header-coords',
+      `${t(lang, 'coordsLabel')}: ${data.query.lat.toFixed(5)}, ${data.query.lng.toFixed(5)} · ${t(lang, 'generatedLabel')}: ${data.generatedAt.slice(0, 16).replace('T', ' ')}`
+    )
+  );
+  container.appendChild(headerCard);
+  container.appendChild(renderSummaryStrip(data, lang));
+
+  const sourceByKey = Object.fromEntries(data.sources.map((s) => [s.key, s]));
+  const grid = el('div', 'cards-grid');
+  grid.appendChild(renderHutsCard(data, sourceByKey.huts, lang));
+  grid.appendChild(renderObrasCard(data, sourceByKey.obras, lang));
+  grid.appendChild(renderAirCard(data, sourceByKey.airQuality, lang));
+  grid.appendChild(renderBicingCard(data, sourceByKey.bicing, lang));
+  grid.appendChild(renderNoiseCard(data, sourceByKey.noiseTerraces, lang));
+  container.appendChild(grid);
+}
+
+export function renderSourcesModalBody(container, lang, lastData) {
+  container.replaceChildren();
+  container.appendChild(el('p', '', t(lang, 'modalIntro')));
+  if (lastData?.sources) {
+    const list = el('ul', 'detail-list');
+    for (const src of lastData.sources) {
+      const li = el('li');
+      const link = el('a', '', src.publisher);
+      link.href = src.datasetUrl;
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+      li.appendChild(link);
+      li.appendChild(document.createTextNode(` — ${DICTIONARIES[lang].statusBadges[src.status] || src.status}`));
+      list.appendChild(li);
+    }
+    container.appendChild(list);
+  }
+}

@@ -1,0 +1,47 @@
+.topbar,
+.presets-bar,
+.map-section,
+.site-footer,
+.modal-backdrop,
+.skip-link {
+  display: none !important;
+}
+
+body {
+  background: #ffffff;
+  color: #0f172a;
+}
+
+.workspace {
+  display: block;
+}
+
+.report-panel {
+  max-height: none;
+  overflow: visible;
+  padding: 0;
+}
+
+.print-only-header {
+  display: block !important;
+  border-bottom: 2px solid #0b4f6c;
+  padding-bottom: 10px;
+  margin-bottom: 14px;
+}
+
+.print-title {
+  margin: 0 0 4px;
+  font-size: 1.4rem;
+  font-weight: 700;
+}
+
+.info-card,
+.report-header-card {
+  box-shadow: none;
+  break-inside: avoid;
+  border-color: #cbd5e1;
+}
+
+.cards-grid {
+  grid-template-columns: 1fr 1fr;
+}

@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="ca">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="google" content="notranslate" />
+    <title>Radar Vivienda BCN — Radiografia urbana abans de llogar o comprar</title>
+    <meta
+      name="description"
+      content="Radiografia objectiva carrer a carrer abans de llogar o comprar habitatge a Barcelona amb dades oficials d'Open Data BCN."
+    />
+    <link rel="stylesheet" href="/vendor/leaflet/leaflet.css" />
+    <link rel="stylesheet" href="/css/tokens.css" />
+    <link rel="stylesheet" href="/css/styles.css" />
+    <link rel="stylesheet" href="/css/components.css" />
+    <link rel="stylesheet" href="/css/print.css" media="print" />
+  </head>
+  <body>
+    <a class="skip-link" href="#report-panel" data-i18n="skipToReport">Saltar a la radiografia</a>
+
+    <header class="topbar" role="banner">
+      <div class="topbar-brand">
+        <span class="brand-badge" translate="no" aria-hidden="true">BCN</span>
+        <div>
+          <h1 class="brand-title" data-i18n="appTitle">Radar Vivienda BCN</h1>
+          <p class="brand-subtitle" data-i18n="appSubtitle">
+            Radiografia oficial carrer a carrer abans de llogar o comprar a Barcelona
+          </p>
+        </div>
+      </div>
+
+      <form class="search-form" id="search-form" role="search" autocomplete="off">
+        <label class="sr-only" for="address-search" data-i18n="searchLabel">
+          Cerca una adreça de Barcelona
+        </label>
+        <div class="search-box">
+          <input
+            id="address-search"
+            name="q"
+            type="search"
+            role="combobox"
+            aria-autocomplete="list"
+            aria-expanded="false"
+            aria-controls="search-suggestions"
+            aria-activedescendant=""
+            placeholder="Ex: Carrer de Balmes 100, Barcelona"
+            data-i18n-placeholder="searchPlaceholder"
+          />
+          <button type="submit" class="btn btn-primary" id="btn-search" data-i18n="searchButton">
+            Analitzar
+          </button>
+          <ul
+            id="search-suggestions"
+            class="suggestions-list"
+            role="listbox"
+            aria-label="Suggeriments d'adreces"
+            hidden
+          ></ul>
+        </div>
+      </form>
+
+      <div class="topbar-actions">
+        <button
+          type="button"
+          class="btn btn-ghost"
+          id="btn-geolocate"
+          data-i18n="geolocateBtn"
+        >
+          La meva ubicació
+        </button>
+
+        <div class="lang-switch" translate="no" role="group" aria-label="Idioma">
+          <button
+            type="button"
+            class="lang-btn"
+            id="lang-ca"
+            data-lang="ca"
+            aria-pressed="true"
+          >
+            CA
+          </button>
+          <button
+            type="button"
+            class="lang-btn"
+            id="lang-es"
+            data-lang="es"
+            aria-pressed="false"
+          >
+            ES
+          </button>
+        </div>
+
+        <button type="button" class="btn btn-secondary" id="btn-sources" data-i18n="sourcesBtn">
+          Fonts i metodologia
+        </button>
+
+        <button type="button" class="btn btn-accent" id="btn-print" data-i18n="printBtn">
+          Exportar / Imprimir PDF
+        </button>
+      </div>
+    </header>
+
+    <nav class="presets-bar" translate="no" aria-label="Punts de mostra ràpida">
+      <span class="presets-label" data-i18n="presetsLabel">Prova ràpida:</span>
+      <button
+        type="button"
+        class="preset-chip"
+        data-preset="eixample"
+        data-lat="41.39207"
+        data-lng="2.15916"
+        data-label="Carrer de Balmes 100 (Eixample)"
+      >
+        Eixample · Balmes 100
+      </button>
+      <button
+        type="button"
+        class="preset-chip"
+        data-preset="raval"
+        data-lat="41.3789"
+        data-lng="2.1704"
+        data-label="Carrer de Sant Pau 42 (el Raval)"
+      >
+        Ciutat Vella · Raval
+      </button>
+      <button
+        type="button"
+        class="preset-chip"
+        data-preset="gracia"
+        data-lat="41.4036"
+        data-lng="2.1559"
+        data-label="Plaça del Diamant 1 (Gràcia)"
+      >
+        Gràcia · Pl. Diamant
+      </button>
+      <button
+        type="button"
+        class="preset-chip"
+        data-preset="poblenou"
+        data-lat="41.4015"
+        data-lng="2.2016"
+        data-label="Rambla del Poblenou 68 (Poblenou)"
+      >
+        Sant Martí · Poblenou
+      </button>
+    </nav>
+
+    <main class="workspace" id="main-workspace">
+      <section class="map-section" aria-label="Mapa interactiu de Barcelona">
+        <div
+          id="map"
+          class="map-canvas"
+          role="region"
+          aria-label="Mapa interactiu de Barcelona. Fes clic en un punt per obtenir la radiografia."
+        ></div>
+        <div class="map-hint" id="map-hint" data-i18n="mapHint">
+          Fes clic a qualsevol punt de Barcelona o cerca una adreça per veure la radiografia completa.
+        </div>
+      </section>
+
+      <section
+        id="report-panel"
+        class="report-panel"
+        aria-live="polite"
+        aria-busy="false"
+        tabindex="-1"
+      >
+        <div id="print-header" class="print-only-header" hidden></div>
+
+        <div id="empty-state" class="empty-state">
+          <h2 data-i18n="emptyTitle">Radiografia abans de signar</h2>
+          <p data-i18n="emptyBody">
+            Selecciona una adreça al cercador, tria un barri de mostra o fes clic directament sobre el mapa per consultar dades oficials en temps real sobre habitatges turístics, obres actives, qualitat de l'aire, Bicing i soroll.
+          </p>
+          <ul class="empty-pillars">
+            <li data-i18n="pillarHuts">Pisos turístics legals (HUTs) a l'edifici i a 100 m</li>
+            <li data-i18n="pillarObras">Obres actives a 150 m i 300 m amb data prevista de fi</li>
+            <li data-i18n="pillarAir">Qualitat de l'aire oficial (NO₂, PM₁₀, PM₂.₅ i O₃)</li>
+            <li data-i18n="pillarBicing">Estacions Bicing en un radi de 250 m</li>
+            <li data-i18n="pillarNoise">Mapa estratègic de soroll i terrasses en 75 m</li>
+          </ul>
+        </div>
+
+        <div id="loading-state" class="loading-state" hidden>
+          <div class="spinner" aria-hidden="true"></div>
+          <p data-i18n="loadingText">Creuant datasets oficials d'Open Data BCN...</p>
+        </div>
+
+        <div id="error-state" class="error-state" role="alert" hidden></div>
+
+        <div id="report-content" class="report-content" hidden></div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>
+        <span data-i18n="footerData">Dades oficials:</span>
+        <a
+          href="https://opendata-ajuntament.barcelona.cat/"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Open Data BCN — Ajuntament de Barcelona
+        </a>
+        ·
+        <a href="https://www.icgc.cat/" target="_blank" rel="noopener noreferrer">ICGC Catalunya</a>
+        ·
+        <span class="footer-credit" data-i18n="footerCredit">
+          Projecte obert i gratuït per CREAWEBES
+        </span>
+      </p>
+    </footer>
+
+    <div
+      id="sources-modal"
+      class="modal-backdrop"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="sources-modal-title"
+      hidden
+    >
+      <div class="modal-card">
+        <div class="modal-header">
+          <h2 id="sources-modal-title" data-i18n="modalTitle">Fonts oficials i metodologia</h2>
+          <button
+            type="button"
+            class="btn btn-ghost"
+            id="btn-close-modal"
+            aria-label="Tancar modal"
+            data-i18n="closeBtn"
+          >
+            Tancar
+          </button>
+        </div>
+        <div class="modal-body" id="sources-modal-body"></div>
+      </div>
+    </div>
+
+    <script src="/vendor/leaflet/leaflet.js"></script>
+    <script type="module" src="/js/app.js"></script>
+  </body>
+</html>

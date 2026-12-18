@@ -1,0 +1,62 @@
+[Español] | [English](README.en.md)
+
+# Radar Vivienda BCN
+
+[![CI](https://github.com/20Luisma/radar-vivienda-bcn/actions/workflows/ci.yml/badge.svg)](https://github.com/20Luisma/radar-vivienda-bcn/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+
+Aplicación web pública, open-source y gratuita (**0 cuentas obligatorias, 0 claves de API de pago**) que genera una **radiografía objetiva calle por calle antes de alquilar o comprar vivienda en Barcelona**, cruzando en tiempo real datos oficiales de **Open Data BCN** (Ayuntamiento de Barcelona), **Bicing (GBFS)** e **ICGC Catalunya**.
+
+## Qué analiza por dirección o punto del mapa
+
+1. **Viviendas de uso turístico legales (HUTs):** número exacto en la finca (`≤ 18 m`), en un radio de `100 m`, plazas turísticas autorizadas y total en el barrio.
+2. **Obras activas en la vía pública:** intervenciones vigentes (`En execució` / `Aturada`) a `150 m` y `300 m`, motivo, estado y fecha estimada de finalización.
+3. **Calidad del aire en tiempo real:** estación oficial más cercana con lecturas horarias de `NO₂`, `PM₁₀`, `PM₂.₅` y `O₃`.
+4. **Movilidad Bicing en tiempo real:** estaciones activas en un radio de `250 m`, bicicletas mecánicas/eléctricas y anclajes libres.
+5. **Entorno acústico y terrazas:** nivel día/noche/Lden del mapa estratégico de ruido urbano y terrazas vigentes en un radio de `75 m`.
+6. **Informe imprimible (`@media print`):** exportación limpia a PDF directamente desde el navegador para compradores, inquilinos y profesionales inmobiliarios.
+
+## Ejecución rápida en local (Mac / Linux)
+
+Requisitos: **Node.js >= 22 LTS**.
+
+```bash
+git clone https://github.com/20Luisma/radar-vivienda-bcn.git && cd radar-vivienda-bcn && npm ci && npm run build && npm start
+```
+
+Abrir en el navegador: `http://127.0.0.1:4180`
+
+Para probar en modo 100 % offline con datos de muestra deterministas:
+
+```bash
+OFFLINE_FIXTURES=true npm start
+```
+
+## Endpoints de la API
+
+- `GET /api/health` — Estado del servicio y modo (`live` o `fixtures`).
+- `GET /api/search?q=<dirección>` — Autocompletado geocodificado filtrado estrictamente al término municipal de Barcelona (ICGC).
+- `GET /api/radiografia?lat=<lat>&lng=<lng>` — Radiografía JSON completa con las 5 capas, semáforos y trazabilidad de fuentes.
+
+## Arquitectura y calidad
+
+- **Clean Architecture ligera:**
+  - `src/domain/`: cálculos geoespaciales puros (Haversine, conversión ETRS89 UTM 31N a WGS84, parser CSV y agregación de radiografía) sin dependencias de Node ni red.
+  - `src/application/`: orquestación paralela resiliente (`Promise.allSettled`).
+  - `src/infrastructure/`: clientes oficiales con `AbortSignal.timeout`, cola secuencial por host + reintento ante `429/502/503/504`, caché atómica en disco (`storage/.cache/`), degradación honesta (`stale` / `unavailable`) y `ErrorLogger` fail-safe en JSONL.
+  - `src/interfaces/http/`: servidor `node:http` nativo, cabeceras de seguridad (CSP, `nosniff`, `SAMEORIGIN`, `Referrer-Policy`), rate limiting por IP y validación de coordenadas.
+  - `public/`: interfaz bilingüe (**Català / Español**), **Leaflet + OpenStreetMap**, WCAG 2.1 AA y estilos `@media print`.
+- **Verificación:** `npm run typecheck`, `npm run test:coverage` (`>= 75 %`), `npm run test:e2e` (Playwright) y `npm run audit:deps` (0 vulnerabilidades).
+
+## Fuentes de datos oficiales
+
+- [Open Data BCN — Habitatges d'ús turístic](https://opendata-ajuntament.barcelona.cat/data/ca/dataset/habitatges-us-turistic)
+- [Open Data BCN — Obres a l'espai públic](https://opendata-ajuntament.barcelona.cat/data/ca/dataset/obres)
+- [Open Data BCN — Qualitat de l'aire (detall i estacions)](https://opendata-ajuntament.barcelona.cat/data/ca/dataset/qualitat-aire-detall-bcn)
+- [Open Data BCN — Estat d'estacions Bicing (GBFS)](https://opendata-ajuntament.barcelona.cat/data/ca/dataset/estat-estacions-bicing)
+- [Open Data BCN — Mapa estratègic de soroll i terrasses](https://opendata-ajuntament.barcelona.cat/data/ca/dataset/tramer-mapa-estrategic-soroll)
+- [ICGC Catalunya — Geocodificador oficial](https://www.icgc.cat/)
+
+## Licencia
+
+MIT · Proyecto abierto impulsado por **CREAWEBES**.

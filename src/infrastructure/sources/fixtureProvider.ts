@@ -1,0 +1,204 @@
+import type {
+  AirQualityDataset,
+  BicingStation,
+  DatasetEnvelope,
+  HutRecord,
+  NoiseTerracesDataset,
+  ObraRecord,
+  SearchSuggestion
+} from '../../domain/types.js';
+import type { DataProvider } from './liveProvider.js';
+
+const FIXED_TIME = '2026-12-18T18:00:00.000Z';
+
+const FIXTURE_HUTS: HutRecord[] = [
+  {
+    expedient: '02-2019-0011',
+    license: 'HUTB-004120',
+    address: 'Carrer de Balmes, 100',
+    neighborhood: "l'Antiga Esquerra de l'Eixample",
+    district: 'EIXAMPLE',
+    places: 4,
+    lat: 41.39207,
+    lng: 2.15916
+  },
+  {
+    expedient: '02-2018-0412',
+    license: 'HUTB-004882',
+    address: 'Carrer de Provença, 214',
+    neighborhood: "l'Antiga Esquerra de l'Eixample",
+    district: 'EIXAMPLE',
+    places: 6,
+    lat: 41.39245,
+    lng: 2.15892
+  },
+  {
+    expedient: '02-2020-0220',
+    license: 'HUTB-009102',
+    address: 'Rambla de Catalunya, 88',
+    neighborhood: "la Dreta de l'Eixample",
+    district: 'EIXAMPLE',
+    places: 5,
+    lat: 41.39175,
+    lng: 2.1601
+  },
+  {
+    expedient: '01-2015-0101',
+    license: 'HUTB-001111',
+    address: 'Carrer de Sant Pau, 42',
+    neighborhood: 'el Raval',
+    district: 'CIUTAT VELLA',
+    places: 4,
+    lat: 41.3789,
+    lng: 2.1704
+  }
+];
+
+const FIXTURE_OBRAS: ObraRecord[] = [
+  {
+    code: '02-2026G0012',
+    title: 'Reurbanització vorera Carrer de Provença',
+    description: 'Ampliació de vorera i renovació de clavegueram.',
+    type: 'Urbanització',
+    location: 'C. Provença amb C. Balmes',
+    neighborhood: "l'Antiga Esquerra de l'Eixample",
+    district: 'Eixample',
+    status: 'En execució',
+    startDate: '2026-09-01',
+    endDate: '2027-03-15',
+    promoter: 'BIMSA',
+    url: 'https://opendata-ajuntament.barcelona.cat/',
+    lat: 41.3925,
+    lng: 2.1587
+  }
+];
+
+const FIXTURE_AIR: AirQualityDataset = {
+  stations: [
+    {
+      station: {
+        id: 43,
+        name: 'Barcelona - Eixample',
+        address: 'Av. Roma - Comte dUrgell',
+        neighborhood: "l'Antiga Esquerra de l'Eixample",
+        district: 'Eixample',
+        lat: 41.3853,
+        lng: 2.1538
+      },
+      readings: {
+        no2: { code: 8, label: 'NO₂', value: 29.4, unit: 'µg/m³', measuredAt: '2026-12-18 18:00' },
+        pm10: { code: 10, label: 'PM₁₀', value: 21.0, unit: 'µg/m³', measuredAt: '2026-12-18 18:00' },
+        pm25: { code: 9, label: 'PM₂.₅', value: 11.2, unit: 'µg/m³', measuredAt: '2026-12-18 18:00' },
+        o3: { code: 14, label: 'O₃', value: 44.5, unit: 'µg/m³', measuredAt: '2026-12-18 18:00' }
+      }
+    }
+  ]
+};
+
+const FIXTURE_BICING: BicingStation[] = [
+  {
+    id: '101',
+    name: 'C. BALMES, 108',
+    lat: 41.3926,
+    lng: 2.1585,
+    capacity: 28,
+    bikesAvailable: 12,
+    mechanicalBikes: 7,
+    ebikes: 5,
+    docksAvailable: 16,
+    inService: true,
+    lastReported: FIXED_TIME
+  },
+  {
+    id: '102',
+    name: 'C. VALÈNCIA, 211',
+    lat: 41.3909,
+    lng: 2.1597,
+    capacity: 22,
+    bikesAvailable: 5,
+    mechanicalBikes: 3,
+    ebikes: 2,
+    docksAvailable: 17,
+    inService: true,
+    lastReported: FIXED_TIME
+  }
+];
+
+const FIXTURE_NOISE_TERRACES: NoiseTerracesDataset = {
+  noiseSegments: [
+    {
+      id: 'T00100A',
+      lat: 41.3921,
+      lng: 2.1592,
+      day: '65 - 70 dB(A)',
+      evening: '60 - 65 dB(A)',
+      night: '55 - 60 dB(A)',
+      lden: '65 - 70 dB(A)',
+      nightlife: '< 40 dB(A)'
+    }
+  ],
+  terraces: [
+    {
+      address: 'C. BALMES, 96',
+      neighborhood: "l'Antiga Esquerra de l'Eixample",
+      district: 'Eixample',
+      tables: 6,
+      chairs: 24,
+      validity: 'Anual',
+      lat: 41.3919,
+      lng: 2.1594
+    }
+  ]
+};
+
+const FIXTURE_SUGGESTIONS: SearchSuggestion[] = [
+  {
+    label: 'Carrer de Balmes 98-100, Barcelona',
+    street: 'Carrer de Balmes 100',
+    postalCode: '08008',
+    lat: 41.39207,
+    lng: 2.15916
+  },
+  {
+    label: 'Carrer de Sant Pau 42, Barcelona',
+    street: 'Carrer de Sant Pau 42',
+    postalCode: '08001',
+    lat: 41.3789,
+    lng: 2.1704
+  },
+  {
+    label: 'Plaça del Diamant 1, Barcelona',
+    street: 'Plaça del Diamant 1',
+    postalCode: '08012',
+    lat: 41.4036,
+    lng: 2.1559
+  }
+];
+
+/** Deterministic offline fixture provider used in E2E and isolated verification runs. */
+export class FixtureDataProvider implements DataProvider {
+  async getHuts(): Promise<DatasetEnvelope<HutRecord[]>> {
+    return { status: 'ok', fetchedAt: FIXED_TIME, data: FIXTURE_HUTS };
+  }
+
+  async getObras(): Promise<DatasetEnvelope<ObraRecord[]>> {
+    return { status: 'ok', fetchedAt: FIXED_TIME, data: FIXTURE_OBRAS };
+  }
+
+  async getAirQuality(): Promise<DatasetEnvelope<AirQualityDataset>> {
+    return { status: 'ok', fetchedAt: FIXED_TIME, data: FIXTURE_AIR };
+  }
+
+  async getBicing(): Promise<DatasetEnvelope<BicingStation[]>> {
+    return { status: 'ok', fetchedAt: FIXED_TIME, data: FIXTURE_BICING };
+  }
+
+  async getNoiseTerraces(): Promise<DatasetEnvelope<NoiseTerracesDataset>> {
+    return { status: 'ok', fetchedAt: FIXED_TIME, data: FIXTURE_NOISE_TERRACES };
+  }
+
+  async searchAddress(query: string): Promise<SearchSuggestion[]> {
+    const q = query.trim().toLowerCase();
+    return FIXTURE_SUGGESTIONS.filter((s) => s.label.toLowerCase().includes(q));
+  }
+}

@@ -1,0 +1,60 @@
+import { expect, test } from '@playwright/test';
+
+test.describe('Radar Vivienda BCN E2E', () => {
+  test('renders bilingual UI (CA/ES), accessible controls and loads neighborhood radiografia', async ({
+    page
+  }) => {
+    await page.goto('/');
+
+    await expect(page.locator('html')).toHaveAttribute('lang', 'ca');
+    await expect(page.getByRole('heading', { name: 'Radar Vivienda BCN' })).toBeVisible();
+    await expect(page.locator('#map')).toBeVisible();
+    await expect(page.locator('label[for="address-search"]')).toBeAttached();
+
+    await page.getByRole('button', { name: 'ES', exact: true }).click();
+    await expect(page.locator('html')).toHaveAttribute('lang', 'es');
+    await expect(page.getByRole('heading', { name: 'Radiografía antes de firmar' })).toBeVisible();
+
+    await page.locator('[data-preset="eixample"]').click();
+    await expect(page.locator('#report-content')).toBeVisible();
+    await expect(page.getByText('HUTB-004120')).toBeVisible();
+    await expect(page.getByText('Barcelona - Eixample')).toBeVisible();
+    await expect(page.getByText('C. BALMES, 108')).toBeVisible();
+    await expect(page.getByRole('button', { name: /Exportar \/ Imprimir PDF/i })).toBeVisible();
+  });
+
+  test('supports address search autocomplete and accessible sources modal at 720p', async ({ page }) => {
+    await page.setViewportSize({ width: 1280, height: 720 });
+    await page.goto('/');
+
+    const input = page.locator('#address-search');
+    await input.fill('Balmes');
+    const option = page.locator('#search-suggestions li').first();
+    await expect(option).toBeVisible();
+    await option.click();
+
+    await expect(page.locator('#report-content')).toBeVisible();
+    await expect(
+      page.locator('#report-content').getByRole('heading', { name: 'Carrer de Balmes 98-100, Barcelona' })
+    ).toBeVisible();
+    await expect(page.locator('#print-header')).toBeHidden();
+
+    await page.locator('#btn-sources').click();
+    const modal = page.locator('#sources-modal');
+    await expect(modal).toBeVisible();
+    const closeBtn = page.locator('#btn-close-modal');
+    await expect(closeBtn).toBeInViewport();
+    await closeBtn.click();
+    await expect(modal).toBeHidden();
+  });
+
+  test('returns proper HTTP errors on invalid API coordinates and unknown routes', async ({
+    request
+  }) => {
+    const badApi = await request.get('/api/radiografia?lat=0&lng=0');
+    expect(badApi.status()).toBe(400);
+
+    const missingPage = await request.get('/ruta-que-no-existe');
+    expect(missingPage.status()).toBe(404);
+  });
+});

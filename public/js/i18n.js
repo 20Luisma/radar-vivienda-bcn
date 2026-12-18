@@ -1,0 +1,203 @@
+export const DICTIONARIES = {
+  ca: {
+    skipToReport: 'Saltar a la radiografia',
+    appTitle: 'Radar Vivienda BCN',
+    appSubtitle: 'Radiografia oficial carrer a carrer abans de llogar o comprar a Barcelona',
+    searchLabel: 'Cerca una adreça de Barcelona',
+    searchPlaceholder: 'Ex: Carrer de Balmes 100, Barcelona',
+    searchButton: 'Analitzar',
+    geolocateBtn: 'La meva ubicació',
+    sourcesBtn: 'Fonts i metodologia',
+    printBtn: 'Exportar / Imprimir PDF',
+    presetsLabel: 'Prova ràpida:',
+    mapHint: 'Fes clic a qualsevol punt de Barcelona o cerca una adreça per veure la radiografia completa.',
+    emptyTitle: 'Radiografia abans de signar',
+    emptyBody:
+      'Selecciona una adreça al cercador, tria un barri de mostra o fes clic directament sobre el mapa per consultar dades oficials en temps real sobre habitatges turístics, obres actives, qualitat de l’aire, Bicing i soroll.',
+    pillarHuts: 'Pisos turístics legals (HUTs) a l’edifici i a 100 m',
+    pillarObras: 'Obres actives a 150 m i 300 m amb data prevista de fi',
+    pillarAir: 'Qualitat de l’aire oficial (NO₂, PM₁₀, PM₂.₅ i O₃)',
+    pillarBicing: 'Estacions Bicing en un radi de 250 m',
+    pillarNoise: 'Mapa estratègic de soroll i terrasses en 75 m',
+    loadingText: 'Creuant datasets oficials d’Open Data BCN...',
+    footerData: 'Dades oficials:',
+    footerCredit: 'Projecte obert i gratuït per CREAWEBES',
+    modalTitle: 'Fonts oficials i metodologia',
+    closeBtn: 'Tancar',
+    modalIntro:
+      'Totes les capes provenen de fonts públiques oficials sense claus privades ni seguiment d’usuaris. Si una font falla temporalment, la resta continua operativa amb avís transparent.',
+    reportHeading: 'Radiografia urbana',
+    coordsLabel: 'Coordenades',
+    generatedLabel: 'Actualitzat',
+    summaryHuts: 'Pisos turístics (100 m)',
+    summaryObras: 'Obres (300 m)',
+    summaryAir: 'Aire',
+    summaryBicing: 'Bicing (250 m)',
+    summaryNoise: 'Soroll nocturn',
+    cardHutsTitle: 'Pisos turístics legals (HUTs)',
+    cardObrasTitle: 'Obres actives a la via pública',
+    cardAirTitle: 'Qualitat de l’aire en temps real',
+    cardBicingTitle: 'Mobilitat Bicing (radi 250 m)',
+    cardNoiseTitle: 'Entorn acústic i terrasses',
+    inBuilding: 'A la finca (≤ 18 m)',
+    in100m: 'A 100 m',
+    places100m: 'Places turístiques',
+    barrioTotal: 'Total al barri',
+    in150m: 'A 150 m',
+    in300m: 'A 300 m',
+    stationLabel: 'Estació més propera',
+    bikes250m: 'Bicicletes disponibles',
+    ebikes250m: 'Elèctriques',
+    docks250m: 'Ancoratges lliures',
+    dayNoise: 'Dia',
+    nightNoise: 'Nit',
+    ldenNoise: 'Índex Lden',
+    terraces75m: 'Terrasses (≤ 75 m)',
+    tablesChairs: 'Taules / cadires',
+    sourceLabel: 'Font',
+    noNearbyItems: 'Cap registre rellevant en el radi analitzat.',
+    unavailableNotice: 'Capa temporalment no disponible des de la font oficial.',
+    staleNotice: 'Dada servida des de memòria cau recent per incidència temporal en origen.',
+    errorOutsideBcn: 'El punt seleccionat està fora del terme municipal de Barcelona.',
+    errorSearchEmpty: 'Escriu almenys 2 caràcters o selecciona un punt al mapa.',
+    errorGeoUnsupported: 'El navegador no permet obtenir la ubicació.',
+    errorNetwork: 'No s’ha pogut completar la consulta ara mateix. Torna-ho a provar.',
+    levels: {
+      low: 'Pressió baixa',
+      moderate: 'Moderat',
+      high: 'Alt',
+      very_high: 'Molt alt',
+      none: 'Sense obres',
+      good: 'Bona',
+      poor: 'Desfavorable',
+      quiet: 'Tranquil',
+      noisy: 'Sorollós',
+      very_noisy: 'Molt sorollós',
+      unavailable: 'No disponible'
+    },
+    statusBadges: {
+      ok: 'En línia',
+      stale: 'Memòria cau',
+      unavailable: 'No disponible'
+    },
+    obrasLevels: {
+      none: 'Sense obres',
+      low: 'Impacte baix',
+      high: 'Impacte alt',
+      unavailable: 'No disponible'
+    },
+    printHeaderSub: 'Informe objectiu de carrer · Dades oficials Open Data BCN · CREAWEBES'
+  },
+  es: {
+    skipToReport: 'Saltar a la radiografía',
+    appTitle: 'Radar Vivienda BCN',
+    appSubtitle: 'Radiografía oficial calle por calle antes de alquilar o comprar en Barcelona',
+    searchLabel: 'Busca una dirección de Barcelona',
+    searchPlaceholder: 'Ej.: Carrer de Balmes 100, Barcelona',
+    searchButton: 'Analizar',
+    geolocateBtn: 'Mi ubicación',
+    sourcesBtn: 'Fuentes y metodología',
+    printBtn: 'Exportar / Imprimir PDF',
+    presetsLabel: 'Prueba rápida:',
+    mapHint: 'Haz clic en cualquier punto de Barcelona o busca una dirección para ver la radiografía completa.',
+    emptyTitle: 'Radiografía antes de firmar',
+    emptyBody:
+      'Selecciona una dirección en el buscador, elige un barrio de muestra o haz clic directamente sobre el mapa para consultar datos oficiales en tiempo real sobre viviendas turísticas, obras activas, calidad del aire, Bicing y ruido.',
+    pillarHuts: 'Pisos turísticos legales (HUTs) en el edificio y a 100 m',
+    pillarObras: 'Obras activas a 150 m y 300 m con fecha prevista de fin',
+    pillarAir: 'Calidad del aire oficial (NO₂, PM₁₀, PM₂.₅ y O₃)',
+    pillarBicing: 'Estaciones Bicing en un radio de 250 m',
+    pillarNoise: 'Mapa estratégico de ruido y terrazas en 75 m',
+    loadingText: 'Cruzando datasets oficiales de Open Data BCN...',
+    footerData: 'Datos oficiales:',
+    footerCredit: 'Proyecto abierto y gratuito por CREAWEBES',
+    modalTitle: 'Fuentes oficiales y metodología',
+    closeBtn: 'Cerrar',
+    modalIntro:
+      'Todas las capas proceden de fuentes públicas oficiales sin claves privadas ni seguimiento de usuarios. Si una fuente falla temporalmente, el resto continúa operativa con aviso transparente.',
+    reportHeading: 'Radiografía urbana',
+    coordsLabel: 'Coordenadas',
+    generatedLabel: 'Actualizado',
+    summaryHuts: 'Pisos turísticos (100 m)',
+    summaryObras: 'Obras (300 m)',
+    summaryAir: 'Aire',
+    summaryBicing: 'Bicing (250 m)',
+    summaryNoise: 'Ruido nocturno',
+    cardHutsTitle: 'Pisos turísticos legales (HUTs)',
+    cardObrasTitle: 'Obras activas en la vía pública',
+    cardAirTitle: 'Calidad del aire en tiempo real',
+    cardBicingTitle: 'Movilidad Bicing (radio 250 m)',
+    cardNoiseTitle: 'Entorno acústico y terrazas',
+    inBuilding: 'En la finca (≤ 18 m)',
+    in100m: 'A 100 m',
+    places100m: 'Plazas turísticas',
+    barrioTotal: 'Total en el barrio',
+    in150m: 'A 150 m',
+    in300m: 'A 300 m',
+    stationLabel: 'Estación más cercana',
+    bikes250m: 'Bicicletas disponibles',
+    ebikes250m: 'Eléctricas',
+    docks250m: 'Anclajes libres',
+    dayNoise: 'Día',
+    nightNoise: 'Noche',
+    ldenNoise: 'Índice Lden',
+    terraces75m: 'Terrazas (≤ 75 m)',
+    tablesChairs: 'Mesas / sillas',
+    sourceLabel: 'Fuente',
+    noNearbyItems: 'Ningún registro relevante en el radio analizado.',
+    unavailableNotice: 'Capa temporalmente no disponible desde la fuente oficial.',
+    staleNotice: 'Dato servido desde caché reciente por incidencia temporal en origen.',
+    errorOutsideBcn: 'El punto seleccionado está fuera del término municipal de Barcelona.',
+    errorSearchEmpty: 'Escribe al menos 2 caracteres o selecciona un punto en el mapa.',
+    errorGeoUnsupported: 'El navegador no permite obtener la ubicación.',
+    errorNetwork: 'No se ha podido completar la consulta en este momento. Inténtalo de nuevo.',
+    levels: {
+      low: 'Presión baja',
+      moderate: 'Moderado',
+      high: 'Alto',
+      very_high: 'Muy alto',
+      none: 'Sin obras',
+      good: 'Buena',
+      poor: 'Desfavorable',
+      quiet: 'Tranquilo',
+      noisy: 'Ruidoso',
+      very_noisy: 'Muy ruidoso',
+      unavailable: 'No disponible'
+    },
+    statusBadges: {
+      ok: 'En línea',
+      stale: 'Caché',
+      unavailable: 'No disponible'
+    },
+    obrasLevels: {
+      none: 'Sin obras',
+      low: 'Impacto bajo',
+      high: 'Impacto alto',
+      unavailable: 'No disponible'
+    },
+    printHeaderSub: 'Informe objetivo de calle · Datos oficiales Open Data BCN · CREAWEBES'
+  }
+};
+
+export function t(lang, key) {
+  const dict = DICTIONARIES[lang] || DICTIONARIES.ca;
+  return dict[key] ?? DICTIONARIES.ca[key] ?? key;
+}
+
+export function applyStaticTranslations(lang) {
+  const dict = DICTIONARIES[lang] || DICTIONARIES.ca;
+  document.documentElement.lang = lang === 'es' ? 'es' : 'ca';
+
+  for (const el of document.querySelectorAll('[data-i18n]')) {
+    const key = el.getAttribute('data-i18n');
+    if (key && dict[key]) {
+      el.textContent = dict[key];
+    }
+  }
+  for (const el of document.querySelectorAll('[data-i18n-placeholder]')) {
+    const key = el.getAttribute('data-i18n-placeholder');
+    if (key && dict[key]) {
+      el.setAttribute('placeholder', dict[key]);
+    }
+  }
+}
