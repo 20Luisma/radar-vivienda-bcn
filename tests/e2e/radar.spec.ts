@@ -53,6 +53,7 @@ test.describe('Radar Vivienda BCN E2E', () => {
     const option = page.locator('#search-suggestions li').first();
     await expect(option).toBeVisible();
     await option.click();
+    await expect(page.locator('#search-suggestions')).toBeHidden();
 
     await expect(page.locator('#report-content')).toBeVisible();
     await expect(

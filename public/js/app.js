@@ -10,7 +10,8 @@ const state = {
   lastLabel: null,
   suggestions: [],
   activeIndex: -1,
-  debounceTimer: null
+  debounceTimer: null,
+  searchRequestId: 0
 };
 
 const els = {
@@ -56,6 +57,8 @@ function setViewState(mode, errorMessage = '') {
 }
 
 function hideSuggestions() {
+  clearTimeout(state.debounceTimer);
+  state.searchRequestId += 1;
   state.suggestions = [];
   state.activeIndex = -1;
   els.suggestionsList.hidden = true;
@@ -172,8 +175,12 @@ function closeModal() {
 
 els.searchInput.addEventListener('input', () => {
   clearTimeout(state.debounceTimer);
+  const reqId = ++state.searchRequestId;
   state.debounceTimer = setTimeout(async () => {
     const items = await fetchSuggestions(els.searchInput.value).catch(() => []);
+    if (reqId !== state.searchRequestId) {
+      return;
+    }
     renderSuggestions(items);
   }, 240);
 });
@@ -247,6 +254,11 @@ els.btnCloseModal.addEventListener('click', closeModal);
 els.sourcesModal.addEventListener('click', (event) => {
   if (event.target === els.sourcesModal) {
     closeModal();
+  }
+});
+document.addEventListener('click', (event) => {
+  if (!els.searchForm.contains(event.target)) {
+    hideSuggestions();
   }
 });
 document.addEventListener('keydown', (event) => {

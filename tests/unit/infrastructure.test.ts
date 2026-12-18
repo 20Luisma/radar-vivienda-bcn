@@ -124,6 +124,13 @@ describe('infrastructure', () => {
         geometria_wgs84: 'POINT (2.15916 41.39207)'
       },
       {
+        codi: 'OB-1',
+        estat: 'En execució',
+        titol: 'Obra activa',
+        data_fi: '2027-06-30 00:00:00',
+        geometria_wgs84: 'POINT (2.15916 41.39207)'
+      },
+      {
         codi: 'OB-2',
         estat: 'Finalitzada',
         geometria_wgs84: 'POINT (2.15916 41.39207)'
@@ -138,6 +145,7 @@ describe('infrastructure', () => {
     });
     expect(obrasEnv.data).toHaveLength(1);
     expect(obrasEnv.data?.[0]?.code).toBe('OB-1');
+    expect(obrasEnv.data?.[0]?.endDate).toBe('2027-06-30');
 
     const stationsCsv =
       'Estacio,nom_cabina,Longitud,Latitud,ubicacio,Nom_districte,Nom_barri\n' +
