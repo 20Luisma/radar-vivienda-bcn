@@ -7,7 +7,7 @@
 
 Public, open-source, zero-cost web application (**no mandatory accounts, no paid API keys**) providing an **objective street-by-street urban report before renting or buying housing in Barcelona**, combining live official datasets from **Open Data BCN** (Barcelona City Council), **Bicing (GBFS)**, and **ICGC Catalunya**.
 
-> **Live demo (HTTPS):** https://radar-bcn.188-241-16-151.sslip.io
+> **Live demo (HTTPS):** https://viviendabcn.creawebes.com
 
 ## What it analyzes for any address or map point
 

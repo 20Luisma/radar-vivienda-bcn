@@ -26,9 +26,9 @@
   - `docs/adr/ADR-001-arquitectura-radar-vivienda-bcn.md`
 
 ## Estado Actual y Próximos Pasos
-- **Estado actual:** **DESPLEGADO EN PRODUCCIÓN** en `https://radar-bcn.188-241-16-151.sslip.io` (VPS compartido en puerto aislado `4182`, PM2 + Nginx + Let's Encrypt HTTPS, 5/5 capas `ok`, `pulso.creawebes.com` verificado en HTTP 200).
+- **Estado actual:** **DESPLEGADO EN PRODUCCIÓN** en dominio propio **`https://viviendabcn.creawebes.com`** (VPS compartido en puerto aislado `4182`, PM2 + Nginx + Let's Encrypt HTTPS, redirección HTTP→HTTPS `301`, 5/5 capas `ok`, `pulso.creawebes.com` verificado en HTTP 200). Incluye PR #3 (iconos SVG + leyenda bilingüe), PR #4 (6.ª tarjeta de terrazas independiente), PR #5 (estados de obra y emisores en español + grilla 3×2) y PR #6 (aviso legal de origen/vigencia de datos en footer, pie de radiografía/PDF, modal de fuentes y READMEs).
 - **Próximos pasos:**
-  1. Cuando Martín apunte el registro DNS `A: radar.creawebes.com` al VPS, migrar Nginx + Certbot al subdominio propio (30 s).
+  1. Valorar `/tag` estable (`v-estable-2026-12-18` / `v1.0.0`) tras validación final de Martín.
   2. Fase 2: cruzar **Catastro** (año de construcción y m² reales de la finca) + **Incasòl / Generalitat** (índice/precio medio oficial del alquiler por barrio).
   3. Valorar capa MCP (`/mcp`) reutilizando `RadiografiaService` para agentes IA.
 
@@ -36,3 +36,4 @@
 - **2026-12-17 (Sesión 1):** Definición de producto, verificación inicial de fuentes Open Data BCN y bootstrap documental base.
 - **2026-12-18 (Sesión 2):** Implementación completa del MVP, cola secuencial + retry en `httpFetch.ts` contra HTTP 503 de Open Data BCN, migración local fuera de iCloud Drive a `/Users/admin/Proyectos/radar-vivienda-bcn`, suite de tests (`>= 92 %`), Playwright E2E (3/3), ITV **7/7 APTO**, servidor en vivo `http://127.0.0.1:4180`, fix `notranslate`/Obras, commit inicial y publicación en GitHub.
 - **2026-12-18 (Sesión 2 — Deploy VPS):** Añadidos `bin/deploy.sh` (PM2 + `systemd` + `DEPLOY_SSH_KEY`), `.env.deploy.example`, plantillas `deploy/`, provisionado Nginx + HTTPS Let's Encrypt en `https://radar-bcn.188-241-16-151.sslip.io` (puerto `4182`), verificado 5/5 capas `ok` y cero impacto en `pulso.creawebes.com`.
+- **2026-12-18 (Sesión 3 — UI, localización, avisos y dominio propio):** PR #3 (iconos SVG + leyenda), PR #4 (6.ª tarjeta terrazas + `eléct.`), PR #5 (`En ejecución`/emisores en ES + grilla 3×2), PR #6 (aviso de origen y vigencia de datos en UI/PDF/modal/READMEs), deploy verificado en VPS y activación de dominio propio **`https://viviendabcn.creawebes.com`** (DNS `A`, Nginx + Let's Encrypt expira `2027-03-18`, redirección `301`, `.env.deploy` actualizado).
