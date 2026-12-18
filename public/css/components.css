@@ -164,6 +164,48 @@
   color: var(--brand-primary);
 }
 
+.site-footer p {
+  margin: 0;
+}
+
+.site-footer .footer-disclaimer {
+  margin: 4px auto 0;
+  font-size: 0.74rem;
+  color: var(--text-muted);
+  max-width: 980px;
+}
+
+.report-disclaimer {
+  margin: 14px 0 0;
+  padding: 10px 12px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-sm);
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+  line-height: 1.45;
+}
+
+.disclaimer-box {
+  margin: 12px 0;
+  padding: 12px 14px;
+  background: var(--status-amber-bg);
+  border: 1px solid var(--status-amber-border);
+  border-radius: var(--radius-md);
+  color: var(--status-amber-fg);
+  font-size: 0.85rem;
+  line-height: 1.45;
+}
+
+.disclaimer-box strong {
+  display: block;
+  margin-bottom: 4px;
+}
+
+.disclaimer-box p {
+  margin: 0;
+}
+
 .modal-backdrop {
   position: fixed;
   inset: 0;

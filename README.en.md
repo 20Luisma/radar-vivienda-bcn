@@ -15,8 +15,9 @@ Public, open-source, zero-cost web application (**no mandatory accounts, no paid
 2. **Active public-space construction works:** ongoing works (`En execució` / `Aturada`) within `150 m` and `300 m`, scope, status, and estimated completion date.
 3. **Real-time air quality:** nearest official monitoring station with hourly readings for `NO₂`, `PM₁₀`, `PM₂.₅`, and `O₃`.
 4. **Live Bicing bike-sharing availability:** active stations within `250 m`, mechanical/electric bikes, and free docks.
-5. **Noise levels and street terraces:** day/evening/night/Lden bands from Barcelona's Strategic Noise Map plus active street terraces within `75 m`.
-6. **Printable report (`@media print`):** clean browser-to-PDF export tailored for homebuyers, tenants, and real-estate advisors.
+5. **Acoustic environment (urban noise):** day, night, Lden index, and nightlife bands from Barcelona's Strategic Noise Map.
+6. **Street terraces (`≤ 75 m`):** licensed terrace count, tables, and chairs displayed in a dedicated card.
+7. **Printable report (`@media print`):** clean browser-to-PDF export tailored for homebuyers, tenants, and real-estate advisors.
 
 ## Quick local run (Mac / Linux)
 
@@ -74,6 +75,15 @@ OFFLINE_FIXTURES=true npm start
 - [Open Data BCN — Bicing station status (GBFS)](https://opendata-ajuntament.barcelona.cat/data/ca/dataset/estat-estacions-bicing)
 - [Open Data BCN — Strategic Noise Map & terraces](https://opendata-ajuntament.barcelona.cat/data/ca/dataset/tramer-mapa-estrategic-soroll)
 - [ICGC Catalunya — Official geocoder](https://www.icgc.cat/)
+
+## Data ownership & freshness disclaimer
+
+**Radar Vivienda BCN is an independent, unofficial viewer.** This application **does not create, edit, or manually update any of the records displayed**; all data is fetched automatically from public portals operated by **Barcelona City Council (Open Data BCN)**, **Bicing (GBFS)**, and **ICGC Catalunya**.
+
+- **Freshness and accuracy:** update frequency and record accuracy depend solely on each issuing authority (for example, hourly air-quality readings versus periodic updates for HUTs, road works, street terraces, or the Strategic Noise Map).
+- **Outdated or inaccurate records:** if any discrepancy is found, correction or updating belongs exclusively to the official source linked in each report card.
+- **Original field language:** free-text road-work titles and official street or neighborhood names are shown exactly as published by the upstream source.
+- **Informational purpose:** generated reports are for reference only and do not replace official legal, registry, or administrative checks.
 
 ## License
 
