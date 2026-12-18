@@ -7,6 +7,8 @@
 
 Aplicación web pública, open-source y gratuita (**0 cuentas obligatorias, 0 claves de API de pago**) que genera una **radiografía objetiva calle por calle antes de alquilar o comprar vivienda en Barcelona**, cruzando en tiempo real datos oficiales de **Open Data BCN** (Ayuntamiento de Barcelona), **Bicing (GBFS)** e **ICGC Catalunya**.
 
+> **Demo en vivo (HTTPS):** https://radar-bcn.188-241-16-151.sslip.io
+
 ## Qué analiza por dirección o punto del mapa
 
 1. **Viviendas de uso turístico legales (HUTs):** número exacto en la finca (`≤ 18 m`), en un radio de `100 m`, plazas turísticas autorizadas y total en el barrio.
