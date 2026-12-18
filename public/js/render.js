@@ -43,14 +43,29 @@ function appendSourceFooter(card, source, lang) {
   );
 }
 
+function computeTerraceStatus(data) {
+  if (data.noise.status === 'unavailable') {
+    return { level: 'unavailable', light: 'neutral' };
+  }
+  if (data.noise.terracesIn75mCount === 0) {
+    return { level: 'none', light: 'green' };
+  }
+  if (data.noise.terracesIn75mCount >= 4 || data.noise.terraceChairs75m > 30) {
+    return { level: 'high', light: 'red' };
+  }
+  return { level: 'moderate', light: 'amber' };
+}
+
 function renderSummaryStrip(data, lang) {
   const strip = el('div', 'summary-strip');
+  const terraceStatus = computeTerraceStatus(data);
   const items = [
     [t(lang, 'summaryHuts'), `${data.huts.inRadius100mCount}`, data.summary.huts],
     [t(lang, 'summaryObras'), `${data.obras.inRadius300mCount}`, data.summary.obras],
     [t(lang, 'summaryAir'), DICTIONARIES[lang].levels[data.airQuality.level], data.summary.airQuality],
     [t(lang, 'summaryBicing'), `${data.bicing.bikesAvailable250m}`, data.summary.bicing],
-    [t(lang, 'summaryNoise'), data.noise.night || DICTIONARIES[lang].levels[data.noise.noiseLevel], data.summary.noise]
+    [t(lang, 'summaryNoise'), data.noise.night || DICTIONARIES[lang].levels[data.noise.noiseLevel], data.summary.noise],
+    [t(lang, 'summaryTerraces'), `${data.noise.terracesIn75mCount}`, terraceStatus.light]
   ];
   for (const [label, value, light] of items) {
     const pill = el('div', `summary-pill light-${light}`);
@@ -146,7 +161,11 @@ function renderBicingCard(data, source, lang) {
     const list = el('ul', 'detail-list');
     for (const st of data.bicing.nearby.slice(0, 4)) {
       list.appendChild(
-        el('li', '', `${st.name} — ${st.bikesAvailable} bicis (${st.ebikes} elèct.) · ${st.docksAvailable} anc. (${st.distanceMeters} m)`)
+        el(
+          'li',
+          '',
+          `${st.name} — ${st.bikesAvailable} ${t(lang, 'bikesLabel')} (${st.ebikes} ${t(lang, 'ebikesShort')}) · ${st.docksAvailable} ${t(lang, 'docksShort')} (${st.distanceMeters} m)`
+        )
       );
     }
     card.appendChild(list);
@@ -166,18 +185,39 @@ function renderNoiseCard(data, source, lang) {
   metrics.appendChild(createMetric(data.noise.day || '—', t(lang, 'dayNoise')));
   metrics.appendChild(createMetric(data.noise.night || '—', t(lang, 'nightNoise')));
   metrics.appendChild(createMetric(data.noise.lden || '—', t(lang, 'ldenNoise')));
+  if (data.noise.nightlife) {
+    metrics.appendChild(createMetric(data.noise.nightlife, t(lang, 'nightlifeNoise')));
+  }
+  card.appendChild(metrics);
+  appendLayerNotice(card, data.noise.status, lang);
+  appendSourceFooter(card, source, lang);
+  return card;
+}
+
+function renderTerracesCard(data, source, lang) {
+  const status = computeTerraceStatus(data);
+  const levelLabel = DICTIONARIES[lang].terraceLevels[status.level] || status.level;
+  const card = createCard(t(lang, 'cardTerracesTitle'), levelLabel, status.light);
+  const metrics = el('div', 'metrics-row');
   metrics.appendChild(createMetric(data.noise.terracesIn75mCount, t(lang, 'terraces75m')));
-  metrics.appendChild(
-    createMetric(`${data.noise.terraceTables75m} / ${data.noise.terraceChairs75m}`, t(lang, 'tablesChairs'))
-  );
+  metrics.appendChild(createMetric(data.noise.terraceTables75m, t(lang, 'tablesCount')));
+  metrics.appendChild(createMetric(data.noise.terraceChairs75m, t(lang, 'chairsCount')));
   card.appendChild(metrics);
 
   if (data.noise.nearbyTerraces.length > 0) {
     const list = el('ul', 'detail-list');
-    for (const item of data.noise.nearbyTerraces.slice(0, 3)) {
-      list.appendChild(el('li', '', `${item.address} (${item.tables} / ${item.chairs}) — ${item.distanceMeters} m`));
+    for (const item of data.noise.nearbyTerraces.slice(0, 4)) {
+      list.appendChild(
+        el(
+          'li',
+          '',
+          `${item.address} (${item.tables} ${t(lang, 'tablesLabel')} / ${item.chairs} ${t(lang, 'chairsLabel')}) — ${item.distanceMeters} m`
+        )
+      );
     }
     card.appendChild(list);
+  } else if (data.noise.status !== 'unavailable') {
+    card.appendChild(el('p', 'card-source-note', t(lang, 'noNearbyItems')));
   }
   appendLayerNotice(card, data.noise.status, lang);
   appendSourceFooter(card, source, lang);
@@ -214,6 +254,7 @@ export function renderRadiografia(container, printHeader, data, addressLabel, la
   grid.appendChild(renderAirCard(data, sourceByKey.airQuality, lang));
   grid.appendChild(renderBicingCard(data, sourceByKey.bicing, lang));
   grid.appendChild(renderNoiseCard(data, sourceByKey.noiseTerraces, lang));
+  grid.appendChild(renderTerracesCard(data, sourceByKey.noiseTerraces, lang));
   container.appendChild(grid);
 }
 
