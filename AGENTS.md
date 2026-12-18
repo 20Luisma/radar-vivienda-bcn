@@ -16,7 +16,7 @@
 
 ## Despliegue y verificación post-deploy
 - Local: `npm start` -> `http://127.0.0.1:4180` (`/api/health` HTTP 200).
-- Producción VPS: script oficial `./bin/deploy.sh` (lee `.env.deploy`, ejecuta pre-flight completo, sincroniza vía `rsync`, reinicia `systemd`/`pm2` y verifica HTTP 200 en `/api/health` y `/`). Plantillas en `deploy/` (`radar-vivienda-bcn.service`, `nginx-radar-vivienda-bcn.conf`). Nunca desplegar sin aprobación explícita de Martín.
+- Producción VPS: `https://radar-bcn.188-241-16-151.sslip.io` (PM2 en puerto interno `4182`, Nginx + Certbot HTTPS). Actualizaciones exclusivamente con `./bin/deploy.sh` (lee `.env.deploy` local `chmod 600`). Nunca desplegar sin aprobación explícita de Martín.
 
 ## Protocolo de Relevo Seguro (Handoff)
 1. Leer `MEMORY.md`, `AGENTS.md` y correr `git status`, `git log --oneline -5` y `git diff` antes de editar.

@@ -37,8 +37,10 @@ fi
 DEPLOY_HOST="${DEPLOY_HOST:-}"
 DEPLOY_USER="${DEPLOY_USER:-}"
 DEPLOY_SSH_PORT="${DEPLOY_SSH_PORT:-22}"
+DEPLOY_SSH_KEY="${DEPLOY_SSH_KEY:-}"
 DEPLOY_PATH="${DEPLOY_PATH:-}"
 DEPLOY_SERVICE="${DEPLOY_SERVICE:-radar-vivienda-bcn}"
+DEPLOY_PORT="${DEPLOY_PORT:-4180}"
 DEPLOY_PUBLIC_URL="${DEPLOY_PUBLIC_URL:-}"
 
 for var_name in DEPLOY_HOST DEPLOY_USER DEPLOY_PATH DEPLOY_PUBLIC_URL; do
@@ -70,15 +72,22 @@ npm run audit:deps
 
 PUBLIC_BASE="${DEPLOY_PUBLIC_URL%/}"
 SSH_TARGET="${DEPLOY_USER}@${DEPLOY_HOST}"
-SSH_OPTS=(-p "$DEPLOY_SSH_PORT" -o BatchMode=yes -o ConnectTimeout=10)
+SSH_OPTS=(-p "$DEPLOY_SSH_PORT" -o BatchMode=yes -o ConnectTimeout=10 -o StrictHostKeyChecking=accept-new)
+RSYNC_RSH="ssh -p ${DEPLOY_SSH_PORT} -o BatchMode=yes -o StrictHostKeyChecking=accept-new"
+
+if [[ -n "$DEPLOY_SSH_KEY" ]]; then
+  SSH_KEY_EXPANDED="${DEPLOY_SSH_KEY/#\~/$HOME}"
+  SSH_OPTS+=(-i "$SSH_KEY_EXPANDED")
+  RSYNC_RSH="${RSYNC_RSH} -i ${SSH_KEY_EXPANDED}"
+fi
 
 if [[ "$DRY_RUN" == "true" ]]; then
-  echo "==> [DRY-RUN] Plan de despliegue hacia ${SSH_TARGET}:${DEPLOY_PATH}"
-  echo "  - ssh -p ${DEPLOY_SSH_PORT} ${SSH_TARGET} mkdir -p '${DEPLOY_PATH}/{dist,public,storage/.cache,storage/logs}'"
+  echo "==> [DRY-RUN] Plan de despliegue hacia ${SSH_TARGET}:${DEPLOY_PATH} (puerto interno ${DEPLOY_PORT})"
+  echo "  - ssh ${SSH_TARGET} mkdir -p '${DEPLOY_PATH}/{dist,public,storage/.cache,storage/logs}'"
   echo "  - rsync -az --delete dist/ ${SSH_TARGET}:${DEPLOY_PATH}/dist/"
   echo "  - rsync -az --delete public/ ${SSH_TARGET}:${DEPLOY_PATH}/public/"
   echo "  - rsync -az package.json package-lock.json .env.example ${SSH_TARGET}:${DEPLOY_PATH}/"
-  echo "  - ssh remote: cd '${DEPLOY_PATH}' && npm ci --omit=dev && (chmod 600 .env if exists) && restart '${DEPLOY_SERVICE}'"
+  echo "  - ssh remote: npm ci --omit=dev && (.env chmod 600) && restart '${DEPLOY_SERVICE}' && local health check"
   echo "  - check HTTP 200: ${PUBLIC_BASE}/api/health y ${PUBLIC_BASE}/"
   echo "==> [DRY-RUN] Completado sin modificar ningún servidor."
   exit 0
@@ -87,25 +96,33 @@ fi
 echo "==> [2/4] Sincronizando artefactos hacia ${SSH_TARGET}:${DEPLOY_PATH}..."
 ssh "${SSH_OPTS[@]}" "$SSH_TARGET" "mkdir -p '${DEPLOY_PATH}/dist' '${DEPLOY_PATH}/public' '${DEPLOY_PATH}/storage/.cache' '${DEPLOY_PATH}/storage/logs'"
 
-rsync -az --delete -e "ssh -p ${DEPLOY_SSH_PORT}" dist/ "${SSH_TARGET}:${DEPLOY_PATH}/dist/"
-rsync -az --delete -e "ssh -p ${DEPLOY_SSH_PORT}" public/ "${SSH_TARGET}:${DEPLOY_PATH}/public/"
-rsync -az -e "ssh -p ${DEPLOY_SSH_PORT}" package.json package-lock.json .env.example "${SSH_TARGET}:${DEPLOY_PATH}/"
+rsync -az --delete -e "$RSYNC_RSH" dist/ "${SSH_TARGET}:${DEPLOY_PATH}/dist/"
+rsync -az --delete -e "$RSYNC_RSH" public/ "${SSH_TARGET}:${DEPLOY_PATH}/public/"
+rsync -az -e "$RSYNC_RSH" package.json package-lock.json .env.example "${SSH_TARGET}:${DEPLOY_PATH}/"
 
 echo "==> [3/4] Instalando dependencias de producción y reiniciando ${DEPLOY_SERVICE}..."
 ssh "${SSH_OPTS[@]}" "$SSH_TARGET" "bash -euo pipefail -c '
   cd \"${DEPLOY_PATH}\"
-  npm ci --omit=dev
-  if [[ -f .env ]]; then
-    chmod 600 .env
+  npm ci --omit=dev --no-audit --no-fund
+  if [[ ! -f .env ]]; then
+    printf \"PORT=${DEPLOY_PORT}\\nHOST=127.0.0.1\\nNODE_ENV=production\\nCACHE_DIR=./storage/.cache\\nLOG_DIR=./storage/logs\\n\" > .env
   fi
-  if command -v systemctl >/dev/null 2>&1 && systemctl list-unit-files \"${DEPLOY_SERVICE}.service\" >/dev/null 2>&1; then
+  chmod 600 .env
+  if command -v systemctl >/dev/null 2>&1 && systemctl list-unit-files \"${DEPLOY_SERVICE}.service\" 2>/dev/null | grep -q \"${DEPLOY_SERVICE}.service\"; then
     sudo systemctl restart \"${DEPLOY_SERVICE}\"
   elif command -v pm2 >/dev/null 2>&1; then
-    pm2 reload \"${DEPLOY_SERVICE}\" || pm2 start dist/interfaces/http/index.js --name \"${DEPLOY_SERVICE}\"
+    if pm2 describe \"${DEPLOY_SERVICE}\" >/dev/null 2>&1; then
+      PORT=\"${DEPLOY_PORT}\" HOST=127.0.0.1 NODE_ENV=production pm2 restart \"${DEPLOY_SERVICE}\" --update-env
+    else
+      PORT=\"${DEPLOY_PORT}\" HOST=127.0.0.1 NODE_ENV=production pm2 start dist/interfaces/http/index.js --name \"${DEPLOY_SERVICE}\" --cwd \"${DEPLOY_PATH}\"
+    fi
+    pm2 save
   else
     echo \"Error: no se encontró systemd ni pm2 para reiniciar ${DEPLOY_SERVICE}.\" >&2
     exit 1
   fi
+  sleep 2
+  curl -fsS --max-time 10 \"http://127.0.0.1:${DEPLOY_PORT}/api/health\" >/dev/null
 '"
 
 echo "==> [4/4] Verificación post-deploy HTTP 200..."

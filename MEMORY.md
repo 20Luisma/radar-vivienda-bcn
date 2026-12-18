@@ -8,7 +8,7 @@
 - **Restricciones clave:** 0 API keys pagas, 0 login ni rastreo de usuarios, textos públicos en español neutro (cero voseo) y catalán, arquitectura liviana sin BD pesada pensada para despliegue en VPS.
 
 ## Arquitectura Técnica
-- **Stack implementado:** Node.js `>= 22` LTS + TypeScript (`strict: true`, `noUncheckedIndexedAccess: true`, `exactOptionalPropertyTypes: true`) + servidor HTTP nativo (`node:http`) + caché JSON atómica en disco (`storage/.cache/`) + Frontend modular (`public/`) con **Leaflet vendored local + OpenStreetMap** + toggle **CA / ES** + informe imprimible (`@media print`).
+- **Stack implementado:** Node.js `>= 20` LTS + TypeScript (`strict: true`, `noUncheckedIndexedAccess: true`, `exactOptionalPropertyTypes: true`) + servidor HTTP nativo (`node:http`) + caché JSON atómica en disco (`storage/.cache/`) + Frontend modular (`public/`) con **Leaflet vendored local + OpenStreetMap** + toggle **CA / ES** + informe imprimible (`@media print`).
 - **Capas:**
   - `src/domain/`: tipos puros, `geo.ts` (Haversine + bbox BCN + WKT centroid), `utm.ts` (ETRS89 UTM 31N -> WGS84), `csv.ts`, `radiografiaLayers.ts`, `radiografia.ts`.
   - `src/application/`: `radiografiaService.ts` (`Promise.allSettled` resiliente).
@@ -26,13 +26,13 @@
   - `docs/adr/ADR-001-arquitectura-radar-vivienda-bcn.md`
 
 ## Estado Actual y Próximos Pasos
-- **Estado actual:** **MVP completo, verificado en vivo (5/5 capas `ok` en Carrer de Balmes 100), ITV 7/7 APTO (100 %)**, corriendo en `/Users/admin/Proyectos/radar-vivienda-bcn` (fuera de iCloud Drive) y publicado en GitHub.
+- **Estado actual:** **DESPLEGADO EN PRODUCCIÓN** en `https://radar-bcn.188-241-16-151.sslip.io` (VPS compartido en puerto aislado `4182`, PM2 + Nginx + Let's Encrypt HTTPS, 5/5 capas `ok`, `pulso.creawebes.com` verificado en HTTP 200).
 - **Próximos pasos:**
-  1. Completar `.env.deploy` en local y desplegar en VPS con `./bin/deploy.sh` tras aprobación explícita de Martín (plantillas `deploy/radar-vivienda-bcn.service` y `deploy/nginx-radar-vivienda-bcn.conf` listas).
+  1. Cuando Martín apunte el registro DNS `A: radar.creawebes.com` al VPS, migrar Nginx + Certbot al subdominio propio (30 s).
   2. Fase 2: cruzar **Catastro** (año de construcción y m² reales de la finca) + **Incasòl / Generalitat** (índice/precio medio oficial del alquiler por barrio).
   3. Valorar capa MCP (`/mcp`) reutilizando `RadiografiaService` para agentes IA.
 
 ## Historial de Sesiones
 - **2026-12-17 (Sesión 1):** Definición de producto, verificación inicial de fuentes Open Data BCN y bootstrap documental base.
 - **2026-12-18 (Sesión 2):** Implementación completa del MVP, cola secuencial + retry en `httpFetch.ts` contra HTTP 503 de Open Data BCN, migración local fuera de iCloud Drive a `/Users/admin/Proyectos/radar-vivienda-bcn`, suite de tests (`>= 92 %`), Playwright E2E (3/3), ITV **7/7 APTO**, servidor en vivo `http://127.0.0.1:4180`, fix `notranslate`/Obras, commit inicial y publicación en GitHub.
-- **2026-12-18 (Sesión 2 — Deploy VPS):** Añadidos `bin/deploy.sh` (con `--dry-run`, pre-flight, `rsync`, reinicio `systemd`/`pm2` y check HTTP 200), `.env.deploy.example`, plantillas `deploy/` (`systemd` + `nginx`) y documentación en ambos READMEs.
+- **2026-12-18 (Sesión 2 — Deploy VPS):** Añadidos `bin/deploy.sh` (PM2 + `systemd` + `DEPLOY_SSH_KEY`), `.env.deploy.example`, plantillas `deploy/`, provisionado Nginx + HTTPS Let's Encrypt en `https://radar-bcn.188-241-16-151.sslip.io` (puerto `4182`), verificado 5/5 capas `ok` y cero impacto en `pulso.creawebes.com`.
