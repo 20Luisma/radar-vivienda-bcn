@@ -1,4 +1,4 @@
-import { DICTIONARIES, t } from './i18n.js';
+import { DICTIONARIES, getPublisherName, t, translateObraStatus } from './i18n.js';
 
 function el(tag, className, text) {
   const node = document.createElement(tag);
@@ -35,11 +35,12 @@ function appendLayerNotice(card, status, lang) {
   }
 }
 
-function appendSourceFooter(card, source, lang) {
+function appendSourceFooter(card, source, lang, publisherKey) {
   const timeText = source.fetchedAt ? source.fetchedAt.slice(0, 16).replace('T', ' ') : '—';
   const badge = DICTIONARIES[lang].statusBadges[source.status] || source.status;
+  const publisher = getPublisherName(lang, publisherKey || source.key, source.publisher);
   card.appendChild(
-    el('p', 'card-source-note', `${t(lang, 'sourceLabel')}: ${source.publisher} · ${badge} (${timeText})`)
+    el('p', 'card-source-note', `${t(lang, 'sourceLabel')}: ${publisher} · ${badge} (${timeText})`)
   );
 }
 
@@ -114,7 +115,8 @@ function renderObrasCard(data, source, lang) {
     const list = el('ul', 'detail-list');
     for (const item of data.obras.nearby.slice(0, 4)) {
       const endText = item.endDate ? ` · ${item.endDate}` : '';
-      list.appendChild(el('li', '', `${item.title} (${item.status}${endText}) — ${item.distanceMeters} m`));
+      const statusText = translateObraStatus(item.status, lang);
+      list.appendChild(el('li', '', `${item.title} (${statusText}${endText}) — ${item.distanceMeters} m`));
     }
     card.appendChild(list);
   } else if (data.obras.status !== 'unavailable') {
@@ -190,7 +192,7 @@ function renderNoiseCard(data, source, lang) {
   }
   card.appendChild(metrics);
   appendLayerNotice(card, data.noise.status, lang);
-  appendSourceFooter(card, source, lang);
+  appendSourceFooter(card, source, lang, 'noise');
   return card;
 }
 
@@ -220,7 +222,7 @@ function renderTerracesCard(data, source, lang) {
     card.appendChild(el('p', 'card-source-note', t(lang, 'noNearbyItems')));
   }
   appendLayerNotice(card, data.noise.status, lang);
-  appendSourceFooter(card, source, lang);
+  appendSourceFooter(card, source, lang, 'terraces');
   return card;
 }
 
@@ -265,7 +267,12 @@ export function renderSourcesModalBody(container, lang, lastData) {
     const list = el('ul', 'detail-list');
     for (const src of lastData.sources) {
       const li = el('li');
-      const link = el('a', '', src.publisher);
+      const publisher = getPublisherName(
+        lang,
+        src.key === 'noiseTerraces' ? 'noise' : src.key,
+        src.publisher
+      );
+      const link = el('a', '', publisher);
       link.href = src.datasetUrl;
       link.target = '_blank';
       link.rel = 'noopener noreferrer';

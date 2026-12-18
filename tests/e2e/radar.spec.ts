@@ -26,6 +26,9 @@ test.describe('Radar Vivienda BCN E2E', () => {
     await expect(page.locator('#map .radar-pin-terrace').first()).toBeVisible();
     await expect(page.locator('#report-content article.info-card')).toHaveCount(6);
     await expect(page.getByRole('heading', { name: 'Terrazas a pie de calle (≤ 75 m)' })).toBeVisible();
+    await expect(page.getByText('En ejecución')).toBeVisible();
+    await expect(page.getByText('En execució')).toHaveCount(0);
+    await expect(page.getByText('Ayuntamiento de Barcelona').first()).toBeVisible();
     await expect(page.getByText('HUTB-004120')).toBeVisible();
     await expect(page.getByText('Barcelona - Eixample')).toBeVisible();
     await expect(page.getByText('C. BALMES, 108')).toBeVisible();

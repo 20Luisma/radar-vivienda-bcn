@@ -1,4 +1,4 @@
-import { t } from './i18n.js';
+import { t, translateObraStatus } from './i18n.js';
 
 const BCN_CENTER = [41.39207, 2.15916];
 
@@ -121,7 +121,11 @@ export function initRadarMap(containerId, onSelectPoint) {
         title: t(lang, 'popupObra')
       }).addTo(layerGroup);
       marker.bindTooltip(`${t(lang, 'popupObra')} · ${obra.distanceMeters} m`, { direction: 'top' });
-      bindSafePopup(marker, obra.title, `${obra.status} · ${obra.distanceMeters} m`);
+      bindSafePopup(
+        marker,
+        obra.title,
+        `${translateObraStatus(obra.status, lang)} · ${obra.distanceMeters} m`
+      );
     }
 
     for (const bike of data.bicing.nearby) {
