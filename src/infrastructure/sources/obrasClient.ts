@@ -33,7 +33,7 @@ function normalizeDate(raw: string | null | undefined): string | null {
 }
 
 export function parseActiveObras(rawItems: RawObraItem[]): ObraRecord[] {
-  const active: ObraRecord[] = [];
+  const byKey = new Map<string, ObraRecord>();
   for (const item of rawItems) {
     const status = (item.estat ?? '').trim();
     if (!ACTIVE_STATUS_RE.test(status)) {
@@ -43,9 +43,11 @@ export function parseActiveObras(rawItems: RawObraItem[]): ObraRecord[] {
     if (!coords || !isInsideBarcelona(coords.lat, coords.lng)) {
       continue;
     }
-    active.push({
-      code: (item.codi ?? '').trim(),
-      title: (item.titol ?? item.ubicacio ?? 'Obra pública').trim(),
+    const code = (item.codi ?? '').trim();
+    const title = (item.titol ?? item.ubicacio ?? 'Obra pública').trim();
+    const record: ObraRecord = {
+      code,
+      title,
       description: (item.descripcio ?? '').trim(),
       type: (item.tipusobra ?? '').trim(),
       location: (item.ubicacio ?? '').trim(),
@@ -58,9 +60,14 @@ export function parseActiveObras(rawItems: RawObraItem[]): ObraRecord[] {
       url: item.url_web_obres?.trim() || null,
       lat: coords.lat,
       lng: coords.lng
-    });
+    };
+    const key = code || `${title.toLowerCase()}|${coords.lat.toFixed(4)}|${coords.lng.toFixed(4)}`;
+    const existing = byKey.get(key);
+    if (!existing || ((record.endDate ?? '') > (existing.endDate ?? ''))) {
+      byKey.set(key, record);
+    }
   }
-  return active;
+  return [...byKey.values()];
 }
 
 export async function fetchObrasDataset(params: {
@@ -71,7 +78,7 @@ export async function fetchObrasDataset(params: {
   fetchImpl?: FetchImpl;
 }): Promise<DatasetEnvelope<ObraRecord[]>> {
   return loadWithResilientCache({
-    cacheKey: 'obras_active_v1',
+    cacheKey: 'obras_active_v2',
     ttlSec: params.ttlSec,
     cache: params.cache,
     logger: params.logger,
