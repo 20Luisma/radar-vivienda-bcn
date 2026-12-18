@@ -258,11 +258,16 @@ export function renderRadiografia(container, printHeader, data, addressLabel, la
   grid.appendChild(renderNoiseCard(data, sourceByKey.noiseTerraces, lang));
   grid.appendChild(renderTerracesCard(data, sourceByKey.noiseTerraces, lang));
   container.appendChild(grid);
+  container.appendChild(el('p', 'report-disclaimer', t(lang, 'reportDisclaimer')));
 }
 
 export function renderSourcesModalBody(container, lang, lastData) {
   container.replaceChildren();
   container.appendChild(el('p', '', t(lang, 'modalIntro')));
+  const disclaimer = el('div', 'disclaimer-box');
+  disclaimer.appendChild(el('strong', '', t(lang, 'modalDisclaimerTitle')));
+  disclaimer.appendChild(el('p', '', t(lang, 'modalDisclaimerBody')));
+  container.appendChild(disclaimer);
   if (lastData?.sources) {
     const list = el('ul', 'detail-list');
     for (const src of lastData.sources) {

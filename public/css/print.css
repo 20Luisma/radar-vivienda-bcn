@@ -36,7 +36,8 @@ body {
 }
 
 .info-card,
-.report-header-card {
+.report-header-card,
+.report-disclaimer {
   box-shadow: none;
   break-inside: avoid;
   border-color: #cbd5e1;

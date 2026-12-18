@@ -121,7 +121,15 @@ export const DICTIONARIES = {
       bicing: 'Bicing / Open Data BCN (GBFS)',
       noise: 'Open Data BCN — Mapa Estratègic de Soroll',
       terraces: 'Open Data BCN — Terrasses en Via Pública'
-    }
+    },
+    footerCouncilLink: 'Open Data BCN — Ajuntament de Barcelona',
+    footerDisclaimer:
+      'Avís: aquesta aplicació és independent i no edita ni actualitza manualment cap dada; mostra automàticament registres públics de l’Ajuntament de Barcelona (Open Data BCN), Bicing i ICGC, la vigència dels quals depèn exclusivament de cada organisme.',
+    modalDisclaimerTitle: 'Responsabilitat i vigència de les dades',
+    modalDisclaimerBody:
+      'Radar Vivienda BCN és un visor independent i no oficial. Les dades es consulten automàticament dels portals oficials sense intervenció ni edició manual per part de l’autor. Qualsevol desfasament, dada històrica (com el Mapa Estratègic de Soroll) o registre pendent de revisió depèn exclusivament de l’Ajuntament de Barcelona (Open Data BCN), Bicing o l’ICGC. Els noms de carrers i títols d’obres es mostren tal com els publica la font original. Aquest informe és orientatiu i no substitueix una verificació registral o administrativa.',
+    reportDisclaimer:
+      'Dades obtingudes automàticament de l’Ajuntament de Barcelona (Open Data BCN), Bicing i ICGC. Aquesta aplicació no edita ni actualitza manualment els registres; si detectes dades desactualitzades, la seva correcció depèn exclusivament de la font oficial indicada a cada bloc.'
   },
   es: {
     skipToReport: 'Saltar a la radiografía',
@@ -245,7 +253,15 @@ export const DICTIONARIES = {
       bicing: 'Bicing / Open Data BCN (GBFS)',
       noise: 'Open Data BCN — Mapa Estratégico de Ruido',
       terraces: 'Open Data BCN — Terrazas en la Vía Pública'
-    }
+    },
+    footerCouncilLink: 'Open Data BCN — Ayuntamiento de Barcelona',
+    footerDisclaimer:
+      'Aviso: esta aplicación es independiente y no edita ni actualiza manualmente ningún dato; muestra automáticamente registros públicos del Ayuntamiento de Barcelona (Open Data BCN), Bicing e ICGC, cuya vigencia depende exclusivamente de cada organismo.',
+    modalDisclaimerTitle: 'Responsabilidad y vigencia de los datos',
+    modalDisclaimerBody:
+      'Radar Vivienda BCN es un visor independiente y no oficial. Los datos se consultan automáticamente desde los portales oficiales sin intervención ni edición manual por parte del autor. Cualquier desfase, dato histórico (como el Mapa Estratégico de Ruido) o registro pendiente de revisión depende exclusivamente del Ayuntamiento de Barcelona (Open Data BCN), Bicing o el ICGC. Los nombres de calles y títulos de obras se muestran tal como los publica la fuente original. Este informe es orientativo y no sustituye una verificación registral o administrativa.',
+    reportDisclaimer:
+      'Datos obtenidos automáticamente del Ayuntamiento de Barcelona (Open Data BCN), Bicing e ICGC. Esta aplicación no edita ni actualiza manualmente los registros; si se detecta información desactualizada, su corrección depende exclusivamente de la fuente oficial indicada en cada bloque.'
   }
 };
 

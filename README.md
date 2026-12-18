@@ -15,8 +15,9 @@ Aplicación web pública, open-source y gratuita (**0 cuentas obligatorias, 0 cl
 2. **Obras activas en la vía pública:** intervenciones vigentes (`En execució` / `Aturada`) a `150 m` y `300 m`, motivo, estado y fecha estimada de finalización.
 3. **Calidad del aire en tiempo real:** estación oficial más cercana con lecturas horarias de `NO₂`, `PM₁₀`, `PM₂.₅` y `O₃`.
 4. **Movilidad Bicing en tiempo real:** estaciones activas en un radio de `250 m`, bicicletas mecánicas/eléctricas y anclajes libres.
-5. **Entorno acústico y terrazas:** nivel día/noche/Lden del mapa estratégico de ruido urbano y terrazas vigentes en un radio de `75 m`.
-6. **Informe imprimible (`@media print`):** exportación limpia a PDF directamente desde el navegador para compradores, inquilinos y profesionales inmobiliarios.
+5. **Entorno acústico (ruido urbano):** niveles día, noche, índice Lden y ocio nocturno del mapa estratégico de ruido de Barcelona.
+6. **Terrazas a pie de calle (`≤ 75 m`):** número de terrazas autorizadas, mesas y sillas en una tarjeta dedicada independiente.
+7. **Informe imprimible (`@media print`):** exportación limpia a PDF directamente desde el navegador para compradores, inquilinos y profesionales inmobiliarios.
 
 ## Ejecución rápida en local (Mac / Linux)
 
@@ -74,6 +75,15 @@ OFFLINE_FIXTURES=true npm start
 - [Open Data BCN — Estat d'estacions Bicing (GBFS)](https://opendata-ajuntament.barcelona.cat/data/ca/dataset/estat-estacions-bicing)
 - [Open Data BCN — Mapa estratègic de soroll i terrasses](https://opendata-ajuntament.barcelona.cat/data/ca/dataset/tramer-mapa-estrategic-soroll)
 - [ICGC Catalunya — Geocodificador oficial](https://www.icgc.cat/)
+
+## Aviso sobre el origen y actualización de los datos
+
+**Radar Vivienda BCN es un visor independiente y no oficial.** Esta aplicación **no crea, modifica ni actualiza manualmente ninguno de los registros mostrados**; todos los datos se consultan automáticamente desde los portales públicos del **Ayuntamiento de Barcelona (Open Data BCN)**, **Bicing (GBFS)** e **ICGC Catalunya**.
+
+- **Vigencia y exactitud:** la frecuencia de actualización y la exactitud de cada capa dependen exclusivamente de su organismo emisor (por ejemplo, lecturas horarias de calidad del aire frente a revisiones periódicas de HUTs, obras, terrazas o el Mapa Estratégico de Ruido).
+- **Datos desactualizados o inexactos:** si se detecta cualquier discrepancia, la corrección o actualización corresponde únicamente a la fuente oficial enlazada en cada tarjeta.
+- **Idioma de campos oficiales:** los títulos libres de obras y los nombres oficiales de calles y barrios se muestran tal como los publica la fuente original.
+- **Carácter orientativo:** el informe generado tiene finalidad informativa y no sustituye una verificación registral, técnica o administrativa oficial.
 
 ## Licencia
 

@@ -29,6 +29,10 @@ test.describe('Radar Vivienda BCN E2E', () => {
     await expect(page.getByText('En ejecución')).toBeVisible();
     await expect(page.getByText('En execució')).toHaveCount(0);
     await expect(page.getByText('Ayuntamiento de Barcelona').first()).toBeVisible();
+    await expect(page.locator('.footer-disclaimer')).toBeVisible();
+    await expect(page.locator('.footer-disclaimer')).toContainText('no edita ni actualiza manualmente');
+    await expect(page.locator('.report-disclaimer')).toBeVisible();
+    await expect(page.locator('.report-disclaimer')).toContainText('Ayuntamiento de Barcelona');
     await expect(page.getByText('HUTB-004120')).toBeVisible();
     await expect(page.getByText('Barcelona - Eixample')).toBeVisible();
     await expect(page.getByText('C. BALMES, 108')).toBeVisible();
@@ -54,6 +58,7 @@ test.describe('Radar Vivienda BCN E2E', () => {
     await page.locator('#btn-sources').click();
     const modal = page.locator('#sources-modal');
     await expect(modal).toBeVisible();
+    await expect(modal.locator('.disclaimer-box')).toBeVisible();
     const closeBtn = page.locator('#btn-close-modal');
     await expect(closeBtn).toBeInViewport();
     await closeBtn.click();
