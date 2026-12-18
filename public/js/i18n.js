@@ -86,7 +86,21 @@ export const DICTIONARIES = {
       high: 'Impacte alt',
       unavailable: 'No disponible'
     },
-    printHeaderSub: 'Informe objectiu de carrer · Dades oficials Open Data BCN · CREAWEBES'
+    printHeaderSub: 'Informe objectiu de carrer · Dades oficials Open Data BCN · CREAWEBES',
+    legendPoint: 'Punt consultat',
+    legendHut: 'Pis turístic (HUT)',
+    legendObra: 'Obra activa',
+    legendBicing: 'Estació Bicing',
+    legendTerrace: 'Terrassa (≤ 75 m)',
+    popupPoint: 'Punt consultat',
+    popupHut: 'Pis turístic',
+    popupObra: 'Obra activa',
+    popupBicing: 'Estació Bicing',
+    popupTerrace: 'Terrassa autoritzada',
+    bikesLabel: 'bicis',
+    docksLabel: 'ancoratges',
+    tablesLabel: 'taules',
+    chairsLabel: 'cadires'
   },
   es: {
     skipToReport: 'Saltar a la radiografía',
@@ -175,7 +189,21 @@ export const DICTIONARIES = {
       high: 'Impacto alto',
       unavailable: 'No disponible'
     },
-    printHeaderSub: 'Informe objetivo de calle · Datos oficiales Open Data BCN · CREAWEBES'
+    printHeaderSub: 'Informe objetivo de calle · Datos oficiales Open Data BCN · CREAWEBES',
+    legendPoint: 'Punto consultado',
+    legendHut: 'Piso turístico (HUT)',
+    legendObra: 'Obra activa',
+    legendBicing: 'Estación Bicing',
+    legendTerrace: 'Terraza (≤ 75 m)',
+    popupPoint: 'Punto consultado',
+    popupHut: 'Piso turístico',
+    popupObra: 'Obra activa',
+    popupBicing: 'Estación Bicing',
+    popupTerrace: 'Terraza autorizada',
+    bikesLabel: 'bicis',
+    docksLabel: 'anclajes',
+    tablesLabel: 'mesas',
+    chairsLabel: 'sillas'
   }
 };
 

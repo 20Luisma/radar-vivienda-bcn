@@ -152,6 +152,40 @@
           role="region"
           aria-label="Mapa interactiu de Barcelona. Fes clic en un punt per obtenir la radiografia."
         ></div>
+        <aside id="map-legend" class="map-legend" aria-label="Llegenda del mapa">
+          <ul class="legend-list">
+            <li class="legend-item">
+              <span class="radar-pin radar-pin-home legend-pin" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/><path d="M10 20v-6h4v6"/></svg>
+              </span>
+              <span data-i18n="legendPoint">Punt consultat</span>
+            </li>
+            <li class="legend-item">
+              <span class="radar-pin radar-pin-hut legend-pin" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M9 12v4M15 12v4"/></svg>
+              </span>
+              <span data-i18n="legendHut">Pis turístic (HUT)</span>
+            </li>
+            <li class="legend-item">
+              <span class="radar-pin radar-pin-obra legend-pin" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3L2.5 20h19L12 3z"/><path d="M12 10v4"/><circle cx="12" cy="17" r="0.6" fill="currentColor"/></svg>
+              </span>
+              <span data-i18n="legendObra">Obra activa</span>
+            </li>
+            <li class="legend-item">
+              <span class="radar-pin radar-pin-bicing legend-pin" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="16.5" r="3.5"/><circle cx="18" cy="16.5" r="3.5"/><path d="M6 16.5l4-7h5l3 7M10 9.5L8.5 6H6M14 9.5h2.5"/></svg>
+              </span>
+              <span data-i18n="legendBicing">Estació Bicing</span>
+            </li>
+            <li class="legend-item">
+              <span class="radar-pin radar-pin-terrace legend-pin" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11a9 9 0 0 1 18 0H3z"/><path d="M12 11v9M8 20h8"/></svg>
+              </span>
+              <span data-i18n="legendTerrace">Terrassa (≤ 75 m)</span>
+            </li>
+          </ul>
+        </aside>
         <div class="map-hint" id="map-hint" data-i18n="mapHint">
           Fes clic a qualsevol punt de Barcelona o cerca una adreça per veure la radiografia completa.
         </div>

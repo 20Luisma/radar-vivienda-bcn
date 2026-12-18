@@ -17,6 +17,13 @@ test.describe('Radar Vivienda BCN E2E', () => {
 
     await page.locator('[data-preset="eixample"]').click();
     await expect(page.locator('#report-content')).toBeVisible();
+    await expect(page.locator('#map-legend')).toBeVisible();
+    await expect(page.locator('#map-legend').getByText('Piso turístico (HUT)')).toBeVisible();
+    await expect(page.locator('#map .radar-pin-home')).toHaveCount(1);
+    await expect(page.locator('#map .radar-pin-hut').first()).toBeVisible();
+    await expect(page.locator('#map .radar-pin-obra').first()).toBeVisible();
+    await expect(page.locator('#map .radar-pin-bicing').first()).toBeVisible();
+    await expect(page.locator('#map .radar-pin-terrace').first()).toBeVisible();
     await expect(page.getByText('HUTB-004120')).toBeVisible();
     await expect(page.getByText('Barcelona - Eixample')).toBeVisible();
     await expect(page.getByText('C. BALMES, 108')).toBeVisible();

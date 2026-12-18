@@ -98,7 +98,7 @@ async function loadPoint(lat, lng, label) {
     state.lastLabel = label || data.huts.neighborhoodName || null;
     renderRadiografia(els.reportContent, els.printHeader, data, state.lastLabel, state.lang);
     setViewState('ready');
-    mapController.updateView(data);
+    mapController.updateView(data, state.lang);
     syncUrl(lat, lng, state.lang);
   } catch (err) {
     setViewState('error', err instanceof Error ? err.message : t(state.lang, 'errorNetwork'));
@@ -152,6 +152,7 @@ function setLanguage(lang) {
   applyStaticTranslations(state.lang);
   if (state.lastData) {
     renderRadiografia(els.reportContent, els.printHeader, state.lastData, state.lastLabel, state.lang);
+    mapController.updateView(state.lastData, state.lang);
     syncUrl(state.lastData.query.lat, state.lastData.query.lng, state.lang);
   } else {
     syncUrl(null, null, state.lang);
