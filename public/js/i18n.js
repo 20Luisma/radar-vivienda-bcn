@@ -113,7 +113,15 @@ export const DICTIONARIES = {
     docksShort: 'anc.',
     docksLabel: 'ancoratges',
     tablesLabel: 'taules',
-    chairsLabel: 'cadires'
+    chairsLabel: 'cadires',
+    sourcePublishers: {
+      huts: 'Open Data BCN — Ajuntament de Barcelona',
+      obras: 'Open Data BCN — Ajuntament de Barcelona',
+      airQuality: 'Open Data BCN — Xarxa de Vigilància i Previsió de la Contaminació Atmosfèrica',
+      bicing: 'Bicing / Open Data BCN (GBFS)',
+      noise: 'Open Data BCN — Mapa Estratègic de Soroll',
+      terraces: 'Open Data BCN — Terrasses en Via Pública'
+    }
   },
   es: {
     skipToReport: 'Saltar a la radiografía',
@@ -229,9 +237,36 @@ export const DICTIONARIES = {
     docksShort: 'anc.',
     docksLabel: 'anclajes',
     tablesLabel: 'mesas',
-    chairsLabel: 'sillas'
+    chairsLabel: 'sillas',
+    sourcePublishers: {
+      huts: 'Open Data BCN — Ayuntamiento de Barcelona',
+      obras: 'Open Data BCN — Ayuntamiento de Barcelona',
+      airQuality: 'Open Data BCN — Red de Vigilancia y Previsión de la Contaminación Atmosférica',
+      bicing: 'Bicing / Open Data BCN (GBFS)',
+      noise: 'Open Data BCN — Mapa Estratégico de Ruido',
+      terraces: 'Open Data BCN — Terrazas en la Vía Pública'
+    }
   }
 };
+
+const OBRA_STATUS_ES = {
+  'en execució': 'En ejecución',
+  'en execucio': 'En ejecución',
+  aturada: 'Detenida',
+  finalitzada: 'Finalizada'
+};
+
+export function translateObraStatus(status, lang) {
+  if (!status || lang !== 'es') {
+    return status || '';
+  }
+  return OBRA_STATUS_ES[String(status).trim().toLowerCase()] || status;
+}
+
+export function getPublisherName(lang, key, fallback) {
+  const dict = DICTIONARIES[lang] || DICTIONARIES.ca;
+  return dict.sourcePublishers?.[key] || fallback || '';
+}
 
 export function t(lang, key) {
   const dict = DICTIONARIES[lang] || DICTIONARIES.ca;
