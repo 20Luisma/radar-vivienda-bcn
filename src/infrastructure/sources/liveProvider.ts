@@ -1,6 +1,8 @@
 import type {
   AirQualityDataset,
   BicingStation,
+  CatastroBuilding,
+  Coordinates,
   DatasetEnvelope,
   HutRecord,
   NoiseTerracesDataset,
@@ -13,6 +15,7 @@ import type { FetchImpl } from '../httpFetch.js';
 import type { ErrorLogger } from '../logger.js';
 import { fetchAirQualityDataset } from './airQualityClient.js';
 import { fetchBicingDataset } from './bicingClient.js';
+import { fetchCatastroBuilding } from './catastroClient.js';
 import { searchBarcelonaAddresses } from './geocoderClient.js';
 import { fetchHutsDataset } from './hutsClient.js';
 import { fetchNoiseTerracesDataset } from './noiseTerracesClient.js';
@@ -24,10 +27,12 @@ export interface DataProvider {
   getAirQuality(): Promise<DatasetEnvelope<AirQualityDataset>>;
   getBicing(): Promise<DatasetEnvelope<BicingStation[]>>;
   getNoiseTerraces(): Promise<DatasetEnvelope<NoiseTerracesDataset>>;
+  getCatastro(point: Coordinates): Promise<DatasetEnvelope<CatastroBuilding>>;
   searchAddress(query: string): Promise<SearchSuggestion[]>;
 }
 
 const WEEK_TTL_SEC = 7 * 24 * 60 * 60;
+const MONTH_TTL_SEC = 30 * 24 * 60 * 60;
 
 /** Live Open Data BCN + Bicing + ICGC provider backed by resilient disk caching. */
 export class LiveDataProvider implements DataProvider {
@@ -84,6 +89,17 @@ export class LiveDataProvider implements DataProvider {
       logger: this.logger,
       ttlTerracesSec: this.config.cacheTtlDailySec,
       ttlNoiseSec: WEEK_TTL_SEC,
+      timeoutMs: this.config.fetchTimeoutMs,
+      ...(this.fetchImpl ? { fetchImpl: this.fetchImpl } : {})
+    });
+  }
+
+  getCatastro(point: Coordinates): Promise<DatasetEnvelope<CatastroBuilding>> {
+    return fetchCatastroBuilding({
+      point,
+      cache: this.cache,
+      logger: this.logger,
+      ttlSec: MONTH_TTL_SEC,
       timeoutMs: this.config.fetchTimeoutMs,
       ...(this.fetchImpl ? { fetchImpl: this.fetchImpl } : {})
     });

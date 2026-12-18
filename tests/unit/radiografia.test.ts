@@ -3,6 +3,7 @@ import { computeRadiografia } from '../../src/domain/radiografia.js';
 import type {
   AirQualityDataset,
   BicingStation,
+  CatastroBuilding,
   DatasetEnvelope,
   HutRecord,
   NoiseTerracesDataset,
@@ -136,6 +137,20 @@ describe('domain/radiografia', () => {
       ]
     };
 
+    const catastro: CatastroBuilding = {
+      cadastralRef: '9828208DF2892H',
+      address: 'CL BALMES 100',
+      distanceMeters: 0,
+      yearBuilt: 1924,
+      builtAreaM2: 2000,
+      avgResidentialAreaM2: 110,
+      primaryUse: 'Residencial',
+      totalUnits: 12,
+      residentialUnits: 10,
+      commercialUnits: 2,
+      sedeUrl: 'https://www1.sedecatastro.gob.es/'
+    };
+
     const res = computeRadiografia({
       point: POINT,
       generatedAt: TS,
@@ -144,10 +159,13 @@ describe('domain/radiografia', () => {
       airQuality: ok(air),
       bicing: ok(bicing),
       noiseTerraces: ok(noiseTerraces),
+      catastro: ok(catastro),
       sourceMeta: SOURCE_META
     });
 
     expect(res.huts.inBuildingCount).toBe(1);
+    expect(res.catastro.iteRequired).toBe(true);
+    expect(res.catastro.hutsSharePct).toBe(10);
     expect(res.huts.inRadius100mCount).toBe(3);
     expect(res.huts.totalPlaces100m).toBe(15);
     expect(res.huts.pressureLevel).toBe('moderate');
@@ -177,6 +195,7 @@ describe('domain/radiografia', () => {
       airQuality: unavailable,
       bicing: unavailable,
       noiseTerraces: unavailable,
+      catastro: unavailable,
       sourceMeta: SOURCE_META
     });
 
@@ -291,6 +310,19 @@ describe('domain/radiografia', () => {
       airQuality: ok(poorAir),
       bicing: ok(lowBicing),
       noiseTerraces: ok(veryNoisy),
+      catastro: ok({
+        cadastralRef: '1',
+        address: 'Raval',
+        distanceMeters: 0,
+        yearBuilt: 2020,
+        builtAreaM2: 500,
+        avgResidentialAreaM2: 80,
+        primaryUse: 'Residencial',
+        totalUnits: 6,
+        residentialUnits: 6,
+        commercialUnits: 0,
+        sedeUrl: 'https://www1.sedecatastro.gob.es/'
+      }),
       sourceMeta: SOURCE_META
     });
 
@@ -325,6 +357,7 @@ describe('domain/radiografia', () => {
         ],
         terraces: []
       }),
+      catastro: { status: 'unavailable' as const, fetchedAt: null, data: null },
       sourceMeta: SOURCE_META
     });
 
@@ -347,6 +380,7 @@ describe('domain/radiografia', () => {
         ],
         terraces: []
       }),
+      catastro: { status: 'unavailable' as const, fetchedAt: null, data: null },
       sourceMeta: SOURCE_META
     });
 

@@ -77,6 +77,67 @@ function renderSummaryStrip(data, lang) {
   return strip;
 }
 
+function renderCatastroCard(data, source, lang) {
+  const c = data.catastro;
+  const band = c.ageBand || 'unavailable';
+  const light =
+    band === 'ite_required' ? 'amber' : band === 'new' || band === 'mid' ? 'green' : 'neutral';
+  const badgeText = DICTIONARIES[lang].catastroBands[band] || band;
+  const card = createCard(t(lang, 'cardCatastroTitle'), badgeText, light);
+
+  if (c.cadastralRef) {
+    const metrics = el('div', 'metrics-row');
+    const yearValue =
+      c.yearBuilt !== null
+        ? `${c.yearBuilt}${c.buildingAgeYears !== null ? ` (${c.buildingAgeYears} ${t(lang, 'yearsOldShort')})` : ''}`
+        : '—';
+    metrics.appendChild(createMetric(yearValue, t(lang, 'yearBuiltLabel')));
+    metrics.appendChild(createMetric(c.residentialUnits, t(lang, 'residentialUnitsLabel')));
+    metrics.appendChild(
+      createMetric(c.commercialUnits || Math.max(0, c.totalUnits - c.residentialUnits), t(lang, 'commercialUnitsLabel'))
+    );
+    if (c.avgResidentialAreaM2 !== null) {
+      metrics.appendChild(createMetric(`${c.avgResidentialAreaM2} m²`, t(lang, 'avgAreaLabel')));
+    } else if (c.builtAreaM2 !== null) {
+      metrics.appendChild(createMetric(`${c.builtAreaM2} m²`, t(lang, 'builtAreaLabel')));
+    }
+    card.appendChild(metrics);
+
+    if (c.hutsSharePct !== null && data.huts.inBuildingCount > 0) {
+      const shareText = `${t(lang, 'hutsBuildingShare')} ${data.huts.inBuildingCount} / ${c.residentialUnits} ${t(lang, 'residentialUnitsLabel').toLowerCase()} (${c.hutsSharePct} %)`;
+      card.appendChild(el('p', 'catastro-share-note', shareText));
+    }
+
+    const meta = el('p', 'catastro-meta');
+    const details = [`${t(lang, 'cadastralRefLabel')}: ${c.cadastralRef}`];
+    if (c.primaryUse) {
+      details.push(`${t(lang, 'primaryUseLabel')}: ${c.primaryUse}`);
+    }
+    if (c.builtAreaM2 !== null) {
+      details.push(`${c.builtAreaM2} m²`);
+    }
+    if (c.address) {
+      details.push(c.address);
+    }
+    meta.appendChild(document.createTextNode(details.join(' · ')));
+    if (c.sedeUrl) {
+      meta.appendChild(document.createTextNode(' · '));
+      const link = el('a', 'catastro-link', t(lang, 'catastroSedeLink'));
+      link.href = c.sedeUrl;
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+      meta.appendChild(link);
+    }
+    card.appendChild(meta);
+  } else if (c.status !== 'unavailable') {
+    card.appendChild(el('p', 'card-source-note', t(lang, 'catastroNoBuilding')));
+  }
+
+  appendLayerNotice(card, c.status, lang);
+  appendSourceFooter(card, source, lang, 'catastro');
+  return card;
+}
+
 function renderHutsCard(data, source, lang) {
   const levelLabel = DICTIONARIES[lang].levels[data.huts.pressureLevel] || data.huts.pressureLevel;
   const card = createCard(t(lang, 'cardHutsTitle'), levelLabel, data.summary.huts);
@@ -251,6 +312,7 @@ export function renderRadiografia(container, printHeader, data, addressLabel, la
 
   const sourceByKey = Object.fromEntries(data.sources.map((s) => [s.key, s]));
   const grid = el('div', 'cards-grid');
+  grid.appendChild(renderCatastroCard(data, sourceByKey.catastro, lang));
   grid.appendChild(renderHutsCard(data, sourceByKey.huts, lang));
   grid.appendChild(renderObrasCard(data, sourceByKey.obras, lang));
   grid.appendChild(renderAirCard(data, sourceByKey.airQuality, lang));

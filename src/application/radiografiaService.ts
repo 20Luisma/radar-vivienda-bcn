@@ -34,12 +34,13 @@ export class RadiografiaService {
   ) {}
 
   async getRadiografia(point: Coordinates): Promise<RadiografiaResult> {
-    const [hutsRes, obrasRes, airRes, bicingRes, noiseRes] = await Promise.allSettled([
+    const [hutsRes, obrasRes, airRes, bicingRes, noiseRes, catastroRes] = await Promise.allSettled([
       this.provider.getHuts(),
       this.provider.getObras(),
       this.provider.getAirQuality(),
       this.provider.getBicing(),
-      this.provider.getNoiseTerraces()
+      this.provider.getNoiseTerraces(),
+      this.provider.getCatastro(point)
     ]);
 
     return computeRadiografia({
@@ -50,6 +51,7 @@ export class RadiografiaService {
       airQuality: settleToEnvelope(airRes, 'airQuality', this.logger),
       bicing: settleToEnvelope(bicingRes, 'bicing', this.logger),
       noiseTerraces: settleToEnvelope(noiseRes, 'noiseTerraces', this.logger),
+      catastro: settleToEnvelope(catastroRes, 'catastro', this.logger),
       sourceMeta: SOURCE_META
     });
   }

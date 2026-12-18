@@ -1,6 +1,8 @@
 import type {
   AirQualityDataset,
   BicingStation,
+  CatastroBuilding,
+  Coordinates,
   DatasetEnvelope,
   HutRecord,
   NoiseTerracesDataset,
@@ -151,6 +153,21 @@ const FIXTURE_NOISE_TERRACES: NoiseTerracesDataset = {
   ]
 };
 
+const FIXTURE_CATASTRO: CatastroBuilding = {
+  cadastralRef: '9828208DF2892H',
+  address: 'CL BALMES 100, BARCELONA',
+  distanceMeters: 0,
+  yearBuilt: 1924,
+  builtAreaM2: 2480,
+  avgResidentialAreaM2: 118,
+  primaryUse: 'Residencial',
+  totalUnits: 18,
+  residentialUnits: 16,
+  commercialUnits: 2,
+  sedeUrl:
+    'https://www1.sedecatastro.gob.es/CYCBienInmueble/OVCListaBienes.aspx?del=8&muni=900&rc1=9828208&rc2=DF2892H'
+};
+
 const FIXTURE_SUGGESTIONS: SearchSuggestion[] = [
   {
     label: 'Carrer de Balmes 98-100, Barcelona',
@@ -195,6 +212,10 @@ export class FixtureDataProvider implements DataProvider {
 
   async getNoiseTerraces(): Promise<DatasetEnvelope<NoiseTerracesDataset>> {
     return { status: 'ok', fetchedAt: FIXED_TIME, data: FIXTURE_NOISE_TERRACES };
+  }
+
+  async getCatastro(_point: Coordinates): Promise<DatasetEnvelope<CatastroBuilding>> {
+    return { status: 'ok', fetchedAt: FIXED_TIME, data: FIXTURE_CATASTRO };
   }
 
   async searchAddress(query: string): Promise<SearchSuggestion[]> {

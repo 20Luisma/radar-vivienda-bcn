@@ -15,6 +15,7 @@ export const DICTIONARIES = {
     emptyBody:
       'Selecciona una adreça al cercador, tria un barri de mostra o fes clic directament sobre el mapa per consultar dades oficials en temps real sobre habitatges turístics, obres actives, qualitat de l’aire, Bicing i soroll.',
     pillarHuts: 'Pisos turístics legals (HUTs) a l’edifici i a 100 m',
+    pillarCatastro: 'Fitxa de l’edifici (Cadastre): any de construcció, habitatges i ITE',
     pillarObras: 'Obres actives a 150 m i 300 m amb data prevista de fi',
     pillarAir: 'Qualitat de l’aire oficial (NO₂, PM₁₀, PM₂.₅ i O₃)',
     pillarBicing: 'Estacions Bicing en un radi de 250 m',
@@ -41,6 +42,18 @@ export const DICTIONARIES = {
     cardBicingTitle: 'Mobilitat Bicing (radi 250 m)',
     cardNoiseTitle: 'Entorn acústic (soroll urbà)',
     cardTerracesTitle: 'Terrasses a peu de carrer (≤ 75 m)',
+    cardCatastroTitle: 'Fitxa de l’edifici (Cadastre)',
+    yearBuiltLabel: 'Any de construcció',
+    residentialUnitsLabel: 'Habitatges',
+    commercialUnitsLabel: 'Locals / altres',
+    avgAreaLabel: 'Superfície mitjana',
+    builtAreaLabel: 'Superfície construïda',
+    cadastralRefLabel: 'Ref. cadastral',
+    primaryUseLabel: 'Ús principal',
+    catastroSedeLink: 'Veure a la Seu del Cadastre',
+    catastroNoBuilding: 'No s’ha detectat cap parcel·la edificada a menys de 35 m d’aquest punt.',
+    hutsBuildingShare: 'Pisos turístics a aquesta finca:',
+    yearsOldShort: 'anys',
     inBuilding: 'A la finca (≤ 18 m)',
     in100m: 'A 100 m',
     places100m: 'Places turístiques',
@@ -97,6 +110,12 @@ export const DICTIONARIES = {
       high: 'Alta concentració',
       unavailable: 'No disponible'
     },
+    catastroBands: {
+      new: 'Finca recent',
+      mid: 'Edifici consolidat',
+      ite_required: 'ITE obligatòria (≥ 45 anys)',
+      unavailable: 'No disponible'
+    },
     printHeaderSub: 'Informe objectiu de carrer · Dades oficials Open Data BCN · CREAWEBES',
     legendPoint: 'Punt consultat',
     legendHut: 'Pis turístic (HUT)',
@@ -120,16 +139,17 @@ export const DICTIONARIES = {
       airQuality: 'Open Data BCN — Xarxa de Vigilància i Previsió de la Contaminació Atmosfèrica',
       bicing: 'Bicing / Open Data BCN (GBFS)',
       noise: 'Open Data BCN — Mapa Estratègic de Soroll',
-      terraces: 'Open Data BCN — Terrasses en Via Pública'
+      terraces: 'Open Data BCN — Terrasses en Via Pública',
+      catastro: 'Seu Electrònica del Cadastre — Ministeri d’Hisenda'
     },
     footerCouncilLink: 'Open Data BCN — Ajuntament de Barcelona',
     footerDisclaimer:
-      'Avís: aquesta aplicació és independent i no edita ni actualitza manualment cap dada; mostra automàticament registres públics de l’Ajuntament de Barcelona (Open Data BCN), Bicing i ICGC, la vigència dels quals depèn exclusivament de cada organisme.',
+      'Avís: aquesta aplicació és independent i no edita ni actualitza manualment cap dada; mostra automàticament registres públics de l’Ajuntament de Barcelona (Open Data BCN), Cadastre, Bicing i ICGC, la vigència dels quals depèn exclusivament de cada organisme.',
     modalDisclaimerTitle: 'Responsabilitat i vigència de les dades',
     modalDisclaimerBody:
-      'Radar Vivienda BCN és un visor independent i no oficial. Les dades es consulten automàticament dels portals oficials sense intervenció ni edició manual per part de l’autor. Qualsevol desfasament, dada històrica (com el Mapa Estratègic de Soroll) o registre pendent de revisió depèn exclusivament de l’Ajuntament de Barcelona (Open Data BCN), Bicing o l’ICGC. Els noms de carrers i títols d’obres es mostren tal com els publica la font original. Aquest informe és orientatiu i no substitueix una verificació registral o administrativa.',
+      'Radar Vivienda BCN és un visor independent i no oficial. Les dades es consulten automàticament dels portals oficials sense intervenció ni edició manual per part de l’autor. Qualsevol desfasament, dada històrica (com el Mapa Estratègic de Soroll) o registre pendent de revisió depèn exclusivament de l’Ajuntament de Barcelona (Open Data BCN), Cadastre, Bicing o l’ICGC. Els noms de carrers i títols d’obres es mostren tal com els publica la font original. Aquest informe és orientatiu i no substitueix una verificació registral o administrativa.',
     reportDisclaimer:
-      'Dades obtingudes automàticament de l’Ajuntament de Barcelona (Open Data BCN), Bicing i ICGC. Aquesta aplicació no edita ni actualitza manualment els registres; si detectes dades desactualitzades, la seva correcció depèn exclusivament de la font oficial indicada a cada bloc.'
+      'Dades obtingudes automàticament de l’Ajuntament de Barcelona (Open Data BCN), Cadastre, Bicing i ICGC. Aquesta aplicació no edita ni actualitza manualment els registres; si detectes dades desactualitzades, la seva correcció depèn exclusivament de la font oficial indicada a cada bloc.'
   },
   es: {
     skipToReport: 'Saltar a la radiografía',
@@ -147,6 +167,7 @@ export const DICTIONARIES = {
     emptyBody:
       'Selecciona una dirección en el buscador, elige un barrio de muestra o haz clic directamente sobre el mapa para consultar datos oficiales en tiempo real sobre viviendas turísticas, obras activas, calidad del aire, Bicing y ruido.',
     pillarHuts: 'Pisos turísticos legales (HUTs) en el edificio y a 100 m',
+    pillarCatastro: 'Ficha del edificio (Catastro): año de construcción, viviendas e ITE',
     pillarObras: 'Obras activas a 150 m y 300 m con fecha prevista de fin',
     pillarAir: 'Calidad del aire oficial (NO₂, PM₁₀, PM₂.₅ y O₃)',
     pillarBicing: 'Estaciones Bicing en un radio de 250 m',
@@ -173,6 +194,18 @@ export const DICTIONARIES = {
     cardBicingTitle: 'Movilidad Bicing (radio 250 m)',
     cardNoiseTitle: 'Entorno acústico (ruido urbano)',
     cardTerracesTitle: 'Terrazas a pie de calle (≤ 75 m)',
+    cardCatastroTitle: 'Ficha del edificio (Catastro)',
+    yearBuiltLabel: 'Año de construcción',
+    residentialUnitsLabel: 'Viviendas',
+    commercialUnitsLabel: 'Locales / otros',
+    avgAreaLabel: 'Superficie media',
+    builtAreaLabel: 'Superficie construida',
+    cadastralRefLabel: 'Ref. catastral',
+    primaryUseLabel: 'Uso principal',
+    catastroSedeLink: 'Ver en Sede del Catastro',
+    catastroNoBuilding: 'No se ha detectado ninguna parcela edificada a menos de 35 m de este punto.',
+    hutsBuildingShare: 'Pisos turísticos en esta finca:',
+    yearsOldShort: 'años',
     inBuilding: 'En la finca (≤ 18 m)',
     in100m: 'A 100 m',
     places100m: 'Plazas turísticas',
@@ -229,6 +262,12 @@ export const DICTIONARIES = {
       high: 'Alta concentración',
       unavailable: 'No disponible'
     },
+    catastroBands: {
+      new: 'Finca reciente',
+      mid: 'Edificio consolidado',
+      ite_required: 'ITE obligatoria (≥ 45 años)',
+      unavailable: 'No disponible'
+    },
     printHeaderSub: 'Informe objetivo de calle · Datos oficiales Open Data BCN · CREAWEBES',
     legendPoint: 'Punto consultado',
     legendHut: 'Piso turístico (HUT)',
@@ -252,16 +291,17 @@ export const DICTIONARIES = {
       airQuality: 'Open Data BCN — Red de Vigilancia y Previsión de la Contaminación Atmosférica',
       bicing: 'Bicing / Open Data BCN (GBFS)',
       noise: 'Open Data BCN — Mapa Estratégico de Ruido',
-      terraces: 'Open Data BCN — Terrazas en la Vía Pública'
+      terraces: 'Open Data BCN — Terrazas en la Vía Pública',
+      catastro: 'Sede Electrónica del Catastro — Ministerio de Hacienda'
     },
     footerCouncilLink: 'Open Data BCN — Ayuntamiento de Barcelona',
     footerDisclaimer:
-      'Aviso: esta aplicación es independiente y no edita ni actualiza manualmente ningún dato; muestra automáticamente registros públicos del Ayuntamiento de Barcelona (Open Data BCN), Bicing e ICGC, cuya vigencia depende exclusivamente de cada organismo.',
+      'Aviso: esta aplicación es independiente y no edita ni actualiza manualmente ningún dato; muestra automáticamente registros públicos del Ayuntamiento de Barcelona (Open Data BCN), Catastro, Bicing e ICGC, cuya vigencia depende exclusivamente de cada organismo.',
     modalDisclaimerTitle: 'Responsabilidad y vigencia de los datos',
     modalDisclaimerBody:
-      'Radar Vivienda BCN es un visor independiente y no oficial. Los datos se consultan automáticamente desde los portales oficiales sin intervención ni edición manual por parte del autor. Cualquier desfase, dato histórico (como el Mapa Estratégico de Ruido) o registro pendiente de revisión depende exclusivamente del Ayuntamiento de Barcelona (Open Data BCN), Bicing o el ICGC. Los nombres de calles y títulos de obras se muestran tal como los publica la fuente original. Este informe es orientativo y no sustituye una verificación registral o administrativa.',
+      'Radar Vivienda BCN es un visor independiente y no oficial. Los datos se consultan automáticamente desde los portales oficiales sin intervención ni edición manual por parte del autor. Cualquier desfase, dato histórico (como el Mapa Estratégico de Ruido) o registro pendiente de revisión depende exclusivamente del Ayuntamiento de Barcelona (Open Data BCN), Catastro, Bicing o el ICGC. Los nombres de calles y títulos de obras se muestran tal como los publica la fuente original. Este informe es orientativo y no sustituye una verificación registral o administrativa.',
     reportDisclaimer:
-      'Datos obtenidos automáticamente del Ayuntamiento de Barcelona (Open Data BCN), Bicing e ICGC. Esta aplicación no edita ni actualiza manualmente los registros; si se detecta información desactualizada, su corrección depende exclusivamente de la fuente oficial indicada en cada bloque.'
+      'Datos obtenidos automáticamente del Ayuntamiento de Barcelona (Open Data BCN), Catastro, Bicing e ICGC. Esta aplicación no edita ni actualiza manualmente los registros; si se detecta información desactualizada, su corrección depende exclusivamente de la fuente oficial indicada en cada bloque.'
   }
 };
 

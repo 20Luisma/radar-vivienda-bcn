@@ -16,7 +16,11 @@ export const OFFICIAL_URLS = {
     'https://opendata-ajuntament.barcelona.cat/data/dataset/9cefbfa2-bcdf-44a0-b63a-372b48f9da93/resource/ca298802-c798-4750-b078-021af11ce46b/download',
   noiseTramerCsv:
     'https://opendata-ajuntament.barcelona.cat/data/dataset/34fb5caa-d1bb-40ae-b0f4-d5ea531555ae/resource/3ef70228-789c-47f7-8712-d3789b01a82e/download/2017_tramer_mapa_estrategic_soroll_bcn.csv',
-  icgcGeocoder: 'https://eines.icgc.cat/geocodificador/autocompletar'
+  icgcGeocoder: 'https://eines.icgc.cat/geocodificador/autocompletar',
+  catastroRcCoorDist:
+    'https://ovc.catastro.meh.es/OVCServWeb/OVCWcfCallejero/COVCCoordenadas.svc/json/Consulta_RCCOOR_Distancia',
+  catastroDnprc:
+    'https://ovc.catastro.meh.es/OVCServWeb/OVCWcfCallejero/COVCCallejero.svc/json/Consulta_DNPRC'
 } as const;
 
 export const SOURCE_META = {
@@ -39,5 +43,9 @@ export const SOURCE_META = {
   noiseTerraces: {
     publisher: 'Open Data BCN — Mapa Estratègic de Soroll i Terrasses',
     datasetUrl: 'https://opendata-ajuntament.barcelona.cat/data/ca/dataset/tramer-mapa-estrategic-soroll'
+  },
+  catastro: {
+    publisher: 'Sede Electrónica del Catastro — Ministerio de Hacienda',
+    datasetUrl: 'https://www.sedecatastro.gob.es/'
   }
 } as const;
