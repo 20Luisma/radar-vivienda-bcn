@@ -133,6 +133,7 @@ export const DICTIONARIES = {
     docksLabel: 'ancoratges',
     tablesLabel: 'taules',
     chairsLabel: 'cadires',
+    placesLabel: 'places',
     sourcePublishers: {
       huts: 'Open Data BCN — Ajuntament de Barcelona',
       obras: 'Open Data BCN — Ajuntament de Barcelona',
@@ -285,6 +286,7 @@ export const DICTIONARIES = {
     docksLabel: 'anclajes',
     tablesLabel: 'mesas',
     chairsLabel: 'sillas',
+    placesLabel: 'plazas',
     sourcePublishers: {
       huts: 'Open Data BCN — Ayuntamiento de Barcelona',
       obras: 'Open Data BCN — Ayuntamiento de Barcelona',

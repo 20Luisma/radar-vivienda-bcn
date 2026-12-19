@@ -153,7 +153,9 @@ function renderHutsCard(data, source, lang) {
   if (data.huts.nearest.length > 0) {
     const list = el('ul', 'detail-list');
     for (const item of data.huts.nearest.slice(0, 4)) {
-      list.appendChild(el('li', '', `${item.address} · ${item.license} · ${item.places} pl. (${item.distanceMeters} m)`));
+      list.appendChild(
+        el('li', '', `${item.address} · ${item.license} · ${item.places} ${t(lang, 'placesLabel')} (${item.distanceMeters} m)`)
+      );
     }
     card.appendChild(list);
   } else if (data.huts.status !== 'unavailable') {
