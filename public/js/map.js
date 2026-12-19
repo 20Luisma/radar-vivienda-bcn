@@ -112,7 +112,7 @@ export function initRadarMap(containerId, onSelectPoint) {
         title: label
       }).addTo(layerGroup);
       marker.bindTooltip(`${t(lang, 'popupHut')} · ${hut.distanceMeters} m`, { direction: 'top' });
-      bindSafePopup(marker, label, `${hut.address} · ${hut.places} pl. (${hut.distanceMeters} m)`);
+      bindSafePopup(marker, label, `${hut.address} · ${hut.places} ${t(lang, 'placesLabel')} (${hut.distanceMeters} m)`);
     }
 
     for (const obra of data.obras.nearby) {

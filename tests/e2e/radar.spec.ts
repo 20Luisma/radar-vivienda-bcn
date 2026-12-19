@@ -39,6 +39,7 @@ test.describe('Radar Vivienda BCN E2E', () => {
     await expect(page.locator('.report-disclaimer')).toBeVisible();
     await expect(page.locator('.report-disclaimer')).toContainText('Ayuntamiento de Barcelona');
     await expect(page.getByText('HUTB-004120')).toBeVisible();
+    await expect(page.getByText(/HUTB-004120 · 4 plazas/)).toBeVisible();
     await expect(page.getByText('Barcelona - Eixample')).toBeVisible();
     await expect(page.getByText('C. BALMES, 108')).toBeVisible();
     await expect(page.getByRole('button', { name: /Exportar \/ Imprimir PDF/i })).toBeVisible();
