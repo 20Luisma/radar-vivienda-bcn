@@ -133,4 +133,58 @@ describe('HTTP API and security integration', () => {
     expect(third.status).toBe(429);
     expect(third.headers.get('retry-after')).toBeTruthy();
   });
+
+  it('serves stateless MCP endpoint (/mcp) with CORS, discovery, JSON-RPC and limits', async () => {
+    const baseUrl = await startTestServer(new FixtureDataProvider(), 20);
+
+    const cors = await fetch(`${baseUrl}/mcp`, { method: 'OPTIONS' });
+    expect(cors.status).toBe(204);
+    expect(cors.headers.get('access-control-allow-origin')).toBe('*');
+
+    const discovery = await fetch(`${baseUrl}/mcp`);
+    expect(discovery.status).toBe(200);
+    const meta = (await discovery.json()) as { transport: string; tools: unknown[] };
+    expect(meta.transport).toBe('streamable-http');
+    expect(meta.tools).toHaveLength(4);
+
+    const putRes = await fetch(`${baseUrl}/mcp`, { method: 'PUT' });
+    expect(putRes.status).toBe(405);
+
+    const notifRes = await fetch(`${baseUrl}/mcp`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ jsonrpc: '2.0', method: 'notifications/initialized' })
+    });
+    expect(notifRes.status).toBe(202);
+
+    const badJson = await fetch(`${baseUrl}/mcp`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: '{not-json'
+    });
+    expect(badJson.status).toBe(400);
+    const badBody = (await badJson.json()) as { error: { code: number } };
+    expect(badBody.error.code).toBe(-32700);
+
+    const oversized = await fetch(`${baseUrl}/mcp`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ jsonrpc: '2.0', id: 1, method: 'ping', pad: 'x'.repeat(35_000) })
+    });
+    expect(oversized.status).toBe(413);
+
+    const callRes = await fetch(`${baseUrl}/mcp`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        jsonrpc: '2.0',
+        id: 7,
+        method: 'tools/call',
+        params: { name: 'comparar_viviendas_barcelona', arguments: { direccion_a: 'Balmes', direccion_b: 'Sant Pau' } }
+      })
+    });
+    expect(callRes.status).toBe(200);
+    const callBody = (await callRes.json()) as { result: { isError: boolean } };
+    expect(callBody.result.isError).toBe(false);
+  });
 });
