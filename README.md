@@ -3,6 +3,7 @@
 # Radar Vivienda BCN
 
 [![CI](https://github.com/20Luisma/radar-vivienda-bcn/actions/workflows/ci.yml/badge.svg)](https://github.com/20Luisma/radar-vivienda-bcn/actions/workflows/ci.yml)
+[![MCP Registry](https://img.shields.io/badge/MCP%20Registry-active-0b4f6c)](https://registry.modelcontextprotocol.io/v0.1/servers?search=radar-vivienda-bcn)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
 Aplicación web pública, open-source y gratuita (**0 cuentas obligatorias, 0 claves de API de pago**) que genera una **radiografía objetiva calle por calle antes de alquilar o comprar vivienda en Barcelona**, cruzando en tiempo real datos oficiales de **Open Data BCN** (Ayuntamiento de Barcelona), **Bicing (GBFS)** e **ICGC Catalunya**.
@@ -64,7 +65,7 @@ OFFLINE_FIXTURES=true npm start
 Cualquier cliente compatible con MCP (Claude, Cursor, Antigravity, etc.) puede conectarse directamente al servidor remoto sin instalar nada ni usar claves de API:
 
 - **URL remota (`streamable-http`):** `https://viviendabcn.creawebes.com/mcp`
-- **Manifiesto de registro:** [`server.json`](server.json) (`io.github.20Luisma/radar-vivienda-bcn`)
+- **Official MCP Registry (activo):** [`io.github.20Luisma/radar-vivienda-bcn`](https://registry.modelcontextprotocol.io/v0.1/servers?search=radar-vivienda-bcn) (manifiesto [`server.json`](server.json))
 - **Transporte local (`stdio`):** `npm run build && npm run start:mcp`
 
 ### Herramientas expuestas (solo lectura)

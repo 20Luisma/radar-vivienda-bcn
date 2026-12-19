@@ -3,6 +3,7 @@
 # Radar Vivienda BCN
 
 [![CI](https://github.com/20Luisma/radar-vivienda-bcn/actions/workflows/ci.yml/badge.svg)](https://github.com/20Luisma/radar-vivienda-bcn/actions/workflows/ci.yml)
+[![MCP Registry](https://img.shields.io/badge/MCP%20Registry-active-0b4f6c)](https://registry.modelcontextprotocol.io/v0.1/servers?search=radar-vivienda-bcn)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
 Public, open-source, zero-cost web application (**no mandatory accounts, no paid API keys**) providing an **objective street-by-street urban report before renting or buying housing in Barcelona**, combining live official datasets from **Open Data BCN** (Barcelona City Council), **Bicing (GBFS)**, and **ICGC Catalunya**.
@@ -64,7 +65,7 @@ OFFLINE_FIXTURES=true npm start
 Any MCP-compatible client (Claude, Cursor, Antigravity, etc.) can connect directly to the remote endpoint with no installation or API keys:
 
 - **Remote URL (`streamable-http`):** `https://viviendabcn.creawebes.com/mcp`
-- **Registry manifest:** [`server.json`](server.json) (`io.github.20Luisma/radar-vivienda-bcn`)
+- **Official MCP Registry (active):** [`io.github.20Luisma/radar-vivienda-bcn`](https://registry.modelcontextprotocol.io/v0.1/servers?search=radar-vivienda-bcn) (manifest [`server.json`](server.json))
 - **Local transport (`stdio`):** `npm run build && npm run start:mcp`
 
 ### Exposed read-only tools
