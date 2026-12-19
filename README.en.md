@@ -56,7 +56,33 @@ OFFLINE_FIXTURES=true npm start
 
 - `GET /api/health` — Service health and runtime mode (`live` or `fixtures`).
 - `GET /api/search?q=<address>` — Address autocomplete strictly filtered to Barcelona municipality (ICGC).
-- `GET /api/radiografia?lat=<lat>&lng=<lng>` — Full JSON report across all 5 layers, traffic-light summaries, and source attribution.
+- `GET /api/radiografia?lat=<lat>&lng=<lng>` — Full JSON report across all 6 official layers, traffic-light summaries, and source attribution.
+- `GET / POST /mcp` — Public, stateless, zero-auth **Model Context Protocol (MCP)** server (*Streamable HTTP*).
+
+## Public MCP server (`/mcp` & `stdio`)
+
+Any MCP-compatible client (Claude, Cursor, Antigravity, etc.) can connect directly to the remote endpoint with no installation or API keys:
+
+- **Remote URL (`streamable-http`):** `https://viviendabcn.creawebes.com/mcp`
+- **Registry manifest:** [`server.json`](server.json) (`io.github.20Luisma/radar-vivienda-bcn`)
+- **Local transport (`stdio`):** `npm run build && npm run start:mcp`
+
+### Exposed read-only tools
+1. `buscar_direcciones_barcelona` — Official autocomplete restricted to Barcelona (ICGC).
+2. `analizar_coordenadas_barcelona` — Full urban report by WGS84 coordinates.
+3. `analizar_direccion_barcelona` — Geocodes and analyzes a Barcelona address (Cadastre, HUTs, road works, air, Bicing, noise, and terraces).
+4. `comparar_viviendas_barcelona` — Side-by-side comparison of two candidate Barcelona addresses before renting or buying.
+
+### Quick client configuration (Streamable HTTP)
+```json
+{
+  "mcpServers": {
+    "radar-vivienda-bcn": {
+      "url": "https://viviendabcn.creawebes.com/mcp"
+    }
+  }
+}
+```
 
 ## Architecture & quality
 

@@ -3,6 +3,7 @@ import path from 'node:path';
 import type { RadiografiaService } from '../../application/radiografiaService.js';
 import type { AppConfig } from '../../infrastructure/config.js';
 import type { ErrorLogger } from '../../infrastructure/logger.js';
+import { handleMcpHttpRequest } from '../mcp/httpHandler.js';
 import {
   applySecurityHeaders,
   getClientIp,
@@ -130,13 +131,18 @@ export function createHttpServer(options: HttpServerOptions): Server {
     applySecurityHeaders(res);
     const method = req.method ?? 'GET';
 
-    if (method !== 'GET' && method !== 'HEAD') {
-      sendJson(res, 405, { error: 'method_not_allowed', message: 'Solo se admiten GET y HEAD.' });
-      return;
-    }
-
     try {
       const url = new URL(req.url ?? '/', `http://${req.headers.host ?? '127.0.0.1'}`);
+      if (url.pathname === '/mcp' || url.pathname === '/mcp/') {
+        await handleMcpHttpRequest(req, res, options.service, rateLimiter);
+        return;
+      }
+
+      if (method !== 'GET' && method !== 'HEAD') {
+        sendJson(res, 405, { error: 'method_not_allowed', message: 'Solo se admiten GET y HEAD.' });
+        return;
+      }
+
       if (url.pathname.startsWith('/api/')) {
         await handleApiRoute(url, req, res, options.service, options.config, rateLimiter);
         return;

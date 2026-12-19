@@ -1,9 +1,28 @@
 {
   "name": "radar-vivienda-bcn",
-  "version": "1.0.0",
-  "description": "Radiografía objetiva calle por calle antes de alquilar o comprar vivienda en Barcelona con datos oficiales de Open Data BCN",
+  "version": "1.1.0",
+  "mcpName": "io.github.20Luisma/radar-vivienda-bcn",
+  "description": "Radiografía objetiva calle por calle antes de alquilar o comprar vivienda en Barcelona con datos oficiales de Open Data BCN y servidor MCP público",
   "type": "module",
   "license": "MIT",
+  "homepage": "https://viviendabcn.creawebes.com",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/20Luisma/radar-vivienda-bcn.git"
+  },
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "barcelona",
+    "opendata",
+    "catastro",
+    "housing",
+    "proptech",
+    "bicing"
+  ],
+  "bin": {
+    "radar-vivienda-bcn-mcp": "./dist/interfaces/mcp/stdio.js"
+  },
   "engines": {
     "node": ">=20.0.0"
   },
@@ -11,6 +30,7 @@
     "dev": "tsx watch src/interfaces/http/index.ts",
     "build": "tsc -p tsconfig.build.json",
     "start": "node dist/interfaces/http/index.js",
+    "start:mcp": "node dist/interfaces/mcp/stdio.js",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
     "test:coverage": "vitest run --coverage",
