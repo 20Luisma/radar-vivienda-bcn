@@ -2,7 +2,7 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "io.github.20Luisma/radar-vivienda-bcn",
   "title": "Radar Vivienda BCN",
-  "description": "Public, zero-cost MCP server providing street- and building-level housing reports in Barcelona from official Open Data BCN, Cadastre (Catastro), Bicing (GBFS), and ICGC datasets.",
+  "description": "Barcelona housing reports from Open Data BCN, Catastro, Bicing, and ICGC official datasets.",
   "repository": {
     "url": "https://github.com/20Luisma/radar-vivienda-bcn",
     "source": "github"
