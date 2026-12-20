@@ -89,6 +89,29 @@ Any MCP-compatible client (Claude, Cursor, Antigravity, etc.) can connect direct
 
 ## Architecture & quality
 
+```mermaid
+flowchart LR
+  WEB["Web UI (Leaflet · CA/ES · PDF)"]
+  MCP["MCP Clients (HTTP /mcp · Stdio)"]
+  INT["Interfaces (node:http · CSP · Rate Limit)"]
+  APP["Application (RadiografiaService · Promise.allSettled)"]
+  DOM["Pure Domain (Haversine · UTM 31N to WGS84 · CSV)"]
+  INF["Infrastructure (Queue + Retry 429/503 · Disk Cache)"]
+  SRC["Official Sources (Cadastre · Open Data BCN · Bicing GBFS · ICGC)"]
+
+  WEB --> INT
+  MCP --> INT
+  INT --> APP
+  APP --> DOM
+  APP --> INF
+  INF --> SRC
+```
+
+**Key engineering decisions:**
+- **Resilience to upstream HTTP 429/503:** per-host request queue, retries with `AbortSignal.timeout`, and atomic disk caching (`storage/.cache/`) with honest degradation (`stale` / `unavailable`) instead of silent failures.
+- **Pure geodesy with zero heavy dependencies:** ETRS89 UTM 31N → WGS84 conversion and Haversine distances live in `src/domain/`, decoupled from Node and network for fast deterministic unit tests.
+- **Dual delivery over one core:** both the bilingual web app (`CA/ES` + `@media print`) and the public stateless MCP server (`/mcp`) share the exact same report service behind defensive headers and IP rate limiting.
+
 - **Lightweight Clean Architecture:**
   - `src/domain/`: pure geospatial logic (Haversine, ETRS89 UTM 31N to WGS84 projection, CSV parser, report aggregation) with zero Node or network dependencies.
   - `src/application/`: resilient parallel orchestration (`Promise.allSettled`).

@@ -89,6 +89,29 @@ Cualquier cliente compatible con MCP (Claude, Cursor, Antigravity, etc.) puede c
 
 ## Arquitectura y calidad
 
+```mermaid
+flowchart LR
+  WEB["Web UI (Leaflet · CA/ES · PDF)"]
+  MCP["Clientes MCP (HTTP /mcp · Stdio)"]
+  INT["Interfaces (node:http · CSP · Rate Limit)"]
+  APP["Aplicación (RadiografiaService · Promise.allSettled)"]
+  DOM["Dominio Puro (Haversine · UTM 31N a WGS84 · CSV)"]
+  INF["Infraestructura (Cola + Retry 429/503 · Caché Disco)"]
+  SRC["Fuentes Oficiales (Catastro · Open Data BCN · Bicing GBFS · ICGC)"]
+
+  WEB --> INT
+  MCP --> INT
+  INT --> APP
+  APP --> DOM
+  APP --> INF
+  INF --> SRC
+```
+
+**Decisiones técnicas clave:**
+- **Resiliencia ante HTTP 429/503 en APIs públicas:** cola secuencial por host, reintentos con `AbortSignal.timeout` y caché atómica en disco (`storage/.cache/`) con degradación honesta (`stale` / `unavailable`) para evitar caídas en cascada.
+- **Geodesia pura sin dependencias externas:** conversión ETRS89 UTM 31N → WGS84 y distancias Haversine en `src/domain/`, aisladas de Node y red para tests rápidos y deterministas.
+- **Doble canal sobre el mismo núcleo:** la web bilingüe (`CA/ES` + `@media print`) y el servidor MCP público (`/mcp` sin estado) reutilizan el mismo servicio de radiografía con cabeceras defensivas y rate limiting.
+
 - **Clean Architecture ligera:**
   - `src/domain/`: cálculos geoespaciales puros (Haversine, conversión ETRS89 UTM 31N a WGS84, parser CSV y agregación de radiografía) sin dependencias de Node ni red.
   - `src/application/`: orquestación paralela resiliente (`Promise.allSettled`).
