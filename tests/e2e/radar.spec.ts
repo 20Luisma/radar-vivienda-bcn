@@ -28,6 +28,7 @@ test.describe('Radar Vivienda BCN E2E', () => {
     await expect(page.getByRole('heading', { name: 'Ficha del edificio (Catastro)' })).toBeVisible();
     await expect(page.getByText('9828208DF2892H')).toBeVisible();
     await expect(page.getByText('1924')).toBeVisible();
+    await expect(page.getByText('Año de construcción / reforma')).toBeVisible();
     await expect(page.getByText('ITE obligatoria (≥ 45 años)')).toBeVisible();
     await expect(page.getByText('Sede Electrónica del Catastro').first()).toBeVisible();
     await expect(page.getByRole('heading', { name: 'Terrazas a pie de calle (≤ 75 m)' })).toBeVisible();
