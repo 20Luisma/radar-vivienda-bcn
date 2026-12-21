@@ -11,11 +11,16 @@ test.describe('Radar Vivienda BCN E2E', () => {
     await expect(page.locator('#map')).toBeVisible();
     await expect(page.locator('label[for="address-search"]')).toBeAttached();
 
+    await expect(page.getByRole('heading', { name: 'Pròximament · Roadmap obert' })).toBeVisible();
+
     await page.getByRole('button', { name: 'ES', exact: true }).click();
     await expect(page.locator('html')).toHaveAttribute('lang', 'es');
     await expect(page.getByRole('heading', { name: 'Radiografía antes de firmar' })).toBeVisible();
+    await expect(page.getByRole('heading', { name: 'Próximamente · Roadmap abierto' })).toBeVisible();
+    await expect(page.locator('.empty-roadmap')).toContainText('Incasòl');
 
     await page.locator('[data-preset="eixample"]').click();
+    await expect(page.locator('#empty-state')).toBeHidden();
     await expect(page.locator('#report-content')).toBeVisible();
     await expect(page.locator('#map-legend')).toBeVisible();
     await expect(page.locator('#map-legend').getByText('Piso turístico (HUT)')).toBeVisible();

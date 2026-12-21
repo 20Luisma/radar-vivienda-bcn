@@ -200,19 +200,54 @@
       >
         <div id="print-header" class="print-only-header" hidden></div>
 
-        <div id="empty-state" class="empty-state">
-          <h2 data-i18n="emptyTitle">Radiografia abans de signar</h2>
-          <p data-i18n="emptyBody">
-            Selecciona una adreça al cercador, tria un barri de mostra o fes clic directament sobre el mapa per consultar dades oficials en temps real sobre habitatges turístics, obres actives, qualitat de l'aire, Bicing i soroll.
-          </p>
-          <ul class="empty-pillars">
-            <li data-i18n="pillarCatastro">Fitxa de l'edifici (Cadastre): any de construcció, habitatges i ITE</li>
-            <li data-i18n="pillarHuts">Pisos turístics legals (HUTs) a l'edifici i a 100 m</li>
-            <li data-i18n="pillarObras">Obres actives a 150 m i 300 m amb data prevista de fi</li>
-            <li data-i18n="pillarAir">Qualitat de l'aire oficial (NO₂, PM₁₀, PM₂.₅ i O₃)</li>
-            <li data-i18n="pillarBicing">Estacions Bicing en un radi de 250 m</li>
-            <li data-i18n="pillarNoise">Mapa estratègic de soroll i terrasses en 75 m</li>
-          </ul>
+        <div id="empty-state" class="empty-state-stack">
+          <div class="empty-state">
+            <h2 data-i18n="emptyTitle">Radiografia abans de signar</h2>
+            <p data-i18n="emptyBody">
+              Selecciona una adreça al cercador, tria un barri de mostra o fes clic directament sobre el mapa per consultar dades oficials en temps real sobre habitatges turístics, obres actives, qualitat de l'aire, Bicing i soroll.
+            </p>
+            <ul class="empty-pillars">
+              <li data-i18n="pillarCatastro">Fitxa de l'edifici (Cadastre): any de construcció, habitatges i ITE</li>
+              <li data-i18n="pillarHuts">Pisos turístics legals (HUTs) a l'edifici i a 100 m</li>
+              <li data-i18n="pillarObras">Obres actives a 150 m i 300 m amb data prevista de fi</li>
+              <li data-i18n="pillarAir">Qualitat de l'aire oficial (NO₂, PM₁₀, PM₂.₅ i O₃)</li>
+              <li data-i18n="pillarBicing">Estacions Bicing en un radi de 250 m</li>
+              <li data-i18n="pillarNoise">Mapa estratègic de soroll i terrasses en 75 m</li>
+            </ul>
+          </div>
+
+          <section class="empty-roadmap" aria-labelledby="roadmap-heading">
+            <div class="roadmap-head">
+              <h3 id="roadmap-heading" data-i18n="roadmapTitle">Pròximament · Roadmap obert</h3>
+              <span class="roadmap-badge" data-i18n="roadmapBadge">Pròxima versió · Gener</span>
+            </div>
+            <p class="roadmap-intro" data-i18n="roadmapIntro">
+              Projecte open-source en evolució activa. Properes millores previstes:
+            </p>
+            <ul class="roadmap-list">
+              <li data-i18n="roadmapItemIncasol">
+                Preu mitjà oficial del lloguer per barri (Incasòl / Generalitat)
+              </li>
+              <li data-i18n="roadmapItemCompare">
+                Comparador visual de dues adreces cara a cara i enllaç compartible
+              </li>
+              <li data-i18n="roadmapItemIteBoe">
+                Avaluació de certificats ITE i dades obertes del BOE
+              </li>
+            </ul>
+            <p class="roadmap-footer">
+              <span data-i18n="roadmapFooterPrefix">També disponible com a servidor MCP públic</span>
+              (<a href="/mcp" target="_blank" rel="noopener noreferrer"><code>/mcp</code></a>) ·
+              <a
+                href="https://github.com/20Luisma/radar-vivienda-bcn/issues"
+                target="_blank"
+                rel="noopener noreferrer"
+                data-i18n="roadmapGithubLink"
+              >
+                Veure roadmap i proposar millores a GitHub →
+              </a>
+            </p>
+          </section>
         </div>
 
         <div id="loading-state" class="loading-state" hidden>
