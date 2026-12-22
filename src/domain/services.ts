@@ -141,6 +141,12 @@ export function evaluateEssentialServices(
     accessLevel = 'good';
   }
 
+  const nearestCap = healthSorted.find((item) => item.kind === 'cap') ?? null;
+  const nearestCuap = healthSorted.find((item) => item.kind === 'cuap') ?? null;
+  const nearbyHealth: NearbyServiceItem[] = [nearestCap, nearestCuap]
+    .filter((item): item is NearbyServiceItem => item !== null)
+    .sort((a, b) => a.distanceMeters - b.distanceMeters);
+
   return {
     status: envelope.status,
     accessLevel,
@@ -151,7 +157,7 @@ export function evaluateEssentialServices(
     nearestHealth,
     nearestPark,
     nearbyTransport: transportsDeduped.slice(0, 3),
-    nearbyHealth: healthSorted.slice(0, 2),
+    nearbyHealth,
     nearbyParks: parksSorted.slice(0, 2)
   };
 }
