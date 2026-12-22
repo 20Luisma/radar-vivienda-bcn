@@ -16,6 +16,12 @@ export const OFFICIAL_URLS = {
     'https://opendata-ajuntament.barcelona.cat/data/dataset/9cefbfa2-bcdf-44a0-b63a-372b48f9da93/resource/ca298802-c798-4750-b078-021af11ce46b/download',
   noiseTramerCsv:
     'https://opendata-ajuntament.barcelona.cat/data/dataset/34fb5caa-d1bb-40ae-b0f4-d5ea531555ae/resource/3ef70228-789c-47f7-8712-d3789b01a82e/download/2017_tramer_mapa_estrategic_soroll_bcn.csv',
+  transportsCsv:
+    'https://opendata-ajuntament.barcelona.cat/data/dataset/e0c34739-823f-470d-8045-e10f28e80f2d/resource/e07dec0d-4aeb-40f3-b987-e1f35e088ce2/download',
+  healthCentersCsv:
+    'https://opendata-ajuntament.barcelona.cat/data/dataset/b959dce3-4862-4697-a158-63f8b15ed4f3/resource/9e135848-eb0a-4bc5-8e60-de558213b3ed/download',
+  parksCsv:
+    'https://opendata-ajuntament.barcelona.cat/data/dataset/5d43ed16-f93a-442f-8853-4bf2191b2d39/resource/b64d32a8-aea5-47a8-9826-479b211f5d46/download',
   icgcGeocoder: 'https://eines.icgc.cat/geocodificador/autocompletar',
   catastroRcCoorDist:
     'https://ovc.catastro.meh.es/OVCServWeb/OVCWcfCallejero/COVCCoordenadas.svc/json/Consulta_RCCOOR_Distancia',
@@ -47,5 +53,9 @@ export const SOURCE_META = {
   catastro: {
     publisher: 'Sede Electrónica del Catastro — Ministerio de Hacienda',
     datasetUrl: 'https://www.sedecatastro.gob.es/'
+  },
+  services: {
+    publisher: 'Open Data BCN — Transport públic, Sanitat i Parcs',
+    datasetUrl: 'https://opendata-ajuntament.barcelona.cat/data/ca/dataset/transports'
   }
 } as const;

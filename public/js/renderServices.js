@@ -1,0 +1,64 @@
+import { DICTIONARIES, t } from './i18n.js';
+
+function formatServiceMetric(item, lang) {
+  if (!item) {
+    return '—';
+  }
+  return `${item.distanceMeters} m · ${item.walkMinutes} ${t(lang, 'walkMinShort')}`;
+}
+
+function formatServiceDetail(item, lang) {
+  const kindLabel = DICTIONARIES[lang].serviceKinds?.[item.kind] || item.kind;
+  const addrPart = item.address ? ` (${item.address})` : '';
+  return `${kindLabel}: ${item.name}${addrPart} — ${item.distanceMeters} m · ${item.walkMinutes} ${t(lang, 'walkMinShort')}`;
+}
+
+/** Renders the walking-distance essential services card (no extra map pins). */
+export function renderServicesCard(data, source, lang, helpers) {
+  const { el, createMetric, createCard, appendLayerNotice, appendSourceFooter } = helpers;
+  const s = data.services;
+  const level = s?.accessLevel || 'unavailable';
+  const light =
+    level === 'excellent' || level === 'good'
+      ? 'green'
+      : level === 'moderate'
+        ? 'amber'
+        : 'neutral';
+  const badgeText = DICTIONARIES[lang].servicesLevels?.[level] || level;
+  const card = createCard(t(lang, 'cardServicesTitle'), badgeText, light);
+
+  const metrics = el('div', 'metrics-row');
+  metrics.appendChild(
+    createMetric(formatServiceMetric(s?.nearestTransport, lang), t(lang, 'nearestTransportLabel'))
+  );
+  metrics.appendChild(
+    createMetric(formatServiceMetric(s?.nearestHealth, lang), t(lang, 'nearestHealthLabel'))
+  );
+  metrics.appendChild(
+    createMetric(formatServiceMetric(s?.nearestPark, lang), t(lang, 'nearestParkLabel'))
+  );
+  card.appendChild(metrics);
+
+  const items = [
+    ...(s?.nearbyTransport || []).slice(0, 2),
+    ...(s?.nearbyHealth || []).slice(0, 1),
+    ...(s?.nearbyParks || []).slice(0, 1)
+  ];
+  if (items.length > 0) {
+    const list = el('ul', 'detail-list');
+    for (const item of items) {
+      list.appendChild(el('li', '', formatServiceDetail(item, lang)));
+    }
+    card.appendChild(list);
+  } else if (s?.status !== 'unavailable') {
+    card.appendChild(el('p', 'card-source-note', t(lang, 'noNearbyItems')));
+  }
+
+  if (s) {
+    appendLayerNotice(card, s.status, lang);
+  }
+  if (source) {
+    appendSourceFooter(card, source, lang, 'services');
+  }
+  return card;
+}

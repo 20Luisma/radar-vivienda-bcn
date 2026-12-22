@@ -1,4 +1,5 @@
 import { evaluateCatastro } from './catastro.js';
+import { evaluateEssentialServices } from './services.js';
 import {
   evaluateAirQuality,
   evaluateBicing,
@@ -12,6 +13,7 @@ import type {
   CatastroBuilding,
   Coordinates,
   DatasetEnvelope,
+  EssentialServicesDataset,
   HutRecord,
   NoiseTerracesDataset,
   ObraRecord,
@@ -29,8 +31,9 @@ export interface RadiografiaInput {
   bicing: DatasetEnvelope<BicingStation[]>;
   noiseTerraces: DatasetEnvelope<NoiseTerracesDataset>;
   catastro: DatasetEnvelope<CatastroBuilding>;
+  services: DatasetEnvelope<EssentialServicesDataset>;
   sourceMeta: Record<
-    'huts' | 'obras' | 'airQuality' | 'bicing' | 'noiseTerraces' | 'catastro',
+    'huts' | 'obras' | 'airQuality' | 'bicing' | 'noiseTerraces' | 'catastro' | 'services',
     { publisher: string; datasetUrl: string }
   >;
 }
@@ -110,13 +113,15 @@ export function computeRadiografia(input: RadiografiaInput): RadiografiaResult {
     bicing: evaluateBicing(input.point, input.bicing),
     noise: evaluateNoiseAndTerraces(input.point, input.noiseTerraces),
     catastro: evaluateCatastro(input.catastro, huts.inBuildingCount, huts.status, referenceYear),
+    services: evaluateEssentialServices(input.point, input.services),
     sources: [
       buildSourceAttribution('huts', input.huts, input.sourceMeta.huts),
       buildSourceAttribution('obras', input.obras, input.sourceMeta.obras),
       buildSourceAttribution('airQuality', input.airQuality, input.sourceMeta.airQuality),
       buildSourceAttribution('bicing', input.bicing, input.sourceMeta.bicing),
       buildSourceAttribution('noiseTerraces', input.noiseTerraces, input.sourceMeta.noiseTerraces),
-      buildSourceAttribution('catastro', input.catastro, input.sourceMeta.catastro)
+      buildSourceAttribution('catastro', input.catastro, input.sourceMeta.catastro),
+      buildSourceAttribution('services', input.services, input.sourceMeta.services)
     ]
   };
 

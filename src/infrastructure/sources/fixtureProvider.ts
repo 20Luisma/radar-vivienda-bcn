@@ -4,6 +4,7 @@ import type {
   CatastroBuilding,
   Coordinates,
   DatasetEnvelope,
+  EssentialServicesDataset,
   HutRecord,
   NoiseTerracesDataset,
   ObraRecord,
@@ -192,6 +193,59 @@ const FIXTURE_SUGGESTIONS: SearchSuggestion[] = [
   }
 ];
 
+const FIXTURE_SERVICES: EssentialServicesDataset = {
+  transports: [
+    {
+      id: 'K001_1',
+      name: 'Metro (L3, L5) - Diagonal',
+      mode: 'metro',
+      lat: 41.3936,
+      lng: 2.1597
+    },
+    {
+      id: 'K002_1',
+      name: 'FGC - Provença',
+      mode: 'fgc',
+      lat: 41.3931,
+      lng: 2.1582
+    }
+  ],
+  healthCenters: [
+    {
+      id: '994001001',
+      name: 'CAP Manso',
+      kind: 'cap',
+      address: 'C. de Manso, 19',
+      lat: 41.3779,
+      lng: 2.1628
+    },
+    {
+      id: '994001002',
+      name: 'CUAP Ciutat Vella - Peracamps',
+      kind: 'cuap',
+      address: 'Av. de les Drassanes, 13',
+      lat: 41.3765,
+      lng: 2.1722
+    }
+  ],
+  parks: [
+    {
+      id: '994002001',
+      name: 'Jardins de Montserrat',
+      address: 'C. de Rosselló, 152',
+      lat: 41.3901,
+      lng: 2.1558
+    },
+    {
+      id: '994002002',
+      name: 'Parc de Joan Miró',
+      address: "C. d'Aragó, 2",
+      lat: 41.3777,
+      lng: 2.1489
+    }
+  ]
+};
+
 /** Deterministic offline fixture provider used in E2E and isolated verification runs. */
 export class FixtureDataProvider implements DataProvider {
   async getHuts(): Promise<DatasetEnvelope<HutRecord[]>> {
@@ -216,6 +270,10 @@ export class FixtureDataProvider implements DataProvider {
 
   async getCatastro(_point: Coordinates): Promise<DatasetEnvelope<CatastroBuilding>> {
     return { status: 'ok', fetchedAt: FIXED_TIME, data: FIXTURE_CATASTRO };
+  }
+
+  async getServices(): Promise<DatasetEnvelope<EssentialServicesDataset>> {
+    return { status: 'ok', fetchedAt: FIXED_TIME, data: FIXTURE_SERVICES };
   }
 
   async searchAddress(query: string): Promise<SearchSuggestion[]> {

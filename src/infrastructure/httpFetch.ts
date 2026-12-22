@@ -34,6 +34,18 @@ async function runWithHostQueue<T>(url: string, task: () => Promise<T>): Promise
   }
 }
 
+/** Decodes HTTP text payloads handling UTF-16LE/BE and UTF-8 BOMs cleanly. */
+export function decodeTextBuffer(bytes: Uint8Array): string {
+  if (bytes.length >= 2 && bytes[0] === 0xff && bytes[1] === 0xfe) {
+    return new TextDecoder('utf-16le').decode(bytes.subarray(2));
+  }
+  if (bytes.length >= 2 && bytes[0] === 0xfe && bytes[1] === 0xff) {
+    return new TextDecoder('utf-16be').decode(bytes.subarray(2));
+  }
+  const text = new TextDecoder('utf-8').decode(bytes);
+  return text.charCodeAt(0) === 0xfeff ? text.slice(1) : text;
+}
+
 /** Fetches UTF-8 text from an external URL with per-host queuing, retry on 429/503, and timeout. */
 export async function fetchText(
   url: string,
@@ -53,6 +65,9 @@ export async function fetchText(
       });
 
       if (response.ok) {
+        if (typeof response.arrayBuffer === 'function') {
+          return decodeTextBuffer(new Uint8Array(await response.arrayBuffer()));
+        }
         return response.text();
       }
 

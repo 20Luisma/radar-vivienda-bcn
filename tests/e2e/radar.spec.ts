@@ -29,7 +29,12 @@ test.describe('Radar Vivienda BCN E2E', () => {
     await expect(page.locator('#map .radar-pin-obra').first()).toBeVisible();
     await expect(page.locator('#map .radar-pin-bicing').first()).toBeVisible();
     await expect(page.locator('#map .radar-pin-terrace').first()).toBeVisible();
-    await expect(page.locator('#report-content article.info-card')).toHaveCount(7);
+    await expect(page.locator('#report-content article.info-card')).toHaveCount(8);
+    await expect(page.getByRole('heading', { name: 'Servicios esenciales a pie' })).toBeVisible();
+    await expect(page.getByText('CAP / CUAP más cercano')).toBeVisible();
+    await expect(page.getByText(/FGC - Provença/).first()).toBeVisible();
+    await expect(page.getByText(/CAP Manso/).first()).toBeVisible();
+    await expect(page.getByText(/Jardins de Montserrat/).first()).toBeVisible();
     await expect(page.getByRole('heading', { name: 'Ficha del edificio (Catastro)' })).toBeVisible();
     await expect(page.getByText('9828208DF2892H')).toBeVisible();
     await expect(page.getByText('1924')).toBeVisible();

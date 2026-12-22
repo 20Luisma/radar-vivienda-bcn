@@ -65,7 +65,11 @@ function summarizeSide(matchedAddress: string, r: RadiografiaResult): Record<str
     bicingBikes250m: r.bicing.bikesAvailable250m,
     nightNoise: r.noise.night,
     noiseLevel: r.noise.noiseLevel,
-    terraces75m: r.noise.terracesIn75mCount
+    terraces75m: r.noise.terracesIn75mCount,
+    servicesAccessLevel: r.services.accessLevel,
+    nearestTransportMeters: r.services.nearestTransport?.distanceMeters ?? null,
+    nearestHealthMeters: r.services.nearestHealth?.distanceMeters ?? null,
+    nearestParkMeters: r.services.nearestPark?.distanceMeters ?? null
   };
 }
 

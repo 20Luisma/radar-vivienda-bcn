@@ -19,6 +19,7 @@ export const DICTIONARIES = {
     pillarObras: 'Obres actives a 150 m i 300 m amb data prevista de fi',
     pillarAir: 'Qualitat de l’aire oficial (NO₂, PM₁₀, PM₂.₅ i O₃)',
     pillarBicing: 'Estacions Bicing en un radi de 250 m',
+    pillarServices: 'Serveis essencials a peu: Metro/FGC, CAP i parcs',
     pillarNoise: 'Mapa estratègic de soroll i terrasses en 75 m',
     roadmapTitle: 'Pròximament · Roadmap obert',
     roadmapBadge: 'Pròxima versió · Gener',
@@ -48,6 +49,11 @@ export const DICTIONARIES = {
     cardObrasTitle: 'Obres actives a la via pública',
     cardAirTitle: 'Qualitat de l’aire en temps real',
     cardBicingTitle: 'Mobilitat Bicing (radi 250 m)',
+    cardServicesTitle: 'Serveis essencials a peu',
+    nearestTransportLabel: 'Metro / FGC més proper',
+    nearestHealthLabel: 'CAP / CUAP més proper',
+    nearestParkLabel: 'Parc / Jardí més proper',
+    walkMinShort: 'min',
     cardNoiseTitle: 'Entorn acústic (soroll urbà)',
     cardTerracesTitle: 'Terrasses a peu de carrer (≤ 75 m)',
     cardCatastroTitle: 'Fitxa de l’edifici (Cadastre)',
@@ -124,6 +130,21 @@ export const DICTIONARIES = {
       ite_required: 'ITE obligatòria (≥ 45 anys)',
       unavailable: 'No disponible'
     },
+    servicesLevels: {
+      excellent: 'Accés excel·lent',
+      good: 'Bon accés',
+      moderate: 'Accés moderat',
+      unavailable: 'No disponible'
+    },
+    serviceKinds: {
+      metro: 'Metro',
+      fgc: 'FGC',
+      rodalies: 'Rodalies',
+      tram: 'Tramvia',
+      cap: 'CAP',
+      cuap: 'CUAP',
+      park: 'Parc'
+    },
     printHeaderSub: 'Informe objectiu de carrer · Dades oficials Open Data BCN · CREAWEBES',
     legendPoint: 'Punt consultat',
     legendHut: 'Pis turístic (HUT)',
@@ -149,7 +170,8 @@ export const DICTIONARIES = {
       bicing: 'Bicing / Open Data BCN (GBFS)',
       noise: 'Open Data BCN — Mapa Estratègic de Soroll',
       terraces: 'Open Data BCN — Terrasses en Via Pública',
-      catastro: 'Seu Electrònica del Cadastre — Ministeri d’Hisenda'
+      catastro: 'Seu Electrònica del Cadastre — Ministeri d’Hisenda',
+      services: 'Open Data BCN — Transport públic, Sanitat i Parcs'
     },
     footerCouncilLink: 'Open Data BCN — Ajuntament de Barcelona',
     footerDisclaimer:
@@ -180,6 +202,7 @@ export const DICTIONARIES = {
     pillarObras: 'Obras activas a 150 m y 300 m con fecha prevista de fin',
     pillarAir: 'Calidad del aire oficial (NO₂, PM₁₀, PM₂.₅ y O₃)',
     pillarBicing: 'Estaciones Bicing en un radio de 250 m',
+    pillarServices: 'Servicios esenciales a pie: Metro/FGC, CAP y parques',
     pillarNoise: 'Mapa estratégico de ruido y terrazas en 75 m',
     roadmapTitle: 'Próximamente · Roadmap abierto',
     roadmapBadge: 'Próxima versión · Enero',
@@ -209,6 +232,11 @@ export const DICTIONARIES = {
     cardObrasTitle: 'Obras activas en la vía pública',
     cardAirTitle: 'Calidad del aire en tiempo real',
     cardBicingTitle: 'Movilidad Bicing (radio 250 m)',
+    cardServicesTitle: 'Servicios esenciales a pie',
+    nearestTransportLabel: 'Metro / FGC más cercano',
+    nearestHealthLabel: 'CAP / CUAP más cercano',
+    nearestParkLabel: 'Parque / Jardín más cercano',
+    walkMinShort: 'min',
     cardNoiseTitle: 'Entorno acústico (ruido urbano)',
     cardTerracesTitle: 'Terrazas a pie de calle (≤ 75 m)',
     cardCatastroTitle: 'Ficha del edificio (Catastro)',
@@ -285,6 +313,21 @@ export const DICTIONARIES = {
       ite_required: 'ITE obligatoria (≥ 45 años)',
       unavailable: 'No disponible'
     },
+    servicesLevels: {
+      excellent: 'Acceso excelente',
+      good: 'Buen acceso',
+      moderate: 'Acceso moderado',
+      unavailable: 'No disponible'
+    },
+    serviceKinds: {
+      metro: 'Metro',
+      fgc: 'FGC',
+      rodalies: 'Rodalies',
+      tram: 'Tranvía',
+      cap: 'CAP',
+      cuap: 'CUAP',
+      park: 'Parque'
+    },
     printHeaderSub: 'Informe objetivo de calle · Datos oficiales Open Data BCN · CREAWEBES',
     legendPoint: 'Punto consultado',
     legendHut: 'Piso turístico (HUT)',
@@ -310,7 +353,8 @@ export const DICTIONARIES = {
       bicing: 'Bicing / Open Data BCN (GBFS)',
       noise: 'Open Data BCN — Mapa Estratégico de Ruido',
       terraces: 'Open Data BCN — Terrazas en la Vía Pública',
-      catastro: 'Sede Electrónica del Catastro — Ministerio de Hacienda'
+      catastro: 'Sede Electrónica del Catastro — Ministerio de Hacienda',
+      services: 'Open Data BCN — Transporte público, Sanidad y Parques'
     },
     footerCouncilLink: 'Open Data BCN — Ayuntamiento de Barcelona',
     footerDisclaimer:
