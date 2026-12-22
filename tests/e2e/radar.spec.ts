@@ -31,6 +31,7 @@ test.describe('Radar Vivienda BCN E2E', () => {
     await expect(page.locator('#map .radar-pin-terrace').first()).toBeVisible();
     await expect(page.locator('#report-content article.info-card')).toHaveCount(8);
     await expect(page.getByRole('heading', { name: 'Servicios esenciales a pie' })).toBeVisible();
+    await expect(page.getByText('Transporte público más cercano')).toBeVisible();
     await expect(page.getByText('CAP / CUAP más cercano')).toBeVisible();
     await expect(page.getByText(/FGC - Provença/).first()).toBeVisible();
     await expect(page.getByText(/CAP Manso/).first()).toBeVisible();
@@ -77,6 +78,9 @@ test.describe('Radar Vivienda BCN E2E', () => {
     const modal = page.locator('#sources-modal');
     await expect(modal).toBeVisible();
     await expect(modal.locator('.disclaimer-box')).toBeVisible();
+    await expect(modal.locator('a[href*="dataset/transports"]')).toBeVisible();
+    await expect(modal.locator('a[href*="sanitat-hospitals-atencio-primaria"]')).toBeVisible();
+    await expect(modal.locator('a[href*="culturailleure-parcsjardins"]')).toBeVisible();
     const closeBtn = page.locator('#btn-close-modal');
     await expect(closeBtn).toBeInViewport();
     await closeBtn.click();

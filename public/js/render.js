@@ -345,6 +345,20 @@ export function renderSourcesModalBody(container, lang, lastData) {
   if (lastData?.sources) {
     const list = el('ul', 'detail-list');
     for (const src of lastData.sources) {
+      const statusText = DICTIONARIES[lang].statusBadges[src.status] || src.status;
+      if (src.extraDatasets?.length > 0) {
+        for (const sub of src.extraDatasets) {
+          const li = el('li');
+          const link = el('a', '', getPublisherName(lang, sub.key, sub.key));
+          link.href = sub.url;
+          link.target = '_blank';
+          link.rel = 'noopener noreferrer';
+          li.appendChild(link);
+          li.appendChild(document.createTextNode(` — ${statusText}`));
+          list.appendChild(li);
+        }
+        continue;
+      }
       const li = el('li');
       const publisher = getPublisherName(
         lang,
@@ -356,7 +370,7 @@ export function renderSourcesModalBody(container, lang, lastData) {
       link.target = '_blank';
       link.rel = 'noopener noreferrer';
       li.appendChild(link);
-      li.appendChild(document.createTextNode(` — ${DICTIONARIES[lang].statusBadges[src.status] || src.status}`));
+      li.appendChild(document.createTextNode(` — ${statusText}`));
       list.appendChild(li);
     }
     container.appendChild(list);

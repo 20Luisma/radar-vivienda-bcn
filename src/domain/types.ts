@@ -220,6 +220,7 @@ export interface SourceAttribution {
   fetchedAt: string | null;
   publisher: string;
   datasetUrl: string;
+  extraDatasets?: readonly { key: string; url: string }[];
   error?: string;
 }
 
