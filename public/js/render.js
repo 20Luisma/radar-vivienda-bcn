@@ -1,4 +1,5 @@
 import { DICTIONARIES, getPublisherName, t, translateObraStatus } from './i18n.js';
+import { renderServicesCard } from './renderServices.js';
 
 function el(tag, className, text) {
   const node = document.createElement(tag);
@@ -319,6 +320,15 @@ export function renderRadiografia(container, printHeader, data, addressLabel, la
   grid.appendChild(renderObrasCard(data, sourceByKey.obras, lang));
   grid.appendChild(renderAirCard(data, sourceByKey.airQuality, lang));
   grid.appendChild(renderBicingCard(data, sourceByKey.bicing, lang));
+  grid.appendChild(
+    renderServicesCard(data, sourceByKey.services, lang, {
+      el,
+      createMetric,
+      createCard,
+      appendLayerNotice,
+      appendSourceFooter
+    })
+  );
   grid.appendChild(renderNoiseCard(data, sourceByKey.noiseTerraces, lang));
   grid.appendChild(renderTerracesCard(data, sourceByKey.noiseTerraces, lang));
   container.appendChild(grid);

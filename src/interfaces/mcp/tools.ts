@@ -57,7 +57,7 @@ export const MCP_TOOLS: readonly McpToolDefinition[] = [
     name: 'analizar_coordenadas_barcelona',
     title: 'Analizar coordenadas en Barcelona',
     description:
-      'Devuelve la radiografía urbana oficial por coordenadas (Catastro/ITE, % HUTs en finca, HUTs 100 m, obras activas, aire, Bicing 250 m, ruido y terrazas 75 m).',
+      'Devuelve la radiografía urbana oficial por coordenadas (Catastro/ITE, % HUTs en finca, HUTs 100 m, obras activas, aire, Bicing 250 m, servicios esenciales a pie — Metro/FGC, CAP y parques —, ruido y terrazas 75 m).',
     inputSchema: {
       type: 'object',
       properties: {
@@ -83,7 +83,7 @@ export const MCP_TOOLS: readonly McpToolDefinition[] = [
     name: 'analizar_direccion_barcelona',
     title: 'Analizar dirección en Barcelona',
     description:
-      'Geocodifica una dirección de Barcelona y devuelve la radiografía urbana completa (Catastro, HUTs, obras, aire, Bicing, ruido y terrazas) con atribución de fuentes.',
+      'Geocodifica una dirección de Barcelona y devuelve la radiografía urbana completa (Catastro, HUTs, obras, aire, Bicing, servicios esenciales a pie — Metro/FGC, CAP y parques —, ruido y terrazas) con atribución de fuentes.',
     inputSchema: {
       type: 'object',
       properties: {
@@ -103,7 +103,7 @@ export const MCP_TOOLS: readonly McpToolDefinition[] = [
     name: 'comparar_viviendas_barcelona',
     title: 'Comparar dos viviendas en Barcelona',
     description:
-      'Compara lado a lado dos direcciones candidatas de Barcelona (año de construcción, ITE, % HUTs en finca, HUTs a 100 m, obras a 300 m, aire, Bicing, ruido nocturno y terrazas).',
+      'Compara lado a lado dos direcciones candidatas de Barcelona (año de construcción, ITE, % HUTs en finca, HUTs a 100 m, obras a 300 m, aire, Bicing, servicios esenciales cercanos, ruido nocturno y terrazas).',
     inputSchema: {
       type: 'object',
       properties: {

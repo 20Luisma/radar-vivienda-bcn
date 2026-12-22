@@ -115,6 +115,47 @@ export interface NoiseTerracesDataset {
   terraces: TerraceRecord[];
 }
 
+export type TransportMode = 'metro' | 'fgc' | 'rodalies' | 'tram';
+
+export interface TransportStopRecord {
+  id: string;
+  name: string;
+  mode: TransportMode;
+  lat: number;
+  lng: number;
+}
+
+export interface HealthCenterRecord {
+  id: string;
+  name: string;
+  kind: 'cap' | 'cuap';
+  address: string | null;
+  lat: number;
+  lng: number;
+}
+
+export interface ParkRecord {
+  id: string;
+  name: string;
+  address: string | null;
+  lat: number;
+  lng: number;
+}
+
+export interface EssentialServicesDataset {
+  transports: TransportStopRecord[];
+  healthCenters: HealthCenterRecord[];
+  parks: ParkRecord[];
+}
+
+export interface NearbyServiceItem {
+  name: string;
+  kind: TransportMode | 'cap' | 'cuap' | 'park';
+  address: string | null;
+  distanceMeters: number;
+  walkMinutes: number;
+}
+
 export interface CatastroBuilding {
   cadastralRef: string;
   address: string;
@@ -174,7 +215,7 @@ export interface NearbyTerraceItem {
 }
 
 export interface SourceAttribution {
-  key: 'huts' | 'obras' | 'airQuality' | 'bicing' | 'noiseTerraces' | 'catastro';
+  key: 'huts' | 'obras' | 'airQuality' | 'bicing' | 'noiseTerraces' | 'catastro' | 'services';
   status: LayerStatus;
   fetchedAt: string | null;
   publisher: string;
@@ -264,6 +305,19 @@ export interface RadiografiaResult {
     hutsSharePct: number | null;
     ageBand: 'new' | 'mid' | 'ite_required' | 'unavailable';
     sedeUrl: string | null;
+  };
+  services: {
+    status: LayerStatus;
+    accessLevel: 'excellent' | 'good' | 'moderate' | 'unavailable';
+    transportIn500mCount: number;
+    healthIn750mCount: number;
+    parksIn500mCount: number;
+    nearestTransport: NearbyServiceItem | null;
+    nearestHealth: NearbyServiceItem | null;
+    nearestPark: NearbyServiceItem | null;
+    nearbyTransport: NearbyServiceItem[];
+    nearbyHealth: NearbyServiceItem[];
+    nearbyParks: NearbyServiceItem[];
   };
   sources: SourceAttribution[];
 }
