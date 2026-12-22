@@ -66,7 +66,7 @@ describe('domain/services and servicesClient', () => {
     const transportsCsv =
       '"CODI_CAPA","CAPA_GENERICA","NOM_CAPA","LONGITUD","LATITUD","EQUIPAMENT"\n' +
       '"K001","Transports","Metro","2.1597","41.3936","Metro (L3, L5) - DIAGONAL-"\n' +
-      '"K002","Transports","FGC","2.1582","41.3931","FGC - PROVENÇA (C. de Provença)-"\n' +
+      '"K002","Transports","FGC","2.1582","41.3931","FGC - PROVENÇA<center> (C. de Provença)-"\n' +
       '"K003","Transports","RENFE","2.1649","41.3921","RENFE - PASSEIG DE GRÀCIA-"\n' +
       '"K011","Transports","Tramvia","2.1890","41.4040","Tram - GLÒRIES-"\n' +
       '"K008","Transports","Estació marítima","2.1770","41.3710","Port"\n' +
@@ -120,7 +120,9 @@ describe('domain/services and servicesClient', () => {
         { id: '4', name: 'FGC - Provença (C. del Rossellò)', mode: 'fgc', lat: 41.394, lng: 2.1589 }
       ],
       healthCenters: [
-        { id: 'h1', name: 'CAP Manso', kind: 'cap', address: 'Manso 19', lat: 41.3892, lng: 2.1526 }
+        { id: 'h1', name: 'CAP Manso', kind: 'cap', address: 'Manso 19', lat: 41.3892, lng: 2.1526 },
+        { id: 'h2', name: 'CAP Casanova', kind: 'cap', address: 'Rosselló 161', lat: 41.3905, lng: 2.154 },
+        { id: 'h3', name: 'CUAP Peracamps', kind: 'cuap', address: 'Drassanes 13', lat: 41.3765, lng: 2.1722 }
       ],
       parks: [
         { id: 'p1', name: 'Jardins de Montserrat', address: 'Rosselló 152', lat: 41.3901, lng: 2.1558 }
@@ -134,7 +136,8 @@ describe('domain/services and servicesClient', () => {
     expect(excellent.nearestTransport?.name).toBe('FGC - Provença (C. de Provença)');
     expect(excellent.nearbyTransport[1]?.name).toBe('Metro (L3, L5) - Diagonal');
     expect(excellent.parksIn500mCount).toBe(1);
-    expect(excellent.healthIn750mCount).toBe(1);
+    expect(excellent.healthIn750mCount).toBe(2);
+    expect(excellent.nearbyHealth.map((h) => h.kind)).toEqual(['cap', 'cuap']);
 
     const good = evaluateEssentialServices(POINT, {
       status: 'ok',
@@ -229,7 +232,7 @@ describe('domain/services and servicesClient', () => {
     // Ensure HTTP 200 maintenance HTML never overwrites a valid cached dataset.
     const cache4 = new DiskCacheStore(await makeTempDir());
     await cache4.write(
-      'transports_v2',
+      'transports_v3',
       [{ id: 'cached-1', name: 'Metro - Diagonal', mode: 'metro', lat: 41.3936, lng: 2.1597 }],
       0,
       Date.now() - 10_000

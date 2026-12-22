@@ -23,7 +23,7 @@ const TRANSPORT_LAYER_MAP: Record<string, TransportMode> = {
 };
 
 function stripBom(raw: string | undefined): string {
-  return (raw ?? '').replace(/^\uFEFF/, '').trim();
+  return (raw ?? '').replace(/^\uFEFF/, '').replace(/<[^>]*>/g, '').trim();
 }
 
 function formatOpenDataAddress(row: Record<string, string>): string | null {
@@ -153,7 +153,7 @@ export async function fetchEssentialServicesDataset(params: {
 }): Promise<DatasetEnvelope<EssentialServicesDataset>> {
   const [transportsEnv, healthEnv, parksEnv] = await Promise.all([
     loadWithResilientCache({
-      cacheKey: 'transports_v2',
+      cacheKey: 'transports_v3',
       ttlSec: params.ttlSec,
       cache: params.cache,
       logger: params.logger,

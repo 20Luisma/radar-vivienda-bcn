@@ -10,7 +10,15 @@ function formatServiceMetric(item, lang) {
 function formatServiceDetail(item, lang) {
   const kindLabel = DICTIONARIES[lang].serviceKinds?.[item.kind] || item.kind;
   const addrPart = item.address ? ` (${item.address})` : '';
-  return `${kindLabel}: ${item.name}${addrPart} — ${item.distanceMeters} m · ${item.walkMinutes} ${t(lang, 'walkMinShort')}`;
+  const nameLower = item.name.toLowerCase();
+  const labelLower = kindLabel.toLowerCase();
+  const alreadyPrefixed =
+    nameLower.startsWith(`${labelLower} `) ||
+    nameLower.startsWith(`${labelLower}-`) ||
+    nameLower.startsWith(`${labelLower}(`) ||
+    (item.kind === 'tram' && nameLower.startsWith('tram'));
+  const title = alreadyPrefixed ? item.name : `${kindLabel}: ${item.name}`;
+  return `${title}${addrPart} — ${item.distanceMeters} m · ${item.walkMinutes} ${t(lang, 'walkMinShort')}`;
 }
 
 /** Renders the walking-distance essential services card (no extra map pins). */
@@ -41,7 +49,7 @@ export function renderServicesCard(data, source, lang, helpers) {
 
   const items = [
     ...(s?.nearbyTransport || []).slice(0, 2),
-    ...(s?.nearbyHealth || []).slice(0, 1),
+    ...(s?.nearbyHealth || []).slice(0, 2),
     ...(s?.nearbyParks || []).slice(0, 1)
   ];
   if (items.length > 0) {
