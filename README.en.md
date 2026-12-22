@@ -18,9 +18,10 @@ Public, open-source, zero-cost web application (**no mandatory accounts, no paid
 3. **Active public-space construction works:** ongoing works (`En execució` / `Aturada`) within `150 m` and `300 m`, scope, status, and estimated completion date.
 4. **Real-time air quality:** nearest official monitoring station with hourly readings for `NO₂`, `PM₁₀`, `PM₂.₅`, and `O₃`.
 5. **Live Bicing bike-sharing availability:** active stations within `250 m`, mechanical/electric bikes, and free docks.
-6. **Acoustic environment (urban noise):** day, night, Lden index, and nightlife bands from Barcelona's Strategic Noise Map.
-7. **Street terraces (`≤ 75 m`):** licensed terrace count, tables, and chairs displayed in a dedicated card.
-8. **Printable report (`@media print`):** clean browser-to-PDF export tailored for homebuyers, tenants, and real-estate advisors.
+6. **Walking-distance essential services:** daily public transit (Metro, FGC, Rodalies, Tram), public primary/urgent health care centers (**CAP / CUAP**), and nearby parks/gardens with distance and walking time (card only, keeping the map clean).
+7. **Acoustic environment (urban noise):** day, night, Lden index, and nightlife bands from Barcelona's Strategic Noise Map.
+8. **Street terraces (`≤ 75 m`):** licensed terrace count, tables, and chairs displayed in a dedicated card.
+9. **Printable report (`@media print`):** clean browser-to-PDF export tailored for homebuyers, tenants, and real-estate advisors.
 
 ## Quick local run (Mac / Linux)
 
@@ -58,7 +59,7 @@ OFFLINE_FIXTURES=true npm start
 
 - `GET /api/health` — Service health and runtime mode (`live` or `fixtures`).
 - `GET /api/search?q=<address>` — Address autocomplete strictly filtered to Barcelona municipality (ICGC).
-- `GET /api/radiografia?lat=<lat>&lng=<lng>` — Full JSON report across all 6 official layers, traffic-light summaries, and source attribution.
+- `GET /api/radiografia?lat=<lat>&lng=<lng>` — Full JSON report across all 7 official layers, traffic-light summaries, and source attribution.
 - `GET / POST /mcp` — Public, stateless, zero-auth **Model Context Protocol (MCP)** server (*Streamable HTTP*).
 
 ## Public MCP server (`/mcp` & `stdio`)
@@ -127,6 +128,9 @@ flowchart LR
 - [Open Data BCN — Air quality stations & hourly detail](https://opendata-ajuntament.barcelona.cat/data/ca/dataset/qualitat-aire-detall-bcn)
 - [Open Data BCN — Bicing station status (GBFS)](https://opendata-ajuntament.barcelona.cat/data/ca/dataset/estat-estacions-bicing)
 - [Open Data BCN — Strategic Noise Map & terraces](https://opendata-ajuntament.barcelona.cat/data/ca/dataset/tramer-mapa-estrategic-soroll)
+- [Open Data BCN — Public transport (Metro, FGC, Rodalies, Tram)](https://opendata-ajuntament.barcelona.cat/data/ca/dataset/transports)
+- [Open Data BCN — Primary care & urgent care centers (CAP / CUAP)](https://opendata-ajuntament.barcelona.cat/data/ca/dataset/sanitat-hospitals-atencio-primaria)
+- [Open Data BCN — Parks and gardens](https://opendata-ajuntament.barcelona.cat/data/ca/dataset/culturailleure-parcsjardins)
 - [ICGC Catalunya — Official geocoder](https://www.icgc.cat/)
 - [Spanish Cadastre (Sede Electrónica del Catastro)](https://www.sedecatastro.gob.es/)
 

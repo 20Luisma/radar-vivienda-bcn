@@ -55,7 +55,12 @@ export function renderServicesCard(data, source, lang, helpers) {
   }
 
   if (s) {
-    appendLayerNotice(card, s.status, lang);
+    const missingAnyCategory = !s.nearestTransport || !s.nearestHealth || !s.nearestPark;
+    if (s.status === 'stale' && missingAnyCategory) {
+      card.appendChild(el('p', 'card-source-note', t(lang, 'partialServicesNotice')));
+    } else {
+      appendLayerNotice(card, s.status, lang);
+    }
   }
   if (source) {
     appendSourceFooter(card, source, lang, 'services');

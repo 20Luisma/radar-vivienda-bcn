@@ -50,7 +50,7 @@ export const DICTIONARIES = {
     cardAirTitle: 'Qualitat de l’aire en temps real',
     cardBicingTitle: 'Mobilitat Bicing (radi 250 m)',
     cardServicesTitle: 'Serveis essencials a peu',
-    nearestTransportLabel: 'Metro / FGC més proper',
+    nearestTransportLabel: 'Transport públic més proper',
     nearestHealthLabel: 'CAP / CUAP més proper',
     nearestParkLabel: 'Parc / Jardí més proper',
     walkMinShort: 'min',
@@ -90,6 +90,7 @@ export const DICTIONARIES = {
     noNearbyItems: 'Cap registre rellevant en el radi analitzat.',
     unavailableNotice: 'Capa temporalment no disponible des de la font oficial.',
     staleNotice: 'Dada servida des de memòria cau recent per incidència temporal en origen.',
+    partialServicesNotice: 'Algunes subcapes de serveis no estan disponibles temporalment des d’Open Data BCN.',
     errorOutsideBcn: 'El punt seleccionat està fora del terme municipal de Barcelona.',
     errorSearchEmpty: 'Escriu almenys 2 caràcters o selecciona un punt al mapa.',
     errorGeoUnsupported: 'El navegador no permet obtenir la ubicació.',
@@ -171,7 +172,10 @@ export const DICTIONARIES = {
       noise: 'Open Data BCN — Mapa Estratègic de Soroll',
       terraces: 'Open Data BCN — Terrasses en Via Pública',
       catastro: 'Seu Electrònica del Cadastre — Ministeri d’Hisenda',
-      services: 'Open Data BCN — Transport públic, Sanitat i Parcs'
+      services: 'Open Data BCN — Transport públic, Sanitat i Parcs',
+      servicesTransport: 'Open Data BCN — Transports públics (Metro, FGC, Rodalies, Tramvia)',
+      servicesHealth: 'Open Data BCN — Centres d’Atenció Primària i Urgències (CAP / CUAP)',
+      servicesParks: 'Open Data BCN — Parcs i jardins de Barcelona'
     },
     footerCouncilLink: 'Open Data BCN — Ajuntament de Barcelona',
     footerDisclaimer:
@@ -233,7 +237,7 @@ export const DICTIONARIES = {
     cardAirTitle: 'Calidad del aire en tiempo real',
     cardBicingTitle: 'Movilidad Bicing (radio 250 m)',
     cardServicesTitle: 'Servicios esenciales a pie',
-    nearestTransportLabel: 'Metro / FGC más cercano',
+    nearestTransportLabel: 'Transporte público más cercano',
     nearestHealthLabel: 'CAP / CUAP más cercano',
     nearestParkLabel: 'Parque / Jardín más cercano',
     walkMinShort: 'min',
@@ -273,6 +277,7 @@ export const DICTIONARIES = {
     noNearbyItems: 'Ningún registro relevante en el radio analizado.',
     unavailableNotice: 'Capa temporalmente no disponible desde la fuente oficial.',
     staleNotice: 'Dato servido desde caché reciente por incidencia temporal en origen.',
+    partialServicesNotice: 'Algunas subcapas de servicios no están disponibles temporalmente desde Open Data BCN.',
     errorOutsideBcn: 'El punto seleccionado está fuera del término municipal de Barcelona.',
     errorSearchEmpty: 'Escribe al menos 2 caracteres o selecciona un punto en el mapa.',
     errorGeoUnsupported: 'El navegador no permite obtener la ubicación.',
@@ -354,7 +359,10 @@ export const DICTIONARIES = {
       noise: 'Open Data BCN — Mapa Estratégico de Ruido',
       terraces: 'Open Data BCN — Terrazas en la Vía Pública',
       catastro: 'Sede Electrónica del Catastro — Ministerio de Hacienda',
-      services: 'Open Data BCN — Transporte público, Sanidad y Parques'
+      services: 'Open Data BCN — Transporte público, Sanidad y Parques',
+      servicesTransport: 'Open Data BCN — Transporte público (Metro, FGC, Rodalies, Tranvía)',
+      servicesHealth: 'Open Data BCN — Centros de Atención Primaria y Urgencias (CAP / CUAP)',
+      servicesParks: 'Open Data BCN — Parques y jardines de Barcelona'
     },
     footerCouncilLink: 'Open Data BCN — Ayuntamiento de Barcelona',
     footerDisclaimer:

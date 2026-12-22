@@ -2,7 +2,11 @@ import { mkdtemp, rm } from 'node:fs/promises';
 import os from 'node:os';
 import path from 'node:path';
 import { afterEach, describe, expect, it } from 'vitest';
-import { estimateWalkMinutes, evaluateEssentialServices } from '../../src/domain/services.js';
+import {
+  estimateWalkMinutes,
+  evaluateEssentialServices,
+  normalizeTransportStationKey
+} from '../../src/domain/services.js';
 import type { EssentialServicesDataset } from '../../src/domain/types.js';
 import { DiskCacheStore } from '../../src/infrastructure/cache.js';
 import { decodeTextBuffer } from '../../src/infrastructure/httpFetch.js';
@@ -104,11 +108,14 @@ describe('domain/services and servicesClient', () => {
   it('deduplicates transport entrances and classifies access levels accurately', () => {
     expect(estimateWalkMinutes(0)).toBe(1);
     expect(estimateWalkMinutes(240)).toBe(3);
+    expect(normalizeTransportStationKey('Fontana')).toBe('fontana');
+    expect(normalizeTransportStationKey('METRO (L3) - Fontana')).toBe('fontana');
+    expect(normalizeTransportStationKey('FGC - PROVENÇA (C. de Provença)')).toBe('provenca');
 
     const dataset: EssentialServicesDataset = {
       transports: [
         { id: '1', name: 'Metro (L3, L5) - Diagonal', mode: 'metro', lat: 41.3936, lng: 2.1597 },
-        { id: '2', name: 'metro (l3, l5) -  diagonal', mode: 'metro', lat: 41.3942, lng: 2.1605 },
+        { id: '2', name: 'diagonal', mode: 'metro', lat: 41.3934, lng: 2.1595 },
         { id: '3', name: 'FGC - Provença (C. de Provença)', mode: 'fgc', lat: 41.3931, lng: 2.1582 },
         { id: '4', name: 'FGC - Provença (C. del Rossellò)', mode: 'fgc', lat: 41.394, lng: 2.1589 }
       ],
@@ -125,6 +132,7 @@ describe('domain/services and servicesClient', () => {
     expect(excellent.transportIn500mCount).toBe(2);
     expect(excellent.nearbyTransport).toHaveLength(2);
     expect(excellent.nearestTransport?.name).toBe('FGC - Provença (C. de Provença)');
+    expect(excellent.nearbyTransport[1]?.name).toBe('Metro (L3, L5) - Diagonal');
     expect(excellent.parksIn500mCount).toBe(1);
     expect(excellent.healthIn750mCount).toBe(1);
 
@@ -217,5 +225,24 @@ describe('domain/services and servicesClient', () => {
     });
     expect(failEnv.status).toBe('unavailable');
     expect(failEnv.data).toBeNull();
+
+    // Ensure HTTP 200 maintenance HTML never overwrites a valid cached dataset.
+    const cache4 = new DiskCacheStore(await makeTempDir());
+    await cache4.write(
+      'transports_v2',
+      [{ id: 'cached-1', name: 'Metro - Diagonal', mode: 'metro', lat: 41.3936, lng: 2.1597 }],
+      0,
+      Date.now() - 10_000
+    );
+    const guardEnv = await fetchEssentialServicesDataset({
+      cache: cache4,
+      logger,
+      ttlSec: 60,
+      timeoutMs: 1000,
+      fetchImpl: async () => new Response('<html>maintenance</html>', { status: 200 })
+    });
+    expect(guardEnv.status).toBe('stale');
+    expect(guardEnv.data?.transports).toHaveLength(1);
+    expect(guardEnv.data?.transports[0]?.name).toBe('Metro - Diagonal');
   });
 });

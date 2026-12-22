@@ -56,6 +56,20 @@ export const SOURCE_META = {
   },
   services: {
     publisher: 'Open Data BCN — Transport públic, Sanitat i Parcs',
-    datasetUrl: 'https://opendata-ajuntament.barcelona.cat/data/ca/dataset/transports'
+    datasetUrl: 'https://opendata-ajuntament.barcelona.cat/data/ca/dataset/transports',
+    extraDatasets: [
+      {
+        key: 'servicesTransport',
+        url: 'https://opendata-ajuntament.barcelona.cat/data/ca/dataset/transports'
+      },
+      {
+        key: 'servicesHealth',
+        url: 'https://opendata-ajuntament.barcelona.cat/data/ca/dataset/sanitat-hospitals-atencio-primaria'
+      },
+      {
+        key: 'servicesParks',
+        url: 'https://opendata-ajuntament.barcelona.cat/data/ca/dataset/culturailleure-parcsjardins'
+      }
+    ]
   }
 } as const;

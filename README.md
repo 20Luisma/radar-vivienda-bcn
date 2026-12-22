@@ -18,9 +18,10 @@ Aplicación web pública, open-source y gratuita (**0 cuentas obligatorias, 0 cl
 3. **Obras activas en la vía pública:** intervenciones vigentes (`En execució` / `Aturada`) a `150 m` y `300 m`, motivo, estado y fecha estimada de finalización.
 4. **Calidad del aire en tiempo real:** estación oficial más cercana con lecturas horarias de `NO₂`, `PM₁₀`, `PM₂.₅` y `O₃`.
 5. **Movilidad Bicing en tiempo real:** estaciones activas en un radio de `250 m`, bicicletas mecánicas/eléctricas y anclajes libres.
-6. **Entorno acústico (ruido urbano):** niveles día, noche, índice Lden y ocio nocturno del mapa estratégico de ruido de Barcelona.
-7. **Terrazas a pie de calle (`≤ 75 m`):** número de terrazas autorizadas, mesas y sillas en una tarjeta dedicada independiente.
-8. **Informe imprimible (`@media print`):** exportación limpia a PDF directamente desde el navegador para compradores, inquilinos y profesionales inmobiliarios.
+6. **Servicios esenciales a pie:** transporte público diario (Metro, FGC, Rodalies, Tramvia), centros de atención primaria/urgencias (**CAP / CUAP**) y parques/jardines cercanos con distancia y tiempo estimado a pie (solo en tarjeta, sin recargar el mapa).
+7. **Entorno acústico (ruido urbano):** niveles día, noche, índice Lden y ocio nocturno del mapa estratégico de ruido de Barcelona.
+8. **Terrazas a pie de calle (`≤ 75 m`):** número de terrazas autorizadas, mesas y sillas en una tarjeta dedicada independiente.
+9. **Informe imprimible (`@media print`):** exportación limpia a PDF directamente desde el navegador para compradores, inquilinos y profesionales inmobiliarios.
 
 ## Ejecución rápida en local (Mac / Linux)
 
@@ -58,7 +59,7 @@ OFFLINE_FIXTURES=true npm start
 
 - `GET /api/health` — Estado del servicio y modo (`live` o `fixtures`).
 - `GET /api/search?q=<dirección>` — Autocompletado geocodificado filtrado estrictamente al término municipal de Barcelona (ICGC).
-- `GET /api/radiografia?lat=<lat>&lng=<lng>` — Radiografía JSON completa con las 6 capas oficiales, semáforos y trazabilidad de fuentes.
+- `GET /api/radiografia?lat=<lat>&lng=<lng>` — Radiografía JSON completa con las 7 capas oficiales, semáforos y trazabilidad de fuentes.
 - `GET / POST /mcp` — Servidor **Model Context Protocol (MCP)** público, gratuito y sin estado (*Streamable HTTP*).
 
 ## Servidor MCP público (`/mcp` y `stdio`)
@@ -127,6 +128,9 @@ flowchart LR
 - [Open Data BCN — Qualitat de l'aire (detall i estacions)](https://opendata-ajuntament.barcelona.cat/data/ca/dataset/qualitat-aire-detall-bcn)
 - [Open Data BCN — Estat d'estacions Bicing (GBFS)](https://opendata-ajuntament.barcelona.cat/data/ca/dataset/estat-estacions-bicing)
 - [Open Data BCN — Mapa estratègic de soroll i terrasses](https://opendata-ajuntament.barcelona.cat/data/ca/dataset/tramer-mapa-estrategic-soroll)
+- [Open Data BCN — Transports públics (Metro, FGC, Rodalies, Tramvia)](https://opendata-ajuntament.barcelona.cat/data/ca/dataset/transports)
+- [Open Data BCN — Hospitals i centres d'atenció primària (CAP / CUAP)](https://opendata-ajuntament.barcelona.cat/data/ca/dataset/sanitat-hospitals-atencio-primaria)
+- [Open Data BCN — Parcs i jardins de Barcelona](https://opendata-ajuntament.barcelona.cat/data/ca/dataset/culturailleure-parcsjardins)
 - [ICGC Catalunya — Geocodificador oficial](https://www.icgc.cat/)
 - [Sede Electrónica del Catastro — Ministerio de Hacienda](https://www.sedecatastro.gob.es/)
 

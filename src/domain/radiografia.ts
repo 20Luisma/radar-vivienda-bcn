@@ -34,7 +34,11 @@ export interface RadiografiaInput {
   services: DatasetEnvelope<EssentialServicesDataset>;
   sourceMeta: Record<
     'huts' | 'obras' | 'airQuality' | 'bicing' | 'noiseTerraces' | 'catastro' | 'services',
-    { publisher: string; datasetUrl: string }
+    {
+      publisher: string;
+      datasetUrl: string;
+      extraDatasets?: readonly { key: string; url: string }[];
+    }
   >;
 }
 
@@ -85,7 +89,11 @@ function buildSummary(result: Omit<RadiografiaResult, 'summary'>): RadiografiaRe
 function buildSourceAttribution(
   key: SourceAttribution['key'],
   env: DatasetEnvelope<unknown>,
-  meta: { publisher: string; datasetUrl: string }
+  meta: {
+    publisher: string;
+    datasetUrl: string;
+    extraDatasets?: readonly { key: string; url: string }[];
+  }
 ): SourceAttribution {
   const base: SourceAttribution = {
     key,
@@ -94,6 +102,9 @@ function buildSourceAttribution(
     publisher: meta.publisher,
     datasetUrl: meta.datasetUrl
   };
+  if (meta.extraDatasets) {
+    base.extraDatasets = meta.extraDatasets;
+  }
   if (env.error !== undefined) {
     base.error = env.error;
   }

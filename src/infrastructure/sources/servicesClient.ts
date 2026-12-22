@@ -159,7 +159,11 @@ export async function fetchEssentialServicesDataset(params: {
       logger: params.logger,
       loader: async () => {
         const csv = await fetchText(OFFICIAL_URLS.transportsCsv, params.timeoutMs, params.fetchImpl);
-        return parseTransportsCsv(csv);
+        const parsed = parseTransportsCsv(csv);
+        if (parsed.length === 0) {
+          throw new Error('Empty or invalid Open Data BCN CSV payload');
+        }
+        return parsed;
       }
     }),
     loadWithResilientCache({
@@ -169,7 +173,11 @@ export async function fetchEssentialServicesDataset(params: {
       logger: params.logger,
       loader: async () => {
         const csv = await fetchText(OFFICIAL_URLS.healthCentersCsv, params.timeoutMs, params.fetchImpl);
-        return parseHealthCentersCsv(csv);
+        const parsed = parseHealthCentersCsv(csv);
+        if (parsed.length === 0) {
+          throw new Error('Empty or invalid Open Data BCN CSV payload');
+        }
+        return parsed;
       }
     }),
     loadWithResilientCache({
@@ -179,7 +187,11 @@ export async function fetchEssentialServicesDataset(params: {
       logger: params.logger,
       loader: async () => {
         const csv = await fetchText(OFFICIAL_URLS.parksCsv, params.timeoutMs, params.fetchImpl);
-        return parseParksCsv(csv);
+        const parsed = parseParksCsv(csv);
+        if (parsed.length === 0) {
+          throw new Error('Empty or invalid Open Data BCN CSV payload');
+        }
+        return parsed;
       }
     })
   ]);

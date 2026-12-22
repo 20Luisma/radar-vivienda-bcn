@@ -17,11 +17,18 @@ export function estimateWalkMinutes(distanceMeters: number): number {
   return Math.max(1, Math.round(distanceMeters / WALK_METERS_PER_MIN));
 }
 
-function normalizeNameKey(name: string): string {
+/** Normalizes a transport station name to its base identifier, stripping mode/line prefixes and entrance suffixes. */
+export function normalizeTransportStationKey(name: string): string {
   return name
     .replace(/\s*-\s*$/, '')
     .replace(/\s*\([^)]*\)\s*$/, '')
     .replace(/\s*-\s*$/, '')
+    .replace(
+      /^(?:metro|fgc|renfe|rodalies|tram(?:via)?|tren\s+aeroport)\s*(?:\([^)]*\))?\s*[-–:]\s*/i,
+      ''
+    )
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
     .toLowerCase()
     .replace(/\s+/g, ' ')
     .trim();
@@ -43,16 +50,40 @@ function toNearbyItem<T extends { name: string; lat: number; lng: number }>(
   };
 }
 
-function dedupeByNormalizedName(items: NearbyServiceItem[]): NearbyServiceItem[] {
-  const seen = new Set<string>();
+const TRANSPORT_PREFIX_RE =
+  /^(?:metro|fgc|renfe|rodalies|tram(?:via)?|tren\s+aeroport)\s*(?:\([^)]*\))?\s*[-–:]/i;
+const TRANSPORT_LINE_PREFIX_RE =
+  /^(?:metro|fgc|renfe|rodalies|tram(?:via)?|tren\s+aeroport)\s*\([^)]*\)\s*[-–:]/i;
+
+function isMoreInformativeName(candidate: string, current: string): boolean {
+  const candHasLine = TRANSPORT_LINE_PREFIX_RE.test(candidate);
+  const currHasLine = TRANSPORT_LINE_PREFIX_RE.test(current);
+  if (candHasLine !== currHasLine) {
+    return candHasLine;
+  }
+  const candHasPrefix = TRANSPORT_PREFIX_RE.test(candidate);
+  const currHasPrefix = TRANSPORT_PREFIX_RE.test(current);
+  if (candHasPrefix !== currHasPrefix) {
+    return candHasPrefix;
+  }
+  return false;
+}
+
+function dedupeTransportStations(items: NearbyServiceItem[]): NearbyServiceItem[] {
+  const byKey = new Map<string, NearbyServiceItem>();
   const result: NearbyServiceItem[] = [];
   for (const item of items) {
-    const key = normalizeNameKey(item.name);
-    if (seen.has(key)) {
+    const key = normalizeTransportStationKey(item.name);
+    const existing = byKey.get(key);
+    if (existing) {
+      if (isMoreInformativeName(item.name, existing.name)) {
+        existing.name = item.name;
+      }
       continue;
     }
-    seen.add(key);
-    result.push(item);
+    const copy: NearbyServiceItem = { ...item };
+    byKey.set(key, copy);
+    result.push(copy);
   }
   return result;
 }
@@ -81,7 +112,7 @@ export function evaluateEssentialServices(
   const transportsSorted = envelope.data.transports
     .map((stop) => toNearbyItem(point, stop, stop.mode, null))
     .sort((a, b) => a.distanceMeters - b.distanceMeters);
-  const transportsDeduped = dedupeByNormalizedName(transportsSorted);
+  const transportsDeduped = dedupeTransportStations(transportsSorted);
 
   const healthSorted = envelope.data.healthCenters
     .map((center) => toNearbyItem(point, center, center.kind, center.address))
