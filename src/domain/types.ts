@@ -347,6 +347,9 @@ export interface RadiografiaResult {
     scope: EnergyCertificateScope;
     cadastralRef: string | null;
     certificatesCount: number;
+    buildingCertificatesCount: number;
+    dwellingCertificatesCount: number;
+    ratingDistribution: Partial<Record<EnergyRating, number>>;
     useLabel: string | null;
     consumptionRating: EnergyRating | null;
     primaryEnergyKwhM2: number | null;

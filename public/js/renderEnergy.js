@@ -59,6 +59,41 @@ function buildRatingRow(el, label, rating, metricText) {
   return row;
 }
 
+function buildDistributionBlock(el, e, lang) {
+  const dist = e.ratingDistribution || {};
+  const entries = ENERGY_SCALE.filter((letter) => Number(dist[letter]) > 0);
+  if (e.certificatesCount <= 1 || entries.length === 0) {
+    return null;
+  }
+
+  const parts = [];
+  const bCount = Number(e.buildingCertificatesCount) || 0;
+  const dCount = Number(e.dwellingCertificatesCount) || 0;
+  if (bCount > 0) {
+    parts.push(`${bCount} ${t(lang, bCount === 1 ? 'energyBuildingWord' : 'energyBuildingPlural')}`);
+  }
+  if (dCount > 0) {
+    parts.push(`${dCount} ${t(lang, dCount === 1 ? 'energyDwellingSingular' : 'energyDwellingWord')}`);
+  }
+
+  const detail = parts.length > 0 ? ` (${e.certificatesCount}: ${parts.join(', ')})` : ` (${e.certificatesCount})`;
+  const wrap = el('div', 'energy-distribution');
+  wrap.appendChild(el('p', 'energy-dist-title', `${t(lang, 'energyDistributionTitle')}${detail}:`));
+
+  const list = el('div', 'energy-dist-list');
+  for (const letter of entries) {
+    list.appendChild(
+      el(
+        'span',
+        `energy-dist-chip energy-letter-${letter.toLowerCase()} is-active`,
+        `${letter} ×${dist[letter]}`
+      )
+    );
+  }
+  wrap.appendChild(list);
+  return wrap;
+}
+
 /** Renders the official ICAEN energy efficiency card using safe DOM operations. */
 export function renderEnergyCard(data, source, lang, helpers) {
   const { el, createMetric, createCard, appendLayerNotice, appendSourceFooter } = helpers;
@@ -132,6 +167,11 @@ export function renderEnergyCard(data, source, lang, helpers) {
       );
     }
     card.appendChild(metaRow);
+
+    const distributionBlock = buildDistributionBlock(el, e, lang);
+    if (distributionBlock) {
+      card.appendChild(distributionBlock);
+    }
 
     if (e.solarThermal || e.solarPv || e.energyRehab) {
       const chipsWrap = el('div', 'energy-chips');

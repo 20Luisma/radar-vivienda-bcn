@@ -7,6 +7,28 @@ import type {
 } from './types.js';
 
 const ISO_DATE_RE = /^(\d{4})-(\d{2})-(\d{2})/;
+const RATING_ORDER: readonly EnergyRating[] = ['A', 'B', 'C', 'D', 'E', 'F', 'G'];
+
+function buildRatingDistribution(
+  records: EnergyCertificateRecord[]
+): Partial<Record<EnergyRating, number>> {
+  const counts = new Map<EnergyRating, number>();
+  for (const record of records) {
+    const rating = record.consumptionRating ?? record.emissionsRating;
+    if (!rating) {
+      continue;
+    }
+    counts.set(rating, (counts.get(rating) ?? 0) + 1);
+  }
+  const distribution: Partial<Record<EnergyRating, number>> = {};
+  for (const letter of RATING_ORDER) {
+    const count = counts.get(letter);
+    if (count && count > 0) {
+      distribution[letter] = count;
+    }
+  }
+  return distribution;
+}
 
 function round1(value: number): number {
   return Math.round(value * 10) / 10;
@@ -112,6 +134,9 @@ function emptyEnergy(
     scope,
     cadastralRef,
     certificatesCount: 0,
+    buildingCertificatesCount: 0,
+    dwellingCertificatesCount: 0,
+    ratingDistribution: {},
     useLabel: null,
     consumptionRating: null,
     primaryEnergyKwhM2: null,
@@ -154,6 +179,10 @@ export function evaluateEnergyCertificates(
     return emptyEnergy(envelope.status, 'not_found', cadastralRef, datasetUrl);
   }
 
+  const buildingCertificatesCount = rated.filter((r) => r.kind === 'building').length;
+  const dwellingCertificatesCount = rated.filter((r) => r.kind === 'dwelling').length;
+  const ratingDistribution = buildRatingDistribution(rated);
+
   const buildingCert = rated.find((r) => r.kind === 'building');
   if (buildingCert) {
     const validity = computeValidityStatus(
@@ -167,6 +196,9 @@ export function evaluateEnergyCertificates(
       scope: 'building',
       cadastralRef,
       certificatesCount: rated.length,
+      buildingCertificatesCount,
+      dwellingCertificatesCount,
+      ratingDistribution,
       useLabel: buildingCert.useLabel,
       consumptionRating: buildingCert.consumptionRating,
       primaryEnergyKwhM2: buildingCert.primaryEnergyKwhM2,
@@ -203,6 +235,9 @@ export function evaluateEnergyCertificates(
     scope: 'dwelling_summary',
     cadastralRef,
     certificatesCount: rated.length,
+    buildingCertificatesCount,
+    dwellingCertificatesCount,
+    ratingDistribution,
     useLabel: rated[0]?.useLabel ?? null,
     consumptionRating,
     primaryEnergyKwhM2: meanRounded(rated.map((r) => r.primaryEnergyKwhM2)),

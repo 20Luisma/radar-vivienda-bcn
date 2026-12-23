@@ -74,6 +74,11 @@ export const CA_DICT = {
   energyDateLabel: 'Data d’entrada',
   energyExpiresLabel: 'Vigència fins a',
   energyCertsCountLabel: 'Certificats residencials',
+  energyDistributionTitle: 'Distribució a la parcel·la',
+  energyBuildingWord: 'edifici',
+  energyBuildingPlural: 'edificis',
+  energyDwellingSingular: 'habitatge',
+  energyDwellingWord: 'habitatges',
   energyValidityLabels: {
     valid: 'Vigent',
     expired: 'Caducat',
@@ -86,9 +91,9 @@ export const CA_DICT = {
   energyNotFoundText:
     'Certificat energètic no localitzat al registre públic de l’ICAEN per a aquesta referència cadastral. No s’estima ni s’infereix cap lletra a partir de l’antiguitat.',
   energyBuildingNote:
-    'Certificat oficial registrat per a l’edifici complet. No substitueix el certificat individual de cada habitatge en cas de compravenda o lloguer.',
+    'Els indicadors superiors corresponen al certificat d’edifici complet més recent. Cada habitatge individual pot tenir una lletra diferent segons orientació, planta o reforma.',
   energyDwellingSummaryNote:
-    'No consta un certificat d’edifici complet. Es mostra la moda i la mitjana dels certificats individuals registrats a la finca; no correspon necessàriament a un pis concret.',
+    'No consta certificat d’edifici complet. Es mostra la lletra més freqüent i la mitjana dels certificats individuals registrats a la parcel·la; cada habitatge pot variar.',
   energyNoDataNote:
     'Les dades obertes de l’ICAEN no inclouen recomanacions de millora en text lliure; es mostren els valors objectius d’aïllament i finestres davant la referència CTE.',
   energyDatasetLink: 'Registre oficial ICAEN',

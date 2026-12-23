@@ -74,6 +74,11 @@ export const ES_DICT = {
   energyDateLabel: 'Fecha de entrada',
   energyExpiresLabel: 'Vigencia hasta',
   energyCertsCountLabel: 'Certificados residenciales',
+  energyDistributionTitle: 'Distribución en la parcela',
+  energyBuildingWord: 'edificio',
+  energyBuildingPlural: 'edificios',
+  energyDwellingSingular: 'vivienda',
+  energyDwellingWord: 'viviendas',
   energyValidityLabels: {
     valid: 'Vigente',
     expired: 'Caducado',
@@ -86,9 +91,9 @@ export const ES_DICT = {
   energyNotFoundText:
     'Certificado energético no localizado en el registro público del ICAEN para esta referencia catastral. No se estima ni se infiere ninguna letra a partir de la antigüedad.',
   energyBuildingNote:
-    'Certificado oficial registrado para el edificio completo. No sustituye el certificado individual de cada vivienda en caso de compraventa o alquiler.',
+    'Los indicadores superiores corresponden al certificado de edificio completo más reciente. Cada vivienda individual puede tener una letra distinta según orientación, planta o reforma.',
   energyDwellingSummaryNote:
-    'No consta un certificado de edificio completo. Se muestra la moda y la media de los certificados individuales registrados en la finca; no corresponde necesariamente a una vivienda concreta.',
+    'No consta certificado de edificio completo. Se muestra la letra más frecuente y la media de los certificados individuales registrados en la parcela; cada vivienda puede variar.',
   energyNoDataNote:
     'Los datos abiertos del ICAEN no incluyen recomendaciones de mejora en texto libre; se muestran los valores objetivos de aislamiento y ventanas frente a la referencia CTE.',
   energyDatasetLink: 'Registro oficial ICAEN',
