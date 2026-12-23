@@ -60,12 +60,15 @@ export const CA_DICT = {
   cardEnergyTitle: 'Eficiència energètica (ICAEN)',
   energyScopes: {
     building: 'Certificat d’edifici complet',
-    dwelling_summary: 'Referència de finca (habitatges)',
+    dwelling_summary: 'Sense certificat d’edifici',
     not_found: 'No localitzat',
     unavailable: 'No disponible'
   },
   energyConsumptionLabel: 'Consum primari no renovable',
   energyEmissionsLabel: 'Emissions de CO₂',
+  energyObservedConsumptionLabel: 'Consum observat (mín–màx)',
+  energyObservedEmissionsLabel: 'Emissions observades (mín–màx)',
+  energyLatestDateLabel: 'Últim certificat registrat',
   energyHeatingLabel: 'Demanda de calefacció',
   energyCoolingLabel: 'Demanda de refrigeració',
   energyInsulationLabel: 'Aïllament (U)',
@@ -93,7 +96,7 @@ export const CA_DICT = {
   energyBuildingNote:
     'Els indicadors superiors corresponen al certificat d’edifici complet més recent. Cada habitatge individual pot tenir una lletra diferent segons orientació, planta o reforma.',
   energyDwellingSummaryNote:
-    'No consta certificat d’edifici complet. Es mostra la lletra més freqüent i la mitjana dels certificats individuals registrats a la parcel·la; cada habitatge pot variar.',
+    'No consta certificat d’edifici complet. Es mostren únicament la distribució real per lletra i el rang observat (mín–màx) dels certificats individuals registrats en aquesta parcel·la, sense calcular mitjanes. Sol·licita sempre el certificat exacte de l’habitatge.',
   energyNoDataNote:
     'Les dades obertes de l’ICAEN no inclouen recomanacions de millora en text lliure; es mostren els valors objectius d’aïllament i finestres davant la referència CTE.',
   energyDatasetLink: 'Registre oficial ICAEN',

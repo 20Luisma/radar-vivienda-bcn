@@ -14,7 +14,7 @@ Public, open-source, zero-cost web application (**no mandatory accounts, no paid
 ## What it analyzes for any address or map point
 
 1. **Building profile (Cadastre):** official cadastral reference linking to the Spanish Cadastre portal, year built and indicative Catalonia ITE notice (`≥ 45 years`), residential/commercial unit counts, average area, and **estimated HUT share over building residences**.
-2. **Official energy efficiency (ICAEN):** registered certificates linked by 14-char cadastral parcel (`A–G`), strictly distinguishing **whole-building certificate**, **parcel summary (individual dwellings)**, and **not found** (never inferring ratings), with primary energy (`kWh/m²·a`), CO₂ emissions (`kg CO₂/m²·a`), heating/cooling demand, insulation/windows vs CTE reference, and legal validity status (RD 390/2021).
+2. **Official energy efficiency (ICAEN):** registered certificates linked by 14-char cadastral parcel (`A–G`), strictly distinguishing **whole-building certificate** (primary energy `kWh/m²·a`, CO₂ emissions `kg CO₂/m²·a`, heating/cooling demand, insulation/windows vs CTE reference, and RD 390/2021 validity), **no building certificate** (real per-letter distribution and observed min–max range of individual certificates, without computing averages), and **not found** (never inferring ratings).
 3. **Licensed tourist apartments (HUTs):** exact count in the building (`≤ 18 m`), within `100 m`, licensed tourist beds, and neighborhood total.
 4. **Active public-space construction works:** ongoing works (`En execució` / `Aturada`) within `150 m` and `300 m`, scope, status, and estimated completion date.
 5. **Real-time air quality:** nearest official monitoring station with hourly readings for `NO₂`, `PM₁₀`, `PM₂.₅`, and `O₃`.

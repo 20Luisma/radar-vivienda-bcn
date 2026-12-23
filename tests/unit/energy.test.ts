@@ -114,12 +114,16 @@ describe('domain/energy validity & aggregation', () => {
     expect(res.buildingCertificatesCount).toBe(1);
     expect(res.dwellingCertificatesCount).toBe(1);
     expect(res.ratingDistribution).toEqual({ D: 1, E: 1 });
+    expect(res.primaryEnergyMinKwhM2).toBe(120);
+    expect(res.primaryEnergyMaxKwhM2).toBe(187.2);
+    expect(res.co2EmissionsMinKgM2).toBe(20);
+    expect(res.co2EmissionsMaxKgM2).toBe(39.1);
     expect(res.validityStatus).toBe('valid');
     expect(res.expiresDate).toBe('2029-05-03');
     expect(res.solarThermal).toBe(false);
   });
 
-  it('aggregates dwelling summaries using mode (ties to latest) and rounded means', () => {
+  it('returns factual distribution and min-max ranges without averages for dwelling_summary', () => {
     const records: EnergyCertificateRecord[] = [
       {
         kind: 'dwelling',
@@ -170,15 +174,22 @@ describe('domain/energy validity & aggregation', () => {
     expect(res.buildingCertificatesCount).toBe(0);
     expect(res.dwellingCertificatesCount).toBe(2);
     expect(res.ratingDistribution).toEqual({ E: 1, F: 1 });
-    expect(res.consumptionRating).toBe('E');
-    expect(res.emissionsRating).toBe('D');
-    expect(res.primaryEnergyKwhM2).toBe(175.1);
-    expect(res.co2EmissionsKgM2).toBe(35);
-    expect(res.heatingDemandKwhM2).toBe(80);
-    expect(res.coolingDemandKwhM2).toBe(6.5);
-    expect(res.solarThermal).toBe(true);
-    expect(res.solarPv).toBe(true);
-    expect(res.energyRehab).toBe(true);
+    expect(res.consumptionRating).toBeNull();
+    expect(res.emissionsRating).toBeNull();
+    expect(res.primaryEnergyKwhM2).toBeNull();
+    expect(res.co2EmissionsKgM2).toBeNull();
+    expect(res.primaryEnergyMinKwhM2).toBe(150.3);
+    expect(res.primaryEnergyMaxKwhM2).toBe(200);
+    expect(res.co2EmissionsMinKgM2).toBe(30);
+    expect(res.co2EmissionsMaxKgM2).toBe(40);
+    expect(res.heatingDemandKwhM2).toBeNull();
+    expect(res.coolingDemandKwhM2).toBeNull();
+    expect(res.validityStatus).toBe('unknown');
+    expect(res.expiresDate).toBeNull();
+    expect(res.registeredDate).toBe('2024-06-01');
+    expect(res.solarThermal).toBe(false);
+    expect(res.solarPv).toBe(false);
+    expect(res.energyRehab).toBe(false);
   });
 
   it('returns not_found when empty and unavailable when upstream fails', () => {

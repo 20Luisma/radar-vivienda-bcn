@@ -61,6 +61,8 @@ function summarizeSide(matchedAddress: string, r: RadiografiaResult): Record<str
     energyConsumptionRating: r.energy.consumptionRating,
     energyEmissionsRating: r.energy.emissionsRating,
     energyPrimaryKwhM2: r.energy.primaryEnergyKwhM2,
+    energyPrimaryMinKwhM2: r.energy.primaryEnergyMinKwhM2,
+    energyPrimaryMaxKwhM2: r.energy.primaryEnergyMaxKwhM2,
     energyCo2KgM2: r.energy.co2EmissionsKgM2,
     energyValidityStatus: r.energy.validityStatus,
     energyRatingDistribution: r.energy.ratingDistribution,
