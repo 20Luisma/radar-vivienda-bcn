@@ -111,6 +111,9 @@ describe('domain/energy validity & aggregation', () => {
     expect(res.consumptionRating).toBe('E');
     expect(res.primaryEnergyKwhM2).toBe(187.21);
     expect(res.certificatesCount).toBe(2);
+    expect(res.buildingCertificatesCount).toBe(1);
+    expect(res.dwellingCertificatesCount).toBe(1);
+    expect(res.ratingDistribution).toEqual({ D: 1, E: 1 });
     expect(res.validityStatus).toBe('valid');
     expect(res.expiresDate).toBe('2029-05-03');
     expect(res.solarThermal).toBe(false);
@@ -164,6 +167,9 @@ describe('domain/energy validity & aggregation', () => {
     );
 
     expect(res.scope).toBe('dwelling_summary');
+    expect(res.buildingCertificatesCount).toBe(0);
+    expect(res.dwellingCertificatesCount).toBe(2);
+    expect(res.ratingDistribution).toEqual({ E: 1, F: 1 });
     expect(res.consumptionRating).toBe('E');
     expect(res.emissionsRating).toBe('D');
     expect(res.primaryEnergyKwhM2).toBe(175.1);
@@ -184,6 +190,9 @@ describe('domain/energy validity & aggregation', () => {
     );
     expect(empty.scope).toBe('not_found');
     expect(empty.consumptionRating).toBeNull();
+    expect(empty.buildingCertificatesCount).toBe(0);
+    expect(empty.dwellingCertificatesCount).toBe(0);
+    expect(empty.ratingDistribution).toEqual({});
 
     const fail = evaluateEnergyCertificates(
       { status: 'unavailable', fetchedAt: null, data: null, error: 'timeout' },

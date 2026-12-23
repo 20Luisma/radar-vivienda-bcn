@@ -62,10 +62,13 @@ test.describe('Radar Vivienda BCN E2E', () => {
     await expect(page.locator('#map .radar-pin-hut').first()).toBeVisible();
     await expect(page.locator('#report-content article.info-card')).toHaveCount(9);
     await expect(page.getByRole('heading', { name: 'Eficiencia energética (ICAEN)' })).toBeVisible();
-    await expect(page.getByText('Certificado de edificio completo')).toBeVisible();
+    await expect(page.getByText('Certificado de edificio completo', { exact: true })).toBeVisible();
     await expect(page.getByText('176.4 kWh/m²·a')).toBeVisible();
     await expect(page.getByText('1.69 (ref. CTE 0.49)')).toBeVisible();
     await expect(page.getByRole('img', { name: 'Consumo primario no renovable: E' })).toBeVisible();
+    await expect(page.getByText(/Distribución en la parcela/)).toBeVisible();
+    await expect(page.locator('.energy-dist-chip', { hasText: /^E ×2$/ })).toBeVisible();
+    await expect(page.locator('.energy-dist-chip', { hasText: /^F ×1$/ })).toBeVisible();
     await expect(page.getByRole('heading', { name: 'Servicios esenciales a pie' })).toBeVisible();
     await expect(page.getByText('Transporte público más cercano')).toBeVisible();
     await expect(page.getByText('CAP / CUAP más cercano')).toBeVisible();

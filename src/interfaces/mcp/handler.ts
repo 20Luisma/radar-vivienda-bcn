@@ -63,6 +63,7 @@ function summarizeSide(matchedAddress: string, r: RadiografiaResult): Record<str
     energyPrimaryKwhM2: r.energy.primaryEnergyKwhM2,
     energyCo2KgM2: r.energy.co2EmissionsKgM2,
     energyValidityStatus: r.energy.validityStatus,
+    energyRatingDistribution: r.energy.ratingDistribution,
     hutsSharePct: r.catastro.hutsSharePct,
     hutsInBuilding: r.huts.inBuildingCount,
     huts100m: r.huts.inRadius100mCount,
