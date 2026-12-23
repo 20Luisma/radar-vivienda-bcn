@@ -1,4 +1,5 @@
 import { DICTIONARIES, getPublisherName, t, translateObraStatus } from './i18n.js';
+import { renderEnergyCard } from './renderEnergy.js';
 import { renderServicesCard } from './renderServices.js';
 
 function el(tag, className, text) {
@@ -315,25 +316,21 @@ export function renderRadiografia(container, printHeader, data, addressLabel, la
 
   const sourceByKey = Object.fromEntries(data.sources.map((s) => [s.key, s]));
   const grid = el('div', 'cards-grid');
+  const cardHelpers = {
+    el,
+    createMetric,
+    createCard,
+    appendLayerNotice,
+    appendSourceFooter
+  };
   grid.appendChild(renderCatastroCard(data, sourceByKey.catastro, lang));
+  grid.appendChild(renderEnergyCard(data, sourceByKey.energy, lang, cardHelpers));
   grid.appendChild(renderHutsCard(data, sourceByKey.huts, lang));
   grid.appendChild(renderObrasCard(data, sourceByKey.obras, lang));
   grid.appendChild(renderAirCard(data, sourceByKey.airQuality, lang));
   grid.appendChild(renderBicingCard(data, sourceByKey.bicing, lang));
   grid.appendChild(
-    renderServicesCard(
-      data,
-      sourceByKey.services,
-      lang,
-      {
-        el,
-        createMetric,
-        createCard,
-        appendLayerNotice,
-        appendSourceFooter
-      },
-      uiOptions
-    )
+    renderServicesCard(data, sourceByKey.services, lang, cardHelpers, uiOptions)
   );
   grid.appendChild(renderNoiseCard(data, sourceByKey.noiseTerraces, lang));
   grid.appendChild(renderTerracesCard(data, sourceByKey.noiseTerraces, lang));

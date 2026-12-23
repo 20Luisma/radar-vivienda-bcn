@@ -20,7 +20,7 @@ export const MCP_SERVER_INFO = {
 export const MCP_SUPPORTED_PROTOCOLS = ['2025-03-26', '2024-11-05'] as const;
 
 export const MCP_DISCLAIMER =
-  'Visor independiente y no oficial. Los datos se consultan automáticamente del Ayuntamiento de Barcelona (Open Data BCN), la Sede Electrónica del Catastro, Bicing (GBFS) e ICGC Catalunya sin edición manual. La vigencia depende exclusivamente de cada organismo oficial; el informe es orientativo.';
+  'Visor independiente y no oficial. Los datos se consultan automáticamente del Ayuntamiento de Barcelona (Open Data BCN), la Sede Electrónica del Catastro, el ICAEN (Generalitat de Catalunya), Bicing (GBFS) e ICGC Catalunya sin edición manual. La vigencia depende exclusivamente de cada organismo oficial; el informe es orientativo.';
 
 export const MCP_INSTRUCTIONS =
   'Servidor MCP público, gratuito y de solo lectura para analizar calles y edificios de Barcelona antes de alquilar o comprar vivienda. Cita siempre las fuentes oficiales devueltas en cada respuesta e incluye el aviso de vigencia de datos.';
@@ -57,7 +57,7 @@ export const MCP_TOOLS: readonly McpToolDefinition[] = [
     name: 'analizar_coordenadas_barcelona',
     title: 'Analizar coordenadas en Barcelona',
     description:
-      'Devuelve la radiografía urbana oficial por coordenadas (Catastro/ITE, % HUTs en finca, HUTs 100 m, obras activas, aire, Bicing 250 m, servicios esenciales a pie — Metro/FGC, CAP y parques —, ruido y terrazas 75 m).',
+      'Devuelve la radiografía urbana oficial por coordenadas (Catastro/ITE, eficiencia energética A–G del ICAEN, % HUTs en finca, HUTs 100 m, obras activas, aire, Bicing 250 m, servicios esenciales a pie — Metro/FGC, CAP y parques —, ruido y terrazas 75 m).',
     inputSchema: {
       type: 'object',
       properties: {
@@ -83,7 +83,7 @@ export const MCP_TOOLS: readonly McpToolDefinition[] = [
     name: 'analizar_direccion_barcelona',
     title: 'Analizar dirección en Barcelona',
     description:
-      'Geocodifica una dirección de Barcelona y devuelve la radiografía urbana completa (Catastro, HUTs, obras, aire, Bicing, servicios esenciales a pie — Metro/FGC, CAP y parques —, ruido y terrazas) con atribución de fuentes.',
+      'Geocodifica una dirección de Barcelona y devuelve la radiografía urbana completa (Catastro, eficiencia energética A–G del ICAEN, HUTs, obras, aire, Bicing, servicios esenciales a pie — Metro/FGC, CAP y parques —, ruido y terrazas) con atribución de fuentes.',
     inputSchema: {
       type: 'object',
       properties: {
@@ -103,7 +103,7 @@ export const MCP_TOOLS: readonly McpToolDefinition[] = [
     name: 'comparar_viviendas_barcelona',
     title: 'Comparar dos viviendas en Barcelona',
     description:
-      'Compara lado a lado dos direcciones candidatas de Barcelona (año de construcción, ITE, % HUTs en finca, HUTs a 100 m, obras a 300 m, aire, Bicing, servicios esenciales cercanos, ruido nocturno y terrazas).',
+      'Compara lado a lado dos direcciones candidatas de Barcelona (año de construcción, ITE, eficiencia energética A–G del ICAEN, % HUTs en finca, HUTs a 100 m, obras a 300 m, aire, Bicing, servicios esenciales cercanos, ruido nocturno y terrazas).',
     inputSchema: {
       type: 'object',
       properties: {

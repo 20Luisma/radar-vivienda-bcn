@@ -4,6 +4,7 @@ import type {
   CatastroBuilding,
   Coordinates,
   DatasetEnvelope,
+  EnergyCertificateRecord,
   EssentialServicesDataset,
   HutRecord,
   NoiseTerracesDataset,
@@ -17,6 +18,7 @@ import type { ErrorLogger } from '../logger.js';
 import { fetchAirQualityDataset } from './airQualityClient.js';
 import { fetchBicingDataset } from './bicingClient.js';
 import { fetchCatastroBuilding } from './catastroClient.js';
+import { fetchEnergyCertificates } from './energyClient.js';
 import { searchBarcelonaAddresses } from './geocoderClient.js';
 import { fetchHutsDataset } from './hutsClient.js';
 import { fetchNoiseTerracesDataset } from './noiseTerracesClient.js';
@@ -30,6 +32,7 @@ export interface DataProvider {
   getBicing(): Promise<DatasetEnvelope<BicingStation[]>>;
   getNoiseTerraces(): Promise<DatasetEnvelope<NoiseTerracesDataset>>;
   getCatastro(point: Coordinates): Promise<DatasetEnvelope<CatastroBuilding>>;
+  getEnergyCertificates(cadastralRef: string | null): Promise<DatasetEnvelope<EnergyCertificateRecord[]>>;
   getServices(): Promise<DatasetEnvelope<EssentialServicesDataset>>;
   searchAddress(query: string): Promise<SearchSuggestion[]>;
 }
@@ -103,6 +106,16 @@ export class LiveDataProvider implements DataProvider {
       cache: this.cache,
       logger: this.logger,
       ttlSec: MONTH_TTL_SEC,
+      timeoutMs: this.config.fetchTimeoutMs,
+      ...(this.fetchImpl ? { fetchImpl: this.fetchImpl } : {})
+    });
+  }
+
+  getEnergyCertificates(cadastralRef: string | null): Promise<DatasetEnvelope<EnergyCertificateRecord[]>> {
+    return fetchEnergyCertificates({
+      cadastralRef,
+      cache: this.cache,
+      logger: this.logger,
       timeoutMs: this.config.fetchTimeoutMs,
       ...(this.fetchImpl ? { fetchImpl: this.fetchImpl } : {})
     });

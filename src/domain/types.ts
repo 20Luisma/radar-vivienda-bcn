@@ -172,6 +172,31 @@ export interface CatastroBuilding {
   sedeUrl: string;
 }
 
+export type EnergyRating = 'A' | 'B' | 'C' | 'D' | 'E' | 'F' | 'G';
+
+export type EnergyCertificateScope = 'building' | 'dwelling_summary' | 'not_found' | 'unavailable';
+
+export type EnergyValidityStatus = 'valid' | 'expired' | 'unknown';
+
+export interface EnergyCertificateRecord {
+  kind: 'building' | 'dwelling';
+  useLabel: string;
+  registeredDate: string | null;
+  consumptionRating: EnergyRating | null;
+  primaryEnergyKwhM2: number | null;
+  emissionsRating: EnergyRating | null;
+  co2EmissionsKgM2: number | null;
+  heatingDemandKwhM2: number | null;
+  coolingDemandKwhM2: number | null;
+  insulationValue: number | null;
+  insulationCteRef: number | null;
+  windowsValue: number | null;
+  windowsCteRef: number | null;
+  solarThermal: boolean | null;
+  solarPv: boolean | null;
+  energyRehab: boolean | null;
+}
+
 export interface NearbyHutItem {
   license: string;
   address: string;
@@ -217,7 +242,15 @@ export interface NearbyTerraceItem {
 }
 
 export interface SourceAttribution {
-  key: 'huts' | 'obras' | 'airQuality' | 'bicing' | 'noiseTerraces' | 'catastro' | 'services';
+  key:
+    | 'huts'
+    | 'obras'
+    | 'airQuality'
+    | 'bicing'
+    | 'noiseTerraces'
+    | 'catastro'
+    | 'services'
+    | 'energy';
   status: LayerStatus;
   fetchedAt: string | null;
   publisher: string;
@@ -308,6 +341,30 @@ export interface RadiografiaResult {
     hutsSharePct: number | null;
     ageBand: 'new' | 'mid' | 'ite_required' | 'unavailable';
     sedeUrl: string | null;
+  };
+  energy: {
+    status: LayerStatus;
+    scope: EnergyCertificateScope;
+    cadastralRef: string | null;
+    certificatesCount: number;
+    useLabel: string | null;
+    consumptionRating: EnergyRating | null;
+    primaryEnergyKwhM2: number | null;
+    emissionsRating: EnergyRating | null;
+    co2EmissionsKgM2: number | null;
+    heatingDemandKwhM2: number | null;
+    coolingDemandKwhM2: number | null;
+    insulationValue: number | null;
+    insulationCteRef: number | null;
+    windowsValue: number | null;
+    windowsCteRef: number | null;
+    solarThermal: boolean;
+    solarPv: boolean;
+    energyRehab: boolean;
+    registeredDate: string | null;
+    validityStatus: EnergyValidityStatus;
+    expiresDate: string | null;
+    datasetUrl: string;
   };
   services: {
     status: LayerStatus;

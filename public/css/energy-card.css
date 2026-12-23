@@ -1,0 +1,138 @@
+.energy-ratings {
+  display: grid;
+  gap: 0.7rem;
+  margin-bottom: 0.85rem;
+}
+
+.energy-rating-row {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.energy-rating-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem;
+  font-size: 0.82rem;
+}
+
+.energy-rating-label {
+  color: var(--text-secondary);
+}
+
+.energy-rating-value {
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.energy-scale {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 0.25rem;
+}
+
+.energy-letter {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.22rem 0;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-subtle);
+  color: var(--text-muted);
+  font-size: 0.75rem;
+  font-weight: 700;
+  line-height: 1;
+}
+
+.energy-letter.is-active {
+  color: #ffffff;
+  border-color: transparent;
+  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.2);
+}
+
+.energy-letter-a.is-active {
+  background: #065f46;
+}
+
+.energy-letter-b.is-active {
+  background: #15803d;
+}
+
+.energy-letter-c.is-active {
+  background: #4d7c0f;
+}
+
+.energy-letter-d.is-active {
+  background: #a16207;
+}
+
+.energy-letter-e.is-active {
+  background: #c2410c;
+}
+
+.energy-letter-f.is-active {
+  background: #b91c1c;
+}
+
+.energy-letter-g.is-active {
+  background: #7f1d1d;
+}
+
+.energy-meta-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem 0.75rem;
+  margin-top: 0.65rem;
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+}
+
+.energy-chips {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  margin-top: 0.6rem;
+}
+
+.energy-chips-label {
+  font-size: 0.76rem;
+  color: var(--text-secondary);
+}
+
+.energy-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.16rem 0.5rem;
+  border-radius: 999px;
+  background: var(--status-green-bg);
+  color: var(--status-green-fg);
+  border: 1px solid var(--status-green-border);
+  font-size: 0.72rem;
+  font-weight: 600;
+}
+
+.energy-scope-note {
+  margin: 0.65rem 0 0;
+  padding: 0.55rem 0.7rem;
+  border-radius: var(--radius-sm);
+  background: var(--bg-subtle);
+  border-left: 3px solid var(--brand-primary);
+  color: var(--text-secondary);
+  font-size: 0.78rem;
+  line-height: 1.4;
+}
+
+.energy-empty-note {
+  margin: 0.2rem 0 0.65rem;
+  padding: 0.65rem 0.75rem;
+  border-radius: var(--radius-sm);
+  background: var(--status-neutral-bg);
+  border: 1px solid var(--status-neutral-border);
+  color: var(--status-neutral-fg);
+  font-size: 0.82rem;
+  line-height: 1.45;
+}

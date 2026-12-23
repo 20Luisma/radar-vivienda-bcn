@@ -1,4 +1,5 @@
 import { evaluateCatastro } from './catastro.js';
+import { evaluateEnergyCertificates } from './energy.js';
 import { evaluateEssentialServices } from './services.js';
 import {
   evaluateAirQuality,
@@ -13,6 +14,7 @@ import type {
   CatastroBuilding,
   Coordinates,
   DatasetEnvelope,
+  EnergyCertificateRecord,
   EssentialServicesDataset,
   HutRecord,
   NoiseTerracesDataset,
@@ -31,9 +33,10 @@ export interface RadiografiaInput {
   bicing: DatasetEnvelope<BicingStation[]>;
   noiseTerraces: DatasetEnvelope<NoiseTerracesDataset>;
   catastro: DatasetEnvelope<CatastroBuilding>;
+  energy: DatasetEnvelope<EnergyCertificateRecord[]>;
   services: DatasetEnvelope<EssentialServicesDataset>;
   sourceMeta: Record<
-    'huts' | 'obras' | 'airQuality' | 'bicing' | 'noiseTerraces' | 'catastro' | 'services',
+    'huts' | 'obras' | 'airQuality' | 'bicing' | 'noiseTerraces' | 'catastro' | 'services' | 'energy',
     {
       publisher: string;
       datasetUrl: string;
@@ -115,6 +118,12 @@ function buildSourceAttribution(
 export function computeRadiografia(input: RadiografiaInput): RadiografiaResult {
   const huts = evaluateHuts(input.point, input.huts);
   const referenceYear = Number(input.generatedAt.slice(0, 4)) || new Date().getUTCFullYear();
+  const catastro = evaluateCatastro(
+    input.catastro,
+    huts.inBuildingCount,
+    huts.status,
+    referenceYear
+  );
   const partial: Omit<RadiografiaResult, 'summary'> = {
     query: input.point,
     generatedAt: input.generatedAt,
@@ -123,7 +132,13 @@ export function computeRadiografia(input: RadiografiaInput): RadiografiaResult {
     airQuality: evaluateAirQuality(input.point, input.airQuality),
     bicing: evaluateBicing(input.point, input.bicing),
     noise: evaluateNoiseAndTerraces(input.point, input.noiseTerraces),
-    catastro: evaluateCatastro(input.catastro, huts.inBuildingCount, huts.status, referenceYear),
+    catastro,
+    energy: evaluateEnergyCertificates(
+      input.energy,
+      catastro.cadastralRef,
+      input.generatedAt,
+      input.sourceMeta.energy.datasetUrl
+    ),
     services: evaluateEssentialServices(input.point, input.services),
     sources: [
       buildSourceAttribution('huts', input.huts, input.sourceMeta.huts),
@@ -132,6 +147,7 @@ export function computeRadiografia(input: RadiografiaInput): RadiografiaResult {
       buildSourceAttribution('bicing', input.bicing, input.sourceMeta.bicing),
       buildSourceAttribution('noiseTerraces', input.noiseTerraces, input.sourceMeta.noiseTerraces),
       buildSourceAttribution('catastro', input.catastro, input.sourceMeta.catastro),
+      buildSourceAttribution('energy', input.energy, input.sourceMeta.energy),
       buildSourceAttribution('services', input.services, input.sourceMeta.services)
     ]
   };
