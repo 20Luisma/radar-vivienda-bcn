@@ -1,22 +1,23 @@
 .legend-toggle {
-  display: flex;
+  display: inline-flex;
   align-items: center;
-  gap: 7px;
-  width: 100%;
-  border: 0;
-  padding: 2px 4px;
-  margin: -2px -4px;
-  border-radius: var(--radius-sm);
-  background: transparent;
-  color: inherit;
+  gap: 5px;
+  width: auto;
+  border: 1px solid var(--border-strong);
+  padding: 2px 9px 2px 4px;
+  margin: 0;
+  border-radius: 999px;
+  background: #ffffff;
+  color: var(--text-primary);
   font: inherit;
   cursor: pointer;
   text-align: left;
-  transition: opacity 0.15s ease, background-color 0.15s ease;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
 }
 
 .legend-toggle:hover {
   background: var(--bg-subtle);
+  border-color: var(--brand-primary);
 }
 
 .legend-toggle:focus-visible,
@@ -26,11 +27,14 @@
 }
 
 .legend-toggle[aria-pressed='false'] {
-  opacity: 0.45;
+  background: var(--bg-subtle);
+  border-color: var(--border-subtle);
+  color: #475569;
 }
 
 .legend-toggle[aria-pressed='false'] .radar-pin {
   filter: grayscale(1);
+  opacity: 0.55;
 }
 
 .radar-pin-service,

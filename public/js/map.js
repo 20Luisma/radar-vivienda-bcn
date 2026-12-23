@@ -9,7 +9,7 @@ const ICON_SVGS = {
   bicing: '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="16.5" r="3.5"/><circle cx="18" cy="16.5" r="3.5"/><path d="M6 16.5l4-7h5l3 7M10 9.5L8.5 6H6M14 9.5h2.5"/></svg>',
   terrace: '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11a9 9 0 0 1 18 0H3z"/><path d="M12 11v9M8 20h8"/></svg>',
   transport: '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="14" rx="2"/><path d="M5 11h14M9 17l-2 4M15 17l2 4"/><circle cx="9" cy="14" r="0.8" fill="currentColor"/><circle cx="15" cy="14" r="0.8" fill="currentColor"/></svg>',
-  health: '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>',
+  health: '<svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor"><path d="M9.5 4h5a1 1 0 0 1 1 1v4.5H20a1 1 0 0 1 1 1v3a1 1 0 0 1-1 1h-4.5V19a1 1 0 0 1-1 1h-5a1 1 0 0 1-1-1v-4.5H4a1 1 0 0 1-1-1v-3a1 1 0 0 1 1-1h4.5V5a1 1 0 0 1 1-1z"/></svg>',
   park: '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l6 9h-4l3 5H7l3-5H6l6-9z"/><path d="M12 17v4"/></svg>'
 };
 
@@ -46,7 +46,15 @@ export function initRadarMap(containerId, onSelectPoint) {
       updateView() {},
       setLayerVisible() {},
       getLayerVisibility() {
-        return { huts: true, obras: true, bicing: true, terraces: true, services: false };
+        return {
+          huts: true,
+          obras: true,
+          bicing: true,
+          terraces: true,
+          transport: false,
+          health: false,
+          parks: false
+        };
       },
       invalidateSize() {}
     };
@@ -70,14 +78,18 @@ export function initRadarMap(containerId, onSelectPoint) {
     obras: L.layerGroup(),
     bicing: L.layerGroup(),
     terraces: L.layerGroup(),
-    services: L.layerGroup()
+    transport: L.layerGroup(),
+    health: L.layerGroup(),
+    parks: L.layerGroup()
   };
   const visibility = {
     huts: true,
     obras: true,
     bicing: true,
     terraces: true,
-    services: false
+    transport: false,
+    health: false,
+    parks: false
   };
   for (const [key, visible] of Object.entries(visibility)) {
     if (visible) {
@@ -109,14 +121,14 @@ export function initRadarMap(containerId, onSelectPoint) {
     }
   }
 
-  function addServicePin(item, icon, fallbackLabel, lang) {
+  function addServicePin(groupKey, item, icon, fallbackLabel, lang) {
     if (!item || !Number.isFinite(item.lat) || !Number.isFinite(item.lng)) {
       return;
     }
     const marker = L.marker([item.lat, item.lng], {
       icon,
       title: `${fallbackLabel}: ${item.name}`
-    }).addTo(layerGroups.services);
+    }).addTo(layerGroups[groupKey]);
     marker.bindTooltip(`${item.name} · ${item.distanceMeters} m`, { direction: 'top' });
     const details = [
       item.address,
@@ -207,13 +219,13 @@ export function initRadarMap(containerId, onSelectPoint) {
     }
 
     for (const stop of (data.services?.nearbyTransport || []).slice(0, 2)) {
-      addServicePin(stop, icons.transport, t(lang, 'popupServiceTransport'), lang);
+      addServicePin('transport', stop, icons.transport, t(lang, 'popupServiceTransport'), lang);
     }
     for (const centerItem of (data.services?.nearbyHealth || []).slice(0, 2)) {
-      addServicePin(centerItem, icons.health, t(lang, 'popupServiceHealth'), lang);
+      addServicePin('health', centerItem, icons.health, t(lang, 'popupServiceHealth'), lang);
     }
     for (const park of (data.services?.nearbyParks || []).slice(0, 1)) {
-      addServicePin(park, icons.park, t(lang, 'popupServicePark'), lang);
+      addServicePin('parks', park, icons.park, t(lang, 'popupServicePark'), lang);
     }
 
     const mainPin = L.marker(center, {

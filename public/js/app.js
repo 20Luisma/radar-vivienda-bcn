@@ -4,6 +4,8 @@ import { renderRadiografia, renderSourcesModalBody } from './render.js';
 
 const BCN_BOUNDS = { minLat: 41.315, maxLat: 41.475, minLng: 2.05, maxLng: 2.235 };
 
+const SERVICE_LAYER_KEYS = ['transport', 'health', 'parks'];
+
 const state = {
   lang: 'ca',
   lastData: null,
@@ -17,7 +19,9 @@ const state = {
     obras: true,
     bicing: true,
     terraces: true,
-    services: false
+    transport: false,
+    health: false,
+    parks: false
   }
 };
 
@@ -88,6 +92,10 @@ const mapController = initRadarMap('map', (lat, lng, label) => {
   void loadPoint(lat, lng, label);
 });
 
+function areAnyServicesVisible() {
+  return SERVICE_LAYER_KEYS.some((key) => state.layers[key]);
+}
+
 function setLayerVisibility(key, visible) {
   if (!(key in state.layers)) {
     return;
@@ -99,19 +107,25 @@ function setLayerVisibility(key, visible) {
   if (legendBtn) {
     legendBtn.setAttribute('aria-pressed', next ? 'true' : 'false');
   }
-  if (key === 'services') {
+  if (SERVICE_LAYER_KEYS.includes(key)) {
+    const anyVisible = areAnyServicesVisible();
     const cardBtn = document.querySelector('[data-toggle-services]');
     if (cardBtn) {
-      cardBtn.setAttribute('aria-pressed', next ? 'true' : 'false');
-      cardBtn.textContent = t(state.lang, next ? 'hideFromMapBtn' : 'showOnMapBtn');
+      cardBtn.setAttribute('aria-pressed', anyVisible ? 'true' : 'false');
+      cardBtn.textContent = t(state.lang, anyVisible ? 'hideFromMapBtn' : 'showOnMapBtn');
     }
   }
 }
 
 function getRenderUiOptions() {
   return {
-    servicesVisible: state.layers.services,
-    onToggleServices: () => setLayerVisibility('services', !state.layers.services)
+    servicesVisible: areAnyServicesVisible(),
+    onToggleServices: () => {
+      const next = !areAnyServicesVisible();
+      for (const key of SERVICE_LAYER_KEYS) {
+        setLayerVisibility(key, next);
+      }
+    }
   };
 }
 

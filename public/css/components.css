@@ -280,7 +280,8 @@
     grid-template-columns: 1fr;
   }
   .map-section {
-    height: 360px;
+    height: auto;
+    min-height: 420px;
     border-right: 0;
     border-bottom: 1px solid var(--border-subtle);
   }
@@ -299,17 +300,12 @@
 }
 
 .map-legend {
-  position: absolute;
-  top: 12px;
-  right: 12px;
-  z-index: 500;
-  background: rgba(255, 255, 255, 0.94);
-  backdrop-filter: blur(4px);
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-md);
-  padding: 8px 11px;
-  box-shadow: var(--shadow-sm);
-  font-size: 0.78rem;
+  position: relative;
+  z-index: 2;
+  background: var(--bg-surface);
+  border-bottom: 1px solid var(--border-subtle);
+  padding: 7px 12px;
+  font-size: 0.76rem;
   color: var(--text-primary);
 }
 
@@ -317,16 +313,24 @@
   list-style: none;
   margin: 0;
   padding: 0;
-  display: grid;
-  gap: 5px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
 }
 
 .legend-item {
   display: flex;
   align-items: center;
-  gap: 7px;
+  gap: 5px;
   white-space: nowrap;
   font-weight: 500;
+}
+
+.legend-fixed {
+  padding: 2px 8px 2px 3px;
+  font-weight: 600;
+  color: var(--text-primary);
 }
 
 .radar-pin-wrapper {
@@ -347,10 +351,10 @@
 }
 
 .legend-pin {
-  width: 22px;
-  height: 22px;
+  width: 19px;
+  height: 19px;
   border-width: 1.5px;
-  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.2);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.18);
 }
 
 .radar-pin-home {
@@ -361,9 +365,9 @@
 }
 
 .legend-pin.radar-pin-home {
-  width: 22px;
-  height: 22px;
-  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.2);
+  width: 19px;
+  height: 19px;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.18);
 }
 
 .radar-pin-hut {
@@ -384,8 +388,6 @@
 
 @media (max-width: 640px) {
   .map-legend {
-    top: 8px;
-    right: 8px;
     padding: 6px 8px;
     font-size: 0.72rem;
   }
