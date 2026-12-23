@@ -1,14 +1,13 @@
+import type { Coordinates, DatasetEnvelope, SearchSuggestion } from '../../domain/types.js';
 import type {
   AirQualityDataset,
   BicingStation,
   CatastroBuilding,
-  Coordinates,
-  DatasetEnvelope,
+  EnergyCertificateRecord,
   EssentialServicesDataset,
   HutRecord,
   NoiseTerracesDataset,
-  ObraRecord,
-  SearchSuggestion
+  ObraRecord
 } from '../../domain/types.js';
 import type { DataProvider } from './liveProvider.js';
 
@@ -169,6 +168,65 @@ const FIXTURE_CATASTRO: CatastroBuilding = {
     'https://www1.sedecatastro.gob.es/CYCBienInmueble/OVCListaBienes.aspx?del=8&muni=900&rc1=9828208&rc2=DF2892H'
 };
 
+const FIXTURE_ENERGY: Record<string, EnergyCertificateRecord[]> = {
+  '9828208DF2892H': [
+    {
+      kind: 'building',
+      useLabel: "Bloc d'habitatges plurifamiliar",
+      registeredDate: '2023-05-15',
+      consumptionRating: 'E',
+      primaryEnergyKwhM2: 176.4,
+      emissionsRating: 'E',
+      co2EmissionsKgM2: 36.8,
+      heatingDemandKwhM2: 84.2,
+      coolingDemandKwhM2: 6.1,
+      insulationValue: 1.69,
+      insulationCteRef: 0.49,
+      windowsValue: 3.91,
+      windowsCteRef: 2.1,
+      solarThermal: false,
+      solarPv: false,
+      energyRehab: false
+    },
+    {
+      kind: 'dwelling',
+      useLabel: "Habitatge individual en bloc d'habitatges",
+      registeredDate: '2022-11-04',
+      consumptionRating: 'F',
+      primaryEnergyKwhM2: 210.5,
+      emissionsRating: 'E',
+      co2EmissionsKgM2: 41.2,
+      heatingDemandKwhM2: 96.0,
+      coolingDemandKwhM2: 7.4,
+      insulationValue: 1.72,
+      insulationCteRef: 0.49,
+      windowsValue: 4.1,
+      windowsCteRef: 2.1,
+      solarThermal: false,
+      solarPv: false,
+      energyRehab: false
+    },
+    {
+      kind: 'dwelling',
+      useLabel: "Habitatge individual en bloc d'habitatges",
+      registeredDate: '2024-02-20',
+      consumptionRating: 'E',
+      primaryEnergyKwhM2: 162.0,
+      emissionsRating: 'D',
+      co2EmissionsKgM2: 31.0,
+      heatingDemandKwhM2: 74.5,
+      coolingDemandKwhM2: 5.2,
+      insulationValue: 1.55,
+      insulationCteRef: 0.49,
+      windowsValue: 3.4,
+      windowsCteRef: 2.1,
+      solarThermal: true,
+      solarPv: false,
+      energyRehab: true
+    }
+  ]
+};
+
 const FIXTURE_SUGGESTIONS: SearchSuggestion[] = [
   {
     label: 'Carrer de Balmes 98-100, Barcelona',
@@ -270,6 +328,13 @@ export class FixtureDataProvider implements DataProvider {
 
   async getCatastro(_point: Coordinates): Promise<DatasetEnvelope<CatastroBuilding>> {
     return { status: 'ok', fetchedAt: FIXED_TIME, data: FIXTURE_CATASTRO };
+  }
+
+  async getEnergyCertificates(
+    cadastralRef: string | null
+  ): Promise<DatasetEnvelope<EnergyCertificateRecord[]>> {
+    const ref = cadastralRef?.trim().toUpperCase() ?? '';
+    return { status: 'ok', fetchedAt: FIXED_TIME, data: FIXTURE_ENERGY[ref] ?? [] };
   }
 
   async getServices(): Promise<DatasetEnvelope<EssentialServicesDataset>> {

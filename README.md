@@ -7,21 +7,22 @@
 [![Glama MCP](https://img.shields.io/badge/Glama%20MCP-verified-10B981)](https://glama.ai/mcp/connectors/io.github.20Luisma/radar-vivienda-bcn)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
-Aplicación web pública, open-source y gratuita (**0 cuentas obligatorias, 0 claves de API de pago**) que genera una **radiografía objetiva calle por calle antes de alquilar o comprar vivienda en Barcelona**, cruzando en tiempo real datos oficiales de **Open Data BCN** (Ayuntamiento de Barcelona), **Bicing (GBFS)** e **ICGC Catalunya**.
+Aplicación web pública, open-source y gratuita (**0 cuentas obligatorias, 0 claves de API de pago**) que genera una **radiografía objetiva calle por calle antes de alquilar o comprar vivienda en Barcelona**, cruzando en tiempo real datos oficiales de **Open Data BCN** (Ayuntamiento de Barcelona), **Sede Electrónica del Catastro**, **ICAEN** (Generalitat de Catalunya), **Bicing (GBFS)** e **ICGC Catalunya**.
 
 > **Demo en vivo (HTTPS):** https://viviendabcn.creawebes.com
 
 ## Qué analiza por dirección o punto del mapa
 
 1. **Ficha del edificio (Catastro):** referencia catastral oficial con enlace a la Sede Electrónica, año de construcción y aviso orientativo de ITE en Catalunya (`≥ 45 años`), número de viviendas/locales, superficie media y **porcentaje estimado de HUTs sobre las viviendas de la finca**.
-2. **Viviendas de uso turístico legales (HUTs):** número exacto en la finca (`≤ 18 m`), en un radio de `100 m`, plazas turísticas autorizadas y total en el barrio.
-3. **Obras activas en la vía pública:** intervenciones vigentes (`En execució` / `Aturada`) a `150 m` y `300 m`, motivo, estado y fecha estimada de finalización.
-4. **Calidad del aire en tiempo real:** estación oficial más cercana con lecturas horarias de `NO₂`, `PM₁₀`, `PM₂.₅` y `O₃`.
-5. **Movilidad Bicing en tiempo real:** estaciones activas en un radio de `250 m`, bicicletas mecánicas/eléctricas y anclajes libres.
-6. **Servicios esenciales a pie:** transporte público diario (Metro, FGC, Rodalies, Tramvia), centros de atención primaria/urgencias (**CAP / CUAP**) y parques/jardines cercanos con distancia y tiempo estimado a pie (solo en tarjeta, sin recargar el mapa).
-7. **Entorno acústico (ruido urbano):** niveles día, noche, índice Lden y ocio nocturno del mapa estratégico de ruido de Barcelona.
-8. **Terrazas a pie de calle (`≤ 75 m`):** número de terrazas autorizadas, mesas y sillas en una tarjeta dedicada independiente.
-9. **Informe imprimible (`@media print`):** exportación limpia a PDF directamente desde el navegador para compradores, inquilinos y profesionales inmobiliarios.
+2. **Eficiencia energética oficial (ICAEN):** certificados registrados en la parcela catastral (`A–G`) diferenciando estrictamente **certificado de edificio completo**, **referencia de finca (viviendas individuales)** y **no localizado** (sin inventar letras), con consumo primario (`kWh/m²·a`), emisiones (`kg CO₂/m²·a`), demandas térmicas, aislamiento/ventanas frente al CTE y estado de vigencia (RD 390/2021).
+3. **Viviendas de uso turístico legales (HUTs):** número exacto en la finca (`≤ 18 m`), en un radio de `100 m`, plazas turísticas autorizadas y total en el barrio.
+4. **Obras activas en la vía pública:** intervenciones vigentes (`En execució` / `Aturada`) a `150 m` y `300 m`, motivo, estado y fecha estimada de finalización.
+5. **Calidad del aire en tiempo real:** estación oficial más cercana con lecturas horarias de `NO₂`, `PM₁₀`, `PM₂.₅` y `O₃`.
+6. **Movilidad Bicing en tiempo real:** estaciones activas en un radio de `250 m`, bicicletas mecánicas/eléctricas y anclajes libres.
+7. **Servicios esenciales a pie:** transporte público diario (Metro, FGC, Rodalies, Tramvia), centros de atención primaria/urgencias (**CAP / CUAP**) y parques/jardines cercanos con distancia y tiempo estimado a pie (activables por capas desde la barra del mapa).
+8. **Entorno acústico (ruido urbano):** niveles día, noche, índice Lden y ocio nocturno del mapa estratégico de ruido de Barcelona.
+9. **Terrazas a pie de calle (`≤ 75 m`):** número de terrazas autorizadas, mesas y sillas en una tarjeta dedicada independiente.
+10. **Informe imprimible (`@media print`):** exportación limpia a PDF directamente desde el navegador para compradores, inquilinos y profesionales inmobiliarios.
 
 ## Ejecución rápida en local (Mac / Linux)
 
@@ -59,7 +60,7 @@ OFFLINE_FIXTURES=true npm start
 
 - `GET /api/health` — Estado del servicio y modo (`live` o `fixtures`).
 - `GET /api/search?q=<dirección>` — Autocompletado geocodificado filtrado estrictamente al término municipal de Barcelona (ICGC).
-- `GET /api/radiografia?lat=<lat>&lng=<lng>` — Radiografía JSON completa con las 7 capas oficiales, semáforos y trazabilidad de fuentes.
+- `GET /api/radiografia?lat=<lat>&lng=<lng>` — Radiografía JSON completa con las 8 capas oficiales, semáforos y trazabilidad de fuentes.
 - `GET / POST /mcp` — Servidor **Model Context Protocol (MCP)** público, gratuito y sin estado (*Streamable HTTP*).
 
 ## Servidor MCP público (`/mcp` y `stdio`)
@@ -133,10 +134,11 @@ flowchart LR
 - [Open Data BCN — Parcs i jardins de Barcelona](https://opendata-ajuntament.barcelona.cat/data/ca/dataset/culturailleure-parcsjardins)
 - [ICGC Catalunya — Geocodificador oficial](https://www.icgc.cat/)
 - [Sede Electrónica del Catastro — Ministerio de Hacienda](https://www.sedecatastro.gob.es/)
+- [ICAEN — Generalitat de Catalunya (Certificats d'eficiència energètica)](https://analisi.transparenciacatalunya.cat/d/j6ii-t3w2)
 
 ## Aviso sobre el origen y actualización de los datos
 
-**Radar Vivienda BCN es un visor independiente y no oficial.** Esta aplicación **no crea, modifica ni actualiza manualmente ninguno de los registros mostrados**; todos los datos se consultan automáticamente desde los portales públicos del **Ayuntamiento de Barcelona (Open Data BCN)**, la **Sede Electrónica del Catastro**, **Bicing (GBFS)** e **ICGC Catalunya**.
+**Radar Vivienda BCN es un visor independiente y no oficial.** Esta aplicación **no crea, modifica ni actualiza manualmente ninguno de los registros mostrados**; todos los datos se consultan automáticamente desde los portales públicos del **Ayuntamiento de Barcelona (Open Data BCN)**, la **Sede Electrónica del Catastro**, el **ICAEN (Generalitat de Catalunya)**, **Bicing (GBFS)** e **ICGC Catalunya**.
 
 - **Vigencia y exactitud:** la frecuencia de actualización y la exactitud de cada capa dependen exclusivamente de su organismo emisor (por ejemplo, lecturas horarias de calidad del aire frente a revisiones periódicas de HUTs, obras, terrazas o el Mapa Estratégico de Ruido).
 - **Datos desactualizados o inexactos:** si se detecta cualquier discrepancia, la corrección o actualización corresponde únicamente a la fuente oficial enlazada en cada tarjeta.

@@ -26,7 +26,8 @@ export const OFFICIAL_URLS = {
   catastroRcCoorDist:
     'https://ovc.catastro.meh.es/OVCServWeb/OVCWcfCallejero/COVCCoordenadas.svc/json/Consulta_RCCOOR_Distancia',
   catastroDnprc:
-    'https://ovc.catastro.meh.es/OVCServWeb/OVCWcfCallejero/COVCCallejero.svc/json/Consulta_DNPRC'
+    'https://ovc.catastro.meh.es/OVCServWeb/OVCWcfCallejero/COVCCallejero.svc/json/Consulta_DNPRC',
+  icaenEnergyJson: 'https://analisi.transparenciacatalunya.cat/resource/j6ii-t3w2.json'
 } as const;
 
 export const SOURCE_META = {
@@ -71,5 +72,9 @@ export const SOURCE_META = {
         url: 'https://opendata-ajuntament.barcelona.cat/data/ca/dataset/culturailleure-parcsjardins'
       }
     ]
+  },
+  energy: {
+    publisher: 'ICAEN — Generalitat de Catalunya (Certificats d’eficiència energètica)',
+    datasetUrl: 'https://analisi.transparenciacatalunya.cat/d/j6ii-t3w2'
   }
 } as const;

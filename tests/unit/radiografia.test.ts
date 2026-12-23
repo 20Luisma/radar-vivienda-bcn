@@ -160,6 +160,7 @@ describe('domain/radiografia', () => {
       bicing: ok(bicing),
       noiseTerraces: ok(noiseTerraces),
       catastro: ok(catastro),
+      energy: ok([]),
       services: ok({
         transports: [{ id: 't1', name: 'Metro - Diagonal', mode: 'metro', lat: 41.3936, lng: 2.1597 }],
         healthCenters: [{ id: 'h1', name: 'CAP Manso', kind: 'cap', address: 'Manso 19', lat: 41.3779, lng: 2.1628 }],
@@ -201,6 +202,7 @@ describe('domain/radiografia', () => {
       bicing: unavailable,
       noiseTerraces: unavailable,
       catastro: unavailable,
+      energy: unavailable,
       services: unavailable,
       sourceMeta: SOURCE_META
     });
@@ -329,6 +331,7 @@ describe('domain/radiografia', () => {
         commercialUnits: 0,
         sedeUrl: 'https://www1.sedecatastro.gob.es/'
       }),
+      energy: { status: 'unavailable' as const, fetchedAt: null, data: null },
       services: { status: 'unavailable' as const, fetchedAt: null, data: null },
       sourceMeta: SOURCE_META
     });
@@ -365,6 +368,7 @@ describe('domain/radiografia', () => {
         terraces: []
       }),
       catastro: { status: 'unavailable' as const, fetchedAt: null, data: null },
+      energy: { status: 'unavailable' as const, fetchedAt: null, data: null },
       services: { status: 'unavailable' as const, fetchedAt: null, data: null },
       sourceMeta: SOURCE_META
     });
@@ -389,6 +393,7 @@ describe('domain/radiografia', () => {
         terraces: []
       }),
       catastro: { status: 'unavailable' as const, fetchedAt: null, data: null },
+      energy: { status: 'unavailable' as const, fetchedAt: null, data: null },
       services: { status: 'unavailable' as const, fetchedAt: null, data: null },
       sourceMeta: SOURCE_META
     });
