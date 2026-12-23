@@ -67,7 +67,7 @@ export function renderEnergyCard(data, source, lang, helpers) {
   const badgeText = DICTIONARIES[lang].energyScopes?.[scope] || scope;
   const card = createCard(t(lang, 'cardEnergyTitle'), badgeText, scopeBadgeLight(scope));
 
-  if (!e || scope === 'not_found') {
+  if (e && scope === 'not_found') {
     card.appendChild(el('p', 'energy-empty-note', t(lang, 'energyNotFoundText')));
   } else if (scope === 'building' || scope === 'dwelling_summary') {
     const ratingsWrap = el('div', 'energy-ratings');
@@ -168,9 +168,7 @@ export function renderEnergyCard(data, source, lang, helpers) {
     card.appendChild(linkRow);
   }
 
-  if (e) {
-    appendLayerNotice(card, e.status, lang);
-  }
+  appendLayerNotice(card, e?.status || 'unavailable', lang);
   if (source) {
     appendSourceFooter(card, source, lang, 'energy');
   }
