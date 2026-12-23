@@ -67,8 +67,8 @@ test.describe('Radar Vivienda BCN E2E', () => {
     await expect(page.getByText('1.69 (ref. CTE 0.49)')).toBeVisible();
     await expect(page.getByRole('img', { name: 'Consumo primario no renovable: E' })).toBeVisible();
     await expect(page.getByText(/Distribución en la parcela/)).toBeVisible();
-    await expect(page.locator('.energy-dist-chip', { hasText: 'E ×2' })).toBeVisible();
-    await expect(page.locator('.energy-dist-chip', { hasText: 'F ×1' })).toBeVisible();
+    await expect(page.locator('.energy-dist-chip', { hasText: /^E ×2$/ })).toBeVisible();
+    await expect(page.locator('.energy-dist-chip', { hasText: /^F ×1$/ })).toBeVisible();
     await expect(page.getByRole('heading', { name: 'Servicios esenciales a pie' })).toBeVisible();
     await expect(page.getByText('Transporte público más cercano')).toBeVisible();
     await expect(page.getByText('CAP / CUAP más cercano')).toBeVisible();
