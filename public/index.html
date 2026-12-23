@@ -147,24 +147,18 @@
 
     <main class="workspace" id="main-workspace">
       <section class="map-section" aria-label="Mapa interactiu de Barcelona">
-        <div
-          id="map"
-          class="map-canvas"
-          role="region"
-          aria-label="Mapa interactiu de Barcelona. Fes clic en un punt per obtenir la radiografia."
-        ></div>
-        <aside id="map-legend" class="map-legend" aria-label="Llegenda del mapa">
+        <aside id="map-legend" class="map-legend" aria-label="Llegenda i capes del mapa">
           <ul class="legend-list">
-            <li class="legend-item">
+            <li class="legend-item legend-fixed">
               <span class="radar-pin radar-pin-home legend-pin" aria-hidden="true">
-                <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/><path d="M10 20v-6h4v6"/></svg>
+                <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/><path d="M10 20v-6h4v6"/></svg>
               </span>
               <span data-i18n="legendPoint">Punt consultat</span>
             </li>
             <li class="legend-item">
               <button type="button" class="legend-toggle" data-layer="huts" aria-pressed="true">
                 <span class="radar-pin radar-pin-hut legend-pin" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M9 12v4M15 12v4"/></svg>
+                  <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M9 12v4M15 12v4"/></svg>
                 </span>
                 <span data-i18n="legendHut">Pis turístic (HUT)</span>
               </button>
@@ -172,7 +166,7 @@
             <li class="legend-item">
               <button type="button" class="legend-toggle" data-layer="obras" aria-pressed="true">
                 <span class="radar-pin radar-pin-obra legend-pin" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3L2.5 20h19L12 3z"/><path d="M12 10v4"/><circle cx="12" cy="17" r="0.6" fill="currentColor"/></svg>
+                  <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3L2.5 20h19L12 3z"/><path d="M12 10v4"/><circle cx="12" cy="17" r="0.6" fill="currentColor"/></svg>
                 </span>
                 <span data-i18n="legendObra">Obra activa</span>
               </button>
@@ -180,7 +174,7 @@
             <li class="legend-item">
               <button type="button" class="legend-toggle" data-layer="bicing" aria-pressed="true">
                 <span class="radar-pin radar-pin-bicing legend-pin" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="16.5" r="3.5"/><circle cx="18" cy="16.5" r="3.5"/><path d="M6 16.5l4-7h5l3 7M10 9.5L8.5 6H6M14 9.5h2.5"/></svg>
+                  <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="16.5" r="3.5"/><circle cx="18" cy="16.5" r="3.5"/><path d="M6 16.5l4-7h5l3 7M10 9.5L8.5 6H6M14 9.5h2.5"/></svg>
                 </span>
                 <span data-i18n="legendBicing">Estació Bicing</span>
               </button>
@@ -188,21 +182,43 @@
             <li class="legend-item">
               <button type="button" class="legend-toggle" data-layer="terraces" aria-pressed="true">
                 <span class="radar-pin radar-pin-terrace legend-pin" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11a9 9 0 0 1 18 0H3z"/><path d="M12 11v9M8 20h8"/></svg>
+                  <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11a9 9 0 0 1 18 0H3z"/><path d="M12 11v9M8 20h8"/></svg>
                 </span>
                 <span data-i18n="legendTerrace">Terrassa (≤ 75 m)</span>
               </button>
             </li>
             <li class="legend-item">
-              <button type="button" class="legend-toggle" data-layer="services" aria-pressed="false">
-                <span class="radar-pin radar-pin-service legend-pin" aria-hidden="true">
-                  <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>
+              <button type="button" class="legend-toggle" data-layer="transport" aria-pressed="false">
+                <span class="radar-pin radar-pin-transport legend-pin" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="3" width="14" height="14" rx="2"/><path d="M5 11h14M9 17l-2 4M15 17l2 4"/><circle cx="9" cy="14" r="0.8" fill="currentColor"/><circle cx="15" cy="14" r="0.8" fill="currentColor"/></svg>
                 </span>
-                <span data-i18n="legendServices">Serveis essencials</span>
+                <span data-i18n="legendTransport">Transport</span>
+              </button>
+            </li>
+            <li class="legend-item">
+              <button type="button" class="legend-toggle" data-layer="health" aria-pressed="false">
+                <span class="radar-pin radar-pin-health legend-pin" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="12" height="12" fill="currentColor"><path d="M9.5 4h5a1 1 0 0 1 1 1v4.5H20a1 1 0 0 1 1 1v3a1 1 0 0 1-1 1h-4.5V19a1 1 0 0 1-1 1h-5a1 1 0 0 1-1-1v-4.5H4a1 1 0 0 1-1-1v-3a1 1 0 0 1 1-1h4.5V5a1 1 0 0 1 1-1z"/></svg>
+                </span>
+                <span data-i18n="legendHealth">CAP / CUAP</span>
+              </button>
+            </li>
+            <li class="legend-item">
+              <button type="button" class="legend-toggle" data-layer="parks" aria-pressed="false">
+                <span class="radar-pin radar-pin-park legend-pin" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l6 9h-4l3 5H7l3-5H6l6-9z"/><path d="M12 17v4"/></svg>
+                </span>
+                <span data-i18n="legendParks">Parcs</span>
               </button>
             </li>
           </ul>
         </aside>
+        <div
+          id="map"
+          class="map-canvas"
+          role="region"
+          aria-label="Mapa interactiu de Barcelona. Fes clic en un punt per obtenir la radiografia."
+        ></div>
         <div class="map-hint" id="map-hint" data-i18n="mapHint">
           Fes clic a qualsevol punt de Barcelona o cerca una adreça per veure la radiografia completa.
         </div>

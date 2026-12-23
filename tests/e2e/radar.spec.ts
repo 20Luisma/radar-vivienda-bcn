@@ -32,15 +32,26 @@ test.describe('Radar Vivienda BCN E2E', () => {
     await expect(page.locator('#map .radar-pin-transport')).toHaveCount(0);
     await expect(page.locator('#map .radar-pin-health')).toHaveCount(0);
     await expect(page.locator('#map .radar-pin-park')).toHaveCount(0);
-    const servicesLegendToggle = page.locator('.legend-toggle[data-layer="services"]');
-    await expect(servicesLegendToggle).toHaveAttribute('aria-pressed', 'false');
+    const transportToggle = page.locator('.legend-toggle[data-layer="transport"]');
+    const healthToggle = page.locator('.legend-toggle[data-layer="health"]');
+    const parksToggle = page.locator('.legend-toggle[data-layer="parks"]');
+    await expect(transportToggle).toHaveAttribute('aria-pressed', 'false');
+    await expect(healthToggle).toHaveAttribute('aria-pressed', 'false');
+    await expect(parksToggle).toHaveAttribute('aria-pressed', 'false');
 
     await page.locator('[data-toggle-services]').click();
-    await expect(servicesLegendToggle).toHaveAttribute('aria-pressed', 'true');
+    await expect(transportToggle).toHaveAttribute('aria-pressed', 'true');
+    await expect(healthToggle).toHaveAttribute('aria-pressed', 'true');
+    await expect(parksToggle).toHaveAttribute('aria-pressed', 'true');
     await expect(page.locator('[data-toggle-services]')).toHaveText('Ocultar del mapa');
     await expect(page.locator('#map .radar-pin-transport').first()).toBeVisible();
     await expect(page.locator('#map .radar-pin-health').first()).toBeVisible();
     await expect(page.locator('#map .radar-pin-park').first()).toBeVisible();
+
+    await healthToggle.click();
+    await expect(healthToggle).toHaveAttribute('aria-pressed', 'false');
+    await expect(page.locator('#map .radar-pin-health')).toHaveCount(0);
+    await expect(page.locator('#map .radar-pin-transport').first()).toBeVisible();
 
     const hutsLegendToggle = page.locator('.legend-toggle[data-layer="huts"]');
     await hutsLegendToggle.click();
