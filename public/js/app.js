@@ -11,7 +11,14 @@ const state = {
   suggestions: [],
   activeIndex: -1,
   debounceTimer: null,
-  searchRequestId: 0
+  searchRequestId: 0,
+  layers: {
+    huts: true,
+    obras: true,
+    bicing: true,
+    terraces: true,
+    services: false
+  }
 };
 
 const els = {
@@ -81,6 +88,42 @@ const mapController = initRadarMap('map', (lat, lng, label) => {
   void loadPoint(lat, lng, label);
 });
 
+function setLayerVisibility(key, visible) {
+  if (!(key in state.layers)) {
+    return;
+  }
+  const next = Boolean(visible);
+  state.layers[key] = next;
+  mapController.setLayerVisible(key, next);
+  const legendBtn = document.querySelector(`.legend-toggle[data-layer="${key}"]`);
+  if (legendBtn) {
+    legendBtn.setAttribute('aria-pressed', next ? 'true' : 'false');
+  }
+  if (key === 'services') {
+    const cardBtn = document.querySelector('[data-toggle-services]');
+    if (cardBtn) {
+      cardBtn.setAttribute('aria-pressed', next ? 'true' : 'false');
+      cardBtn.textContent = t(state.lang, next ? 'hideFromMapBtn' : 'showOnMapBtn');
+    }
+  }
+}
+
+function getRenderUiOptions() {
+  return {
+    servicesVisible: state.layers.services,
+    onToggleServices: () => setLayerVisibility('services', !state.layers.services)
+  };
+}
+
+for (const btn of document.querySelectorAll('.legend-toggle[data-layer]')) {
+  btn.addEventListener('click', () => {
+    const key = btn.getAttribute('data-layer');
+    if (key) {
+      setLayerVisibility(key, !state.layers[key]);
+    }
+  });
+}
+
 async function loadPoint(lat, lng, label) {
   if (!isInBcn(lat, lng)) {
     setViewState('error', t(state.lang, 'errorOutsideBcn'));
@@ -99,7 +142,14 @@ async function loadPoint(lat, lng, label) {
     const data = await res.json();
     state.lastData = data;
     state.lastLabel = label || data.huts.neighborhoodName || null;
-    renderRadiografia(els.reportContent, els.printHeader, data, state.lastLabel, state.lang);
+    renderRadiografia(
+      els.reportContent,
+      els.printHeader,
+      data,
+      state.lastLabel,
+      state.lang,
+      getRenderUiOptions()
+    );
     setViewState('ready');
     mapController.updateView(data, state.lang);
     syncUrl(lat, lng, state.lang);
@@ -154,7 +204,14 @@ function setLanguage(lang) {
   els.langEs.setAttribute('aria-pressed', state.lang === 'es' ? 'true' : 'false');
   applyStaticTranslations(state.lang);
   if (state.lastData) {
-    renderRadiografia(els.reportContent, els.printHeader, state.lastData, state.lastLabel, state.lang);
+    renderRadiografia(
+      els.reportContent,
+      els.printHeader,
+      state.lastData,
+      state.lastLabel,
+      state.lang,
+      getRenderUiOptions()
+    );
     mapController.updateView(state.lastData, state.lang);
     syncUrl(state.lastData.query.lat, state.lastData.query.lng, state.lang);
   } else {

@@ -21,8 +21,8 @@ function formatServiceDetail(item, lang) {
   return `${title}${addrPart} — ${item.distanceMeters} m · ${item.walkMinutes} ${t(lang, 'walkMinShort')}`;
 }
 
-/** Renders the walking-distance essential services card (no extra map pins). */
-export function renderServicesCard(data, source, lang, helpers) {
+/** Renders the walking-distance essential services card with an optional map-layer toggle. */
+export function renderServicesCard(data, source, lang, helpers, options = {}) {
   const { el, createMetric, createCard, appendLayerNotice, appendSourceFooter } = helpers;
   const s = data.services;
   const level = s?.accessLevel || 'unavailable';
@@ -60,6 +60,20 @@ export function renderServicesCard(data, source, lang, helpers) {
     card.appendChild(list);
   } else if (s?.status !== 'unavailable') {
     card.appendChild(el('p', 'card-source-note', t(lang, 'noNearbyItems')));
+  }
+
+  if (s && s.status !== 'unavailable' && typeof options.onToggleServices === 'function') {
+    const visible = Boolean(options.servicesVisible);
+    const btn = el(
+      'button',
+      'card-map-toggle',
+      t(lang, visible ? 'hideFromMapBtn' : 'showOnMapBtn')
+    );
+    btn.type = 'button';
+    btn.setAttribute('data-toggle-services', 'true');
+    btn.setAttribute('aria-pressed', visible ? 'true' : 'false');
+    btn.addEventListener('click', () => options.onToggleServices());
+    card.appendChild(btn);
   }
 
   if (s) {

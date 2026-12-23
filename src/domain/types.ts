@@ -154,6 +154,8 @@ export interface NearbyServiceItem {
   address: string | null;
   distanceMeters: number;
   walkMinutes: number;
+  lat: number;
+  lng: number;
 }
 
 export interface CatastroBuilding {
