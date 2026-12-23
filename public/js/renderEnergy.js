@@ -91,7 +91,12 @@ function buildDistributionBlock(el, e, lang, forceShow = false) {
     parts.push(`${dCount} ${t(lang, dCount === 1 ? 'energyDwellingSingular' : 'energyDwellingWord')}`);
   }
 
-  const detail = parts.length > 0 ? ` (${e.certificatesCount}: ${parts.join(', ')})` : ` (${e.certificatesCount})`;
+  const detail =
+    parts.length > 1
+      ? ` (${e.certificatesCount}: ${parts.join(', ')})`
+      : parts.length === 1
+        ? ` (${parts[0]})`
+        : ` (${e.certificatesCount})`;
   const wrap = el('div', 'energy-distribution');
   wrap.appendChild(el('p', 'energy-dist-title', `${t(lang, 'energyDistributionTitle')}${detail}:`));
 
