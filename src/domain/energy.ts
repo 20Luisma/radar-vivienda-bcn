@@ -34,36 +34,24 @@ function round1(value: number): number {
   return Math.round(value * 10) / 10;
 }
 
-function meanRounded(values: (number | null)[]): number | null {
-  let sum = 0;
-  let count = 0;
+function minMaxRounded(values: (number | null)[]): { min: number | null; max: number | null } {
+  let min: number | null = null;
+  let max: number | null = null;
   for (const v of values) {
-    if (v !== null && Number.isFinite(v)) {
-      sum += v;
-      count += 1;
-    }
-  }
-  return count > 0 ? round1(sum / count) : null;
-}
-
-/** Picks the most frequent rating; ties resolve to the first seen (latest record first). */
-function modeRating(records: EnergyCertificateRecord[], field: 'consumptionRating' | 'emissionsRating'): EnergyRating | null {
-  const counts = new Map<EnergyRating, number>();
-  let winner: EnergyRating | null = null;
-  let bestCount = 0;
-  for (const record of records) {
-    const rating = record[field];
-    if (!rating) {
+    if (v === null || !Number.isFinite(v)) {
       continue;
     }
-    const next = (counts.get(rating) ?? 0) + 1;
-    counts.set(rating, next);
-    if (next > bestCount) {
-      bestCount = next;
-      winner = rating;
+    if (min === null || v < min) {
+      min = v;
+    }
+    if (max === null || v > max) {
+      max = v;
     }
   }
-  return winner;
+  return {
+    min: min !== null ? round1(min) : null,
+    max: max !== null ? round1(max) : null
+  };
 }
 
 function sortByDateDesc(records: EnergyCertificateRecord[]): EnergyCertificateRecord[] {
@@ -140,8 +128,12 @@ function emptyEnergy(
     useLabel: null,
     consumptionRating: null,
     primaryEnergyKwhM2: null,
+    primaryEnergyMinKwhM2: null,
+    primaryEnergyMaxKwhM2: null,
     emissionsRating: null,
     co2EmissionsKgM2: null,
+    co2EmissionsMinKgM2: null,
+    co2EmissionsMaxKgM2: null,
     heatingDemandKwhM2: null,
     coolingDemandKwhM2: null,
     insulationValue: null,
@@ -182,6 +174,8 @@ export function evaluateEnergyCertificates(
   const buildingCertificatesCount = rated.filter((r) => r.kind === 'building').length;
   const dwellingCertificatesCount = rated.filter((r) => r.kind === 'dwelling').length;
   const ratingDistribution = buildRatingDistribution(rated);
+  const primaryRange = minMaxRounded(rated.map((r) => r.primaryEnergyKwhM2));
+  const co2Range = minMaxRounded(rated.map((r) => r.co2EmissionsKgM2));
 
   const buildingCert = rated.find((r) => r.kind === 'building');
   if (buildingCert) {
@@ -202,8 +196,12 @@ export function evaluateEnergyCertificates(
       useLabel: buildingCert.useLabel,
       consumptionRating: buildingCert.consumptionRating,
       primaryEnergyKwhM2: buildingCert.primaryEnergyKwhM2,
+      primaryEnergyMinKwhM2: primaryRange.min,
+      primaryEnergyMaxKwhM2: primaryRange.max,
       emissionsRating: buildingCert.emissionsRating,
       co2EmissionsKgM2: buildingCert.co2EmissionsKgM2,
+      co2EmissionsMinKgM2: co2Range.min,
+      co2EmissionsMaxKgM2: co2Range.max,
       heatingDemandKwhM2: buildingCert.heatingDemandKwhM2,
       coolingDemandKwhM2: buildingCert.coolingDemandKwhM2,
       insulationValue: buildingCert.insulationValue,
@@ -220,41 +218,37 @@ export function evaluateEnergyCertificates(
     };
   }
 
-  const consumptionRating = modeRating(rated, 'consumptionRating');
-  const emissionsRating = modeRating(rated, 'emissionsRating');
   const latestDate = rated.find((r) => r.registeredDate !== null)?.registeredDate ?? null;
-  const validity = computeValidityStatus(
-    latestDate,
-    consumptionRating,
-    emissionsRating,
-    referenceDateIso
-  );
 
   return {
     status: envelope.status,
     scope: 'dwelling_summary',
     cadastralRef,
     certificatesCount: rated.length,
-    buildingCertificatesCount,
-    dwellingCertificatesCount,
+    buildingCertificatesCount: 0,
+    dwellingCertificatesCount: rated.length,
     ratingDistribution,
     useLabel: rated[0]?.useLabel ?? null,
-    consumptionRating,
-    primaryEnergyKwhM2: meanRounded(rated.map((r) => r.primaryEnergyKwhM2)),
-    emissionsRating,
-    co2EmissionsKgM2: meanRounded(rated.map((r) => r.co2EmissionsKgM2)),
-    heatingDemandKwhM2: meanRounded(rated.map((r) => r.heatingDemandKwhM2)),
-    coolingDemandKwhM2: meanRounded(rated.map((r) => r.coolingDemandKwhM2)),
-    insulationValue: meanRounded(rated.map((r) => r.insulationValue)),
-    insulationCteRef: meanRounded(rated.map((r) => r.insulationCteRef)),
-    windowsValue: meanRounded(rated.map((r) => r.windowsValue)),
-    windowsCteRef: meanRounded(rated.map((r) => r.windowsCteRef)),
-    solarThermal: rated.some((r) => r.solarThermal === true),
-    solarPv: rated.some((r) => r.solarPv === true),
-    energyRehab: rated.some((r) => r.energyRehab === true),
+    consumptionRating: null,
+    primaryEnergyKwhM2: null,
+    primaryEnergyMinKwhM2: primaryRange.min,
+    primaryEnergyMaxKwhM2: primaryRange.max,
+    emissionsRating: null,
+    co2EmissionsKgM2: null,
+    co2EmissionsMinKgM2: co2Range.min,
+    co2EmissionsMaxKgM2: co2Range.max,
+    heatingDemandKwhM2: null,
+    coolingDemandKwhM2: null,
+    insulationValue: null,
+    insulationCteRef: null,
+    windowsValue: null,
+    windowsCteRef: null,
+    solarThermal: false,
+    solarPv: false,
+    energyRehab: false,
     registeredDate: latestDate,
-    validityStatus: validity.validityStatus,
-    expiresDate: validity.expiresDate,
+    validityStatus: 'unknown',
+    expiresDate: null,
     datasetUrl
   };
 }

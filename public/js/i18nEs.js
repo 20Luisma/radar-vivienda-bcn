@@ -60,12 +60,15 @@ export const ES_DICT = {
   cardEnergyTitle: 'Eficiencia energética (ICAEN)',
   energyScopes: {
     building: 'Certificado de edificio completo',
-    dwelling_summary: 'Referencia de finca (viviendas)',
+    dwelling_summary: 'Sin certificado de edificio',
     not_found: 'No localizado',
     unavailable: 'No disponible'
   },
   energyConsumptionLabel: 'Consumo primario no renovable',
   energyEmissionsLabel: 'Emisiones de CO₂',
+  energyObservedConsumptionLabel: 'Consumo observado (mín–máx)',
+  energyObservedEmissionsLabel: 'Emisiones observadas (mín–máx)',
+  energyLatestDateLabel: 'Último certificado registrado',
   energyHeatingLabel: 'Demanda de calefacción',
   energyCoolingLabel: 'Demanda de refrigeración',
   energyInsulationLabel: 'Aislamiento (U)',
@@ -93,7 +96,7 @@ export const ES_DICT = {
   energyBuildingNote:
     'Los indicadores superiores corresponden al certificado de edificio completo más reciente. Cada vivienda individual puede tener una letra distinta según orientación, planta o reforma.',
   energyDwellingSummaryNote:
-    'No consta certificado de edificio completo. Se muestra la letra más frecuente y la media de los certificados individuales registrados en la parcela; cada vivienda puede variar.',
+    'No consta certificado de edificio completo. Se muestran únicamente la distribución real por letra y el rango observado (mín–máx) de los certificados individuales registrados en esta parcela, sin calcular promedios. Solicita siempre el certificado exacto de la vivienda.',
   energyNoDataNote:
     'Los datos abiertos del ICAEN no incluyen recomendaciones de mejora en texto libre; se muestran los valores objetivos de aislamiento y ventanas frente a la referencia CTE.',
   energyDatasetLink: 'Registro oficial ICAEN',

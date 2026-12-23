@@ -353,8 +353,12 @@ export interface RadiografiaResult {
     useLabel: string | null;
     consumptionRating: EnergyRating | null;
     primaryEnergyKwhM2: number | null;
+    primaryEnergyMinKwhM2: number | null;
+    primaryEnergyMaxKwhM2: number | null;
     emissionsRating: EnergyRating | null;
     co2EmissionsKgM2: number | null;
+    co2EmissionsMinKgM2: number | null;
+    co2EmissionsMaxKgM2: number | null;
     heatingDemandKwhM2: number | null;
     coolingDemandKwhM2: number | null;
     insulationValue: number | null;

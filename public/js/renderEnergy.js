@@ -6,6 +6,21 @@ function formatUnit(value, unit) {
   return value !== null && value !== undefined ? `${value} ${unit}` : '—';
 }
 
+function formatRange(min, max, unit) {
+  const hasMin = min !== null && min !== undefined;
+  const hasMax = max !== null && max !== undefined;
+  if (!hasMin && !hasMax) {
+    return '—';
+  }
+  if (!hasMin) {
+    return `${max} ${unit}`;
+  }
+  if (!hasMax || min === max) {
+    return `${min} ${unit}`;
+  }
+  return `${min} – ${max} ${unit}`;
+}
+
 function formatCteComparison(value, cteRef, cteLabel) {
   if (value === null || value === undefined) {
     return '—';
@@ -59,10 +74,10 @@ function buildRatingRow(el, label, rating, metricText) {
   return row;
 }
 
-function buildDistributionBlock(el, e, lang) {
+function buildDistributionBlock(el, e, lang, forceShow = false) {
   const dist = e.ratingDistribution || {};
   const entries = ENERGY_SCALE.filter((letter) => Number(dist[letter]) > 0);
-  if (e.certificatesCount <= 1 || entries.length === 0) {
+  if ((!forceShow && e.certificatesCount <= 1) || entries.length === 0) {
     return null;
   }
 
@@ -104,7 +119,7 @@ export function renderEnergyCard(data, source, lang, helpers) {
 
   if (e && scope === 'not_found') {
     card.appendChild(el('p', 'energy-empty-note', t(lang, 'energyNotFoundText')));
-  } else if (scope === 'building' || scope === 'dwelling_summary') {
+  } else if (scope === 'building') {
     const ratingsWrap = el('div', 'energy-ratings');
     if (e.consumptionRating || e.primaryEnergyKwhM2 !== null) {
       ratingsWrap.appendChild(
@@ -168,7 +183,7 @@ export function renderEnergyCard(data, source, lang, helpers) {
     }
     card.appendChild(metaRow);
 
-    const distributionBlock = buildDistributionBlock(el, e, lang);
+    const distributionBlock = buildDistributionBlock(el, e, lang, false);
     if (distributionBlock) {
       card.appendChild(distributionBlock);
     }
@@ -188,14 +203,41 @@ export function renderEnergyCard(data, source, lang, helpers) {
       card.appendChild(chipsWrap);
     }
 
-    card.appendChild(
-      el(
-        'p',
-        'energy-scope-note',
-        t(lang, scope === 'building' ? 'energyBuildingNote' : 'energyDwellingSummaryNote')
+    card.appendChild(el('p', 'energy-scope-note', t(lang, 'energyBuildingNote')));
+    card.appendChild(el('p', 'card-source-note', t(lang, 'energyNoDataNote')));
+  } else if (scope === 'dwelling_summary') {
+    const distributionBlock = buildDistributionBlock(el, e, lang, true);
+    if (distributionBlock) {
+      card.appendChild(distributionBlock);
+    }
+
+    const metrics = el('div', 'metrics-row');
+    metrics.appendChild(
+      createMetric(
+        formatRange(e.primaryEnergyMinKwhM2, e.primaryEnergyMaxKwhM2, 'kWh/m²·a'),
+        t(lang, 'energyObservedConsumptionLabel')
       )
     );
-    card.appendChild(el('p', 'card-source-note', t(lang, 'energyNoDataNote')));
+    metrics.appendChild(
+      createMetric(
+        formatRange(e.co2EmissionsMinKgM2, e.co2EmissionsMaxKgM2, 'kg CO₂/m²·a'),
+        t(lang, 'energyObservedEmissionsLabel')
+      )
+    );
+    card.appendChild(metrics);
+
+    const metaRow = el('div', 'energy-meta-row');
+    if (e.registeredDate) {
+      metaRow.appendChild(el('span', '', `${t(lang, 'energyLatestDateLabel')}: ${e.registeredDate}`));
+    }
+    if (e.certificatesCount > 0) {
+      metaRow.appendChild(
+        el('span', '', `${t(lang, 'energyCertsCountLabel')}: ${e.certificatesCount}`)
+      );
+    }
+    card.appendChild(metaRow);
+
+    card.appendChild(el('p', 'energy-scope-note', t(lang, 'energyDwellingSummaryNote')));
   }
 
   if (e?.datasetUrl) {
