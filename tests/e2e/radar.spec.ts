@@ -29,6 +29,26 @@ test.describe('Radar Vivienda BCN E2E', () => {
     await expect(page.locator('#map .radar-pin-obra').first()).toBeVisible();
     await expect(page.locator('#map .radar-pin-bicing').first()).toBeVisible();
     await expect(page.locator('#map .radar-pin-terrace').first()).toBeVisible();
+    await expect(page.locator('#map .radar-pin-transport')).toHaveCount(0);
+    await expect(page.locator('#map .radar-pin-health')).toHaveCount(0);
+    await expect(page.locator('#map .radar-pin-park')).toHaveCount(0);
+    const servicesLegendToggle = page.locator('.legend-toggle[data-layer="services"]');
+    await expect(servicesLegendToggle).toHaveAttribute('aria-pressed', 'false');
+
+    await page.locator('[data-toggle-services]').click();
+    await expect(servicesLegendToggle).toHaveAttribute('aria-pressed', 'true');
+    await expect(page.locator('[data-toggle-services]')).toHaveText('Ocultar del mapa');
+    await expect(page.locator('#map .radar-pin-transport').first()).toBeVisible();
+    await expect(page.locator('#map .radar-pin-health').first()).toBeVisible();
+    await expect(page.locator('#map .radar-pin-park').first()).toBeVisible();
+
+    const hutsLegendToggle = page.locator('.legend-toggle[data-layer="huts"]');
+    await hutsLegendToggle.click();
+    await expect(hutsLegendToggle).toHaveAttribute('aria-pressed', 'false');
+    await expect(page.locator('#map .radar-pin-hut')).toHaveCount(0);
+    await hutsLegendToggle.click();
+    await expect(hutsLegendToggle).toHaveAttribute('aria-pressed', 'true');
+    await expect(page.locator('#map .radar-pin-hut').first()).toBeVisible();
     await expect(page.locator('#report-content article.info-card')).toHaveCount(8);
     await expect(page.getByRole('heading', { name: 'Servicios esenciales a pie' })).toBeVisible();
     await expect(page.getByText('Transporte público más cercano')).toBeVisible();

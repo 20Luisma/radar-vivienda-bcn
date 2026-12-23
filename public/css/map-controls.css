@@ -1,0 +1,73 @@
+.legend-toggle {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  width: 100%;
+  border: 0;
+  padding: 2px 4px;
+  margin: -2px -4px;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  text-align: left;
+  transition: opacity 0.15s ease, background-color 0.15s ease;
+}
+
+.legend-toggle:hover {
+  background: var(--bg-subtle);
+}
+
+.legend-toggle:focus-visible,
+.card-map-toggle:focus-visible {
+  outline: 2px solid var(--brand-primary);
+  outline-offset: 2px;
+}
+
+.legend-toggle[aria-pressed='false'] {
+  opacity: 0.45;
+}
+
+.legend-toggle[aria-pressed='false'] .radar-pin {
+  filter: grayscale(1);
+}
+
+.radar-pin-service,
+.radar-pin-health {
+  background: #0d9488;
+}
+
+.radar-pin-transport {
+  background: #2563eb;
+}
+
+.radar-pin-park {
+  background: #16a34a;
+}
+
+.card-map-toggle {
+  display: inline-flex;
+  align-items: center;
+  margin-top: 8px;
+  padding: 5px 11px;
+  border: 1px solid var(--border-strong);
+  border-radius: 999px;
+  background: var(--bg-surface);
+  color: var(--brand-primary);
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.card-map-toggle:hover {
+  background: var(--bg-subtle);
+  border-color: var(--brand-primary);
+}
+
+.card-map-toggle[aria-pressed='true'] {
+  background: var(--brand-primary);
+  border-color: var(--brand-primary);
+  color: #ffffff;
+}

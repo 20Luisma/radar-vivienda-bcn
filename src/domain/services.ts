@@ -46,7 +46,9 @@ function toNearbyItem<T extends { name: string; lat: number; lng: number }>(
     kind,
     address,
     distanceMeters,
-    walkMinutes: estimateWalkMinutes(distanceMeters)
+    walkMinutes: estimateWalkMinutes(distanceMeters),
+    lat: item.lat,
+    lng: item.lng
   };
 }
 

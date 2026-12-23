@@ -138,6 +138,10 @@ describe('domain/services and servicesClient', () => {
     expect(excellent.parksIn500mCount).toBe(1);
     expect(excellent.healthIn750mCount).toBe(2);
     expect(excellent.nearbyHealth.map((h) => h.kind)).toEqual(['cap', 'cuap']);
+    expect(Number.isFinite(excellent.nearestTransport?.lat)).toBe(true);
+    expect(Number.isFinite(excellent.nearestTransport?.lng)).toBe(true);
+    expect(Number.isFinite(excellent.nearestHealth?.lat)).toBe(true);
+    expect(Number.isFinite(excellent.nearestPark?.lng)).toBe(true);
 
     const good = evaluateEssentialServices(POINT, {
       status: 'ok',

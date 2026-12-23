@@ -290,7 +290,7 @@ function renderTerracesCard(data, source, lang) {
   return card;
 }
 
-export function renderRadiografia(container, printHeader, data, addressLabel, lang) {
+export function renderRadiografia(container, printHeader, data, addressLabel, lang, uiOptions = {}) {
   container.replaceChildren();
   printHeader.replaceChildren();
 
@@ -321,13 +321,19 @@ export function renderRadiografia(container, printHeader, data, addressLabel, la
   grid.appendChild(renderAirCard(data, sourceByKey.airQuality, lang));
   grid.appendChild(renderBicingCard(data, sourceByKey.bicing, lang));
   grid.appendChild(
-    renderServicesCard(data, sourceByKey.services, lang, {
-      el,
-      createMetric,
-      createCard,
-      appendLayerNotice,
-      appendSourceFooter
-    })
+    renderServicesCard(
+      data,
+      sourceByKey.services,
+      lang,
+      {
+        el,
+        createMetric,
+        createCard,
+        appendLayerNotice,
+        appendSourceFooter
+      },
+      uiOptions
+    )
   );
   grid.appendChild(renderNoiseCard(data, sourceByKey.noiseTerraces, lang));
   grid.appendChild(renderTerracesCard(data, sourceByKey.noiseTerraces, lang));

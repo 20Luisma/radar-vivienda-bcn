@@ -3,7 +3,8 @@
 .map-section,
 .site-footer,
 .modal-backdrop,
-.skip-link {
+.skip-link,
+.card-map-toggle {
   display: none !important;
 }
 
