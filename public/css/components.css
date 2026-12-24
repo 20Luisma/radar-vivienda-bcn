@@ -11,6 +11,35 @@
   box-shadow: var(--shadow-sm);
 }
 
+.report-header-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.report-header-info {
+  min-width: 0;
+  flex: 1 1 220px;
+}
+
+.report-share-actions {
+  flex-shrink: 0;
+}
+
+.report-copy-btn {
+  padding: 6px 12px;
+  font-size: 0.8rem;
+  white-space: nowrap;
+}
+
+.report-copy-btn[data-copied='true'] {
+  background: var(--status-green-bg);
+  color: var(--status-green-fg);
+  border-color: var(--status-green-border);
+}
+
 .report-header-title {
   margin: 0;
   font-size: 1.08rem;

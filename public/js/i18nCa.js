@@ -37,6 +37,9 @@ export const CA_DICT = {
   modalIntro:
     'Totes les capes provenen de fonts públiques oficials sense claus privades ni seguiment d’usuaris. Si una font falla temporalment, la resta continua operativa amb avís transparent.',
   reportHeading: 'Radiografia urbana',
+  copyLinkBtn: 'Copiar enllaç',
+  copyLinkCopied: 'Enllaç copiat ✓',
+  copyLinkError: 'No s’ha pogut copiar l’enllaç.',
   coordsLabel: 'Coordenades',
   generatedLabel: 'Actualitzat',
   summaryHuts: 'Pisos turístics (100 m)',

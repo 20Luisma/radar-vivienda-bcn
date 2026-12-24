@@ -78,14 +78,61 @@ function hideSuggestions() {
   els.searchInput.setAttribute('aria-activedescendant', '');
 }
 
-function syncUrl(lat, lng, lang) {
+function syncUrl(lat, lng, lang, label = null) {
   const url = new URL(window.location.href);
   if (lat !== null && lng !== null) {
     url.searchParams.set('lat', lat.toFixed(5));
     url.searchParams.set('lng', lng.toFixed(5));
   }
+  const cleanLabel = typeof label === 'string' ? label.trim().slice(0, 120) : '';
+  if (cleanLabel) {
+    url.searchParams.set('q', cleanLabel);
+  } else if (lat !== null && lng !== null) {
+    url.searchParams.delete('q');
+  }
   url.searchParams.set('lang', lang);
   window.history.replaceState({}, '', url);
+}
+
+async function copyCurrentUrl(button, liveRegion) {
+  const shareUrl = window.location.href;
+  let copied = false;
+  if (navigator.clipboard?.writeText) {
+    try {
+      await navigator.clipboard.writeText(shareUrl);
+      copied = true;
+    } catch {
+      copied = false;
+    }
+  }
+  if (!copied) {
+    try {
+      const area = document.createElement('textarea');
+      area.value = shareUrl;
+      area.setAttribute('readonly', '');
+      area.className = 'sr-only';
+      document.body.appendChild(area);
+      area.select();
+      copied = document.execCommand('copy');
+      document.body.removeChild(area);
+    } catch {
+      copied = false;
+    }
+  }
+  if (copied) {
+    const copiedText = t(state.lang, 'copyLinkCopied');
+    button.textContent = copiedText;
+    button.setAttribute('data-copied', 'true');
+    liveRegion.textContent = copiedText;
+    setTimeout(() => {
+      if (button.isConnected) {
+        button.textContent = t(state.lang, 'copyLinkBtn');
+        button.removeAttribute('data-copied');
+      }
+    }, 2200);
+  } else {
+    liveRegion.textContent = t(state.lang, 'copyLinkError');
+  }
 }
 
 const mapController = initRadarMap('map', (lat, lng, label) => {
@@ -125,6 +172,9 @@ function getRenderUiOptions() {
       for (const key of SERVICE_LAYER_KEYS) {
         setLayerVisibility(key, next);
       }
+    },
+    onCopyLink: (button, liveRegion) => {
+      void copyCurrentUrl(button, liveRegion);
     }
   };
 }
@@ -166,7 +216,7 @@ async function loadPoint(lat, lng, label) {
     );
     setViewState('ready');
     mapController.updateView(data, state.lang);
-    syncUrl(lat, lng, state.lang);
+    syncUrl(lat, lng, state.lang, state.lastLabel);
   } catch (err) {
     setViewState('error', err instanceof Error ? err.message : t(state.lang, 'errorNetwork'));
   }
@@ -227,9 +277,9 @@ function setLanguage(lang) {
       getRenderUiOptions()
     );
     mapController.updateView(state.lastData, state.lang);
-    syncUrl(state.lastData.query.lat, state.lastData.query.lng, state.lang);
+    syncUrl(state.lastData.query.lat, state.lastData.query.lng, state.lang, state.lastLabel);
   } else {
-    syncUrl(null, null, state.lang);
+    syncUrl(null, null, state.lang, null);
   }
 }
 
@@ -360,7 +410,11 @@ els.btnGeolocate.addEventListener('click', () => {
   setLanguage(urlLang === 'es' ? 'es' : 'ca');
   const lat = Number(params.get('lat'));
   const lng = Number(params.get('lng'));
+  const urlQuery = params.get('q')?.trim().slice(0, 120) || null;
   if (params.has('lat') && params.has('lng') && isInBcn(lat, lng)) {
-    void loadPoint(lat, lng, null);
+    if (urlQuery) {
+      els.searchInput.value = urlQuery;
+    }
+    void loadPoint(lat, lng, urlQuery);
   }
 })();

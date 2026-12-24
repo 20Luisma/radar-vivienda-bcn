@@ -303,14 +303,32 @@ export function renderRadiografia(container, printHeader, data, addressLabel, la
   printHeader.hidden = false;
 
   const headerCard = el('div', 'report-header-card');
-  headerCard.appendChild(el('h2', 'report-header-title', titleText));
-  headerCard.appendChild(
+  const headerTop = el('div', 'report-header-top');
+  const headerInfo = el('div', 'report-header-info');
+  headerInfo.appendChild(el('h2', 'report-header-title', titleText));
+  headerInfo.appendChild(
     el(
       'p',
       'report-header-coords',
       `${t(lang, 'coordsLabel')}: ${data.query.lat.toFixed(5)}, ${data.query.lng.toFixed(5)} · ${t(lang, 'generatedLabel')}: ${data.generatedAt.slice(0, 16).replace('T', ' ')}`
     )
   );
+  headerTop.appendChild(headerInfo);
+
+  if (typeof uiOptions.onCopyLink === 'function') {
+    const shareWrap = el('div', 'report-share-actions');
+    const copyBtn = el('button', 'btn btn-secondary report-copy-btn', t(lang, 'copyLinkBtn'));
+    copyBtn.type = 'button';
+    copyBtn.id = 'btn-copy-link';
+    const statusLive = el('span', 'sr-only', '');
+    statusLive.setAttribute('aria-live', 'polite');
+    copyBtn.addEventListener('click', () => uiOptions.onCopyLink(copyBtn, statusLive));
+    shareWrap.appendChild(copyBtn);
+    shareWrap.appendChild(statusLive);
+    headerTop.appendChild(shareWrap);
+  }
+
+  headerCard.appendChild(headerTop);
   container.appendChild(headerCard);
   container.appendChild(renderSummaryStrip(data, lang));
 
