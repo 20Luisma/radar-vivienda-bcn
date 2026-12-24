@@ -91,6 +91,13 @@ describe('HTTP API and security integration', () => {
     const headIndex = await fetch(`${baseUrl}/`, { method: 'HEAD' });
     expect(headIndex.status).toBe(200);
 
+    const llmsTxt = await fetch(`${baseUrl}/llms.txt`);
+    expect(llmsTxt.status).toBe(200);
+    expect(llmsTxt.headers.get('content-type')).toBe('text/plain; charset=utf-8');
+    const llmsBody = await llmsTxt.text();
+    expect(llmsBody).toContain('Radar Vivienda BCN');
+    expect(llmsBody).toContain('/mcp');
+
     const leafletJs = await fetch(`${baseUrl}/vendor/leaflet/leaflet.js`);
     expect(leafletJs.status).toBe(200);
     expect(leafletJs.headers.get('cache-control')).toContain('86400');

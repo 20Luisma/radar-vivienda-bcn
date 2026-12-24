@@ -1,0 +1,39 @@
+# Radar Vivienda BCN
+
+> Public, open-source, zero-cost web application and Model Context Protocol (MCP) server providing an objective street-by-street urban report before renting or buying housing in Barcelona (Català / Español), powered exclusively by official public datasets with zero paid API keys and zero user tracking.
+
+- Live Web UI: https://viviendabcn.creawebes.com
+- Public MCP Endpoint (Streamable HTTP, zero auth): https://viviendabcn.creawebes.com/mcp
+- Official MCP Registry: https://registry.modelcontextprotocol.io/v0.1/servers?search=radar-vivienda-bcn (`io.github.20Luisma/radar-vivienda-bcn`)
+- Glama MCP Connector: https://glama.ai/mcp/connectors/io.github.20Luisma/radar-vivienda-bcn
+- Source Code (MIT): https://github.com/20Luisma/radar-vivienda-bcn
+
+## Public HTTP API Endpoints
+
+- `GET /api/health` — Service status and runtime mode (`live` or `fixtures`).
+- `GET /api/search?q=<address>` — Official address autocomplete strictly restricted to Barcelona municipality (ICGC Catalunya).
+- `GET /api/radiografia?lat=<lat>&lng=<lng>` — Full JSON urban report across all 8 official layers with traffic-light summaries and source attribution.
+- `GET / POST /mcp` — Stateless public MCP server (Streamable HTTP, JSON-RPC 2.0, read-only).
+
+## Exposed MCP Tools (Read-Only)
+
+1. `buscar_direcciones_barcelona` — Official geocoded address autocomplete restricted to Barcelona (ICGC).
+2. `analizar_coordenadas_barcelona` — Full urban report by WGS84 coordinates (Cadastre/ITE, ICAEN energy efficiency, HUTs, active road works, air quality, Bicing, walking-distance essential services, urban noise, and street terraces).
+3. `analizar_direccion_barcelona` — Geocodes a Barcelona address and returns the complete urban report with source attribution.
+4. `comparar_viviendas_barcelona` — Side-by-side comparison of two candidate Barcelona addresses before renting or buying.
+
+## Official Data Sources (8 Live Layers)
+
+- Sede Electrónica del Catastro (Ministerio de Hacienda): https://www.sedecatastro.gob.es/
+- ICAEN — Generalitat de Catalunya (Certificats d'eficiència energètica, dataset `j6ii-t3w2`): https://analisi.transparenciacatalunya.cat/d/j6ii-t3w2
+- Open Data BCN — Habitatges d'ús turístic (HUTs): https://opendata-ajuntament.barcelona.cat/data/ca/dataset/habitatges-us-turistic
+- Open Data BCN — Obres a l'espai públic: https://opendata-ajuntament.barcelona.cat/data/ca/dataset/obres
+- Open Data BCN — Qualitat de l'aire: https://opendata-ajuntament.barcelona.cat/data/ca/dataset/qualitat-aire-detall-bcn
+- Bicing / Open Data BCN (GBFS): https://opendata-ajuntament.barcelona.cat/data/ca/dataset/estat-estacions-bicing
+- Open Data BCN — Transports públics, CAP/CUAP y Parcs i jardins: https://opendata-ajuntament.barcelona.cat/data/ca/dataset/transports
+- Open Data BCN — Mapa Estratègic de Soroll y Terrasses en Via Pública: https://opendata-ajuntament.barcelona.cat/data/ca/dataset/tramer-mapa-estrategic-soroll
+- ICGC Catalunya — Geocodificador oficial: https://www.icgc.cat/
+
+## Disclaimer
+
+Radar Vivienda BCN is an independent, unofficial open-source project by CREAWEBES (MIT License). Data is fetched automatically from official public portals without manual editing. Freshness and accuracy depend exclusively on each issuing authority; reports are informational and do not replace official registry or technical verification.
