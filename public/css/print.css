@@ -4,7 +4,8 @@
 .site-footer,
 .modal-backdrop,
 .skip-link,
-.card-map-toggle {
+.card-map-toggle,
+.report-share-actions {
   display: none !important;
 }
 

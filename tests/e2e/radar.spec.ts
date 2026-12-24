@@ -137,4 +137,28 @@ test.describe('Radar Vivienda BCN E2E', () => {
     const missingPage = await request.get('/ruta-que-no-existe');
     expect(missingPage.status()).toBe(404);
   });
+
+  test('loads radiografia directly from shareable URL, copies link, and ignores invalid coords', async ({
+    page
+  }) => {
+    await page.goto('/?lat=41.39207&lng=2.15916&q=Carrer+de+Balmes+100&lang=es');
+
+    await expect(page.locator('html')).toHaveAttribute('lang', 'es');
+    await expect(page.locator('#report-content')).toBeVisible();
+    await expect(
+      page.locator('#report-content').getByRole('heading', { name: 'Carrer de Balmes 100' })
+    ).toBeVisible();
+    await expect(page.locator('#address-search')).toHaveValue('Carrer de Balmes 100');
+
+    const copyBtn = page.locator('#btn-copy-link');
+    await expect(copyBtn).toBeVisible();
+    await expect(copyBtn).toHaveText('Copiar enlace');
+    await copyBtn.click();
+    await expect(copyBtn).toHaveText('Enlace copiado ✓');
+    await expect(copyBtn).toHaveAttribute('data-copied', 'true');
+
+    await page.goto('/?lat=0&lng=0&lang=es');
+    await expect(page.locator('#empty-state')).toBeVisible();
+    await expect(page.locator('#report-content')).toBeHidden();
+  });
 });

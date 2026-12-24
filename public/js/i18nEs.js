@@ -37,6 +37,9 @@ export const ES_DICT = {
   modalIntro:
     'Todas las capas proceden de fuentes públicas oficiales sin claves privadas ni seguimiento de usuarios. Si una fuente falla temporalmente, el resto continúa operativa con aviso transparente.',
   reportHeading: 'Radiografía urbana',
+  copyLinkBtn: 'Copiar enlace',
+  copyLinkCopied: 'Enlace copiado ✓',
+  copyLinkError: 'No se ha podido copiar el enlace.',
   coordsLabel: 'Coordenadas',
   generatedLabel: 'Actualizado',
   summaryHuts: 'Pisos turísticos (100 m)',
