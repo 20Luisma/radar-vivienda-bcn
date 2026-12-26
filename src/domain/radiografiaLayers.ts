@@ -1,3 +1,4 @@
+import { addressesMatchBuilding, parseStreetAddress } from './addressMatch.js';
 import { haversineMeters } from './geo.js';
 import type {
   AirQualityDataset,
@@ -15,6 +16,7 @@ import type {
 } from './types.js';
 
 const BUILDING_RADIUS_M = 18;
+const BUILDING_ADDRESS_MAX_RADIUS_M = 60;
 const HUT_RADIUS_M = 100;
 const HUT_PREVIEW_RADIUS_M = 150;
 const OBRA_NEAR_M = 150;
@@ -27,11 +29,21 @@ function roundMeters(m: number): number {
   return Math.round(m);
 }
 
-export function evaluateHuts(point: Coordinates, env: DatasetEnvelope<HutRecord[]>) {
+export function evaluateHuts(
+  point: Coordinates,
+  env: DatasetEnvelope<HutRecord[]>,
+  buildingAddress?: string | null
+) {
+  const hasParsedBuildingAddress = parseStreetAddress(buildingAddress) !== null;
+  const buildingMatchMode: 'address' | 'radius_18m' = hasParsedBuildingAddress
+    ? 'address'
+    : 'radius_18m';
+
   if (!env.data) {
     return {
       status: env.status,
       inBuildingCount: 0,
+      buildingMatchMode,
       inRadius100mCount: 0,
       totalPlaces100m: 0,
       neighborhoodName: null,
@@ -53,7 +65,10 @@ export function evaluateHuts(point: Coordinates, env: DatasetEnvelope<HutRecord[
     if (!closestOverall || dist < closestOverall.dist) {
       closestOverall = { hut, dist };
     }
-    if (dist <= BUILDING_RADIUS_M) {
+    const belongsToBuilding = hasParsedBuildingAddress
+      ? dist <= BUILDING_ADDRESS_MAX_RADIUS_M && addressesMatchBuilding(buildingAddress, hut.address)
+      : dist <= BUILDING_RADIUS_M;
+    if (belongsToBuilding) {
       inBuildingCount += 1;
     }
     if (dist <= HUT_RADIUS_M) {
@@ -91,6 +106,7 @@ export function evaluateHuts(point: Coordinates, env: DatasetEnvelope<HutRecord[
   return {
     status: env.status,
     inBuildingCount,
+    buildingMatchMode,
     inRadius100mCount,
     totalPlaces100m,
     neighborhoodName,
