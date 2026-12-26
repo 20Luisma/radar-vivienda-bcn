@@ -274,6 +274,7 @@ export interface RadiografiaResult {
   huts: {
     status: LayerStatus;
     inBuildingCount: number;
+    buildingMatchMode: 'address' | 'radius_18m';
     inRadius100mCount: number;
     totalPlaces100m: number;
     neighborhoodName: string | null;

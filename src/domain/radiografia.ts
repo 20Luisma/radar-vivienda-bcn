@@ -116,7 +116,8 @@ function buildSourceAttribution(
 
 /** Aggregates all official Barcelona datasets into a single street-level radiografia. */
 export function computeRadiografia(input: RadiografiaInput): RadiografiaResult {
-  const huts = evaluateHuts(input.point, input.huts);
+  const targetBuildingAddress = input.catastro.data?.address ?? null;
+  const huts = evaluateHuts(input.point, input.huts, targetBuildingAddress);
   const referenceYear = Number(input.generatedAt.slice(0, 4)) || new Date().getUTCFullYear();
   const catastro = evaluateCatastro(
     input.catastro,
