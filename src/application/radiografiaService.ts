@@ -40,17 +40,27 @@ export class RadiografiaService {
       () => this.provider.getEnergyCertificates(null)
     );
 
-    const [hutsRes, obrasRes, airRes, bicingRes, noiseRes, catastroRes, energyRes, servicesRes] =
-      await Promise.allSettled([
-        this.provider.getHuts(),
-        this.provider.getObras(),
-        this.provider.getAirQuality(),
-        this.provider.getBicing(),
-        this.provider.getNoiseTerraces(),
-        catastroPromise,
-        energyPromise,
-        this.provider.getServices()
-      ]);
+    const [
+      hutsRes,
+      obrasRes,
+      airRes,
+      bicingRes,
+      noiseRes,
+      catastroRes,
+      energyRes,
+      rentRes,
+      servicesRes
+    ] = await Promise.allSettled([
+      this.provider.getHuts(),
+      this.provider.getObras(),
+      this.provider.getAirQuality(),
+      this.provider.getBicing(),
+      this.provider.getNoiseTerraces(),
+      catastroPromise,
+      energyPromise,
+      this.provider.getRent(),
+      this.provider.getServices()
+    ]);
 
     return computeRadiografia({
       point,
@@ -62,6 +72,7 @@ export class RadiografiaService {
       noiseTerraces: settleToEnvelope(noiseRes, 'noiseTerraces', this.logger),
       catastro: settleToEnvelope(catastroRes, 'catastro', this.logger),
       energy: settleToEnvelope(energyRes, 'energy', this.logger),
+      rent: settleToEnvelope(rentRes, 'rent', this.logger),
       services: settleToEnvelope(servicesRes, 'services', this.logger),
       sourceMeta: SOURCE_META
     });

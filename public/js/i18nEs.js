@@ -16,6 +16,7 @@ export const ES_DICT = {
   pillarHuts: 'Pisos turísticos legales (HUTs) en el edificio y a 100 m',
   pillarCatastro: 'Ficha del edificio (Catastro): año de construcción, viviendas e ITE',
   pillarEnergy: 'Eficiencia energética oficial (ICAEN): etiqueta A–G, consumo y emisiones',
+  pillarRent: 'Precio medio oficial del alquiler por barrio (Incasòl / Generalitat)',
   pillarObras: 'Obras activas a 150 m y 300 m con fecha prevista de fin',
   pillarAir: 'Calidad del aire oficial (NO₂, PM₁₀, PM₂.₅ y O₃)',
   pillarBicing: 'Estaciones Bicing en un radio de 250 m',
@@ -24,7 +25,6 @@ export const ES_DICT = {
   roadmapTitle: 'Próximamente · Roadmap abierto',
   roadmapBadge: 'Próxima versión · Enero',
   roadmapIntro: 'Proyecto open-source en evolución activa. Próximas mejoras previstas:',
-  roadmapItemIncasol: 'Precio medio oficial del alquiler por barrio (Incasòl / Generalitat)',
   roadmapItemCompare: 'Comparador visual de dos direcciones lado a lado',
   roadmapItemIteBoe: 'Evaluación de certificados de aptitud ITE (Transparència Catalunya)',
   roadmapFooterPrefix: 'También disponible como servidor MCP público',
@@ -61,6 +61,31 @@ export const ES_DICT = {
   cardTerracesTitle: 'Terrazas a pie de calle (≤ 75 m)',
   cardCatastroTitle: 'Ficha del edificio (Catastro)',
   cardEnergyTitle: 'Eficiencia energética (ICAEN)',
+  cardRentTitle: 'Precio medio del alquiler (Incasòl)',
+  rentBands: {
+    below_city: 'Por debajo de la media BCN',
+    near_city: 'En torno a la media BCN',
+    above_city: 'Por encima de la media BCN',
+    unavailable: 'No disponible'
+  },
+  rentScopeLabels: {
+    neighborhood: 'Barrio',
+    district: 'Distrito (respaldo)',
+    city: 'Ciudad'
+  },
+  rentMonthlyLabel: 'Renta media mensual',
+  rentEurM2Label: 'Precio medio por superficie',
+  rentYoyLabel: 'Variación interanual',
+  rentContractsLabel: 'Contratos formalizados',
+  rentPeriodLabel: 'Trimestre',
+  rentQuarterPrefix: 'T',
+  rentCityAvgLabel: 'Media Barcelona',
+  rentVsCityLabel: 'respecto a la ciudad',
+  rentUnavailableText:
+    'No hay datos oficiales de precio medio del alquiler disponibles en este momento para esta ubicación.',
+  rentLegalNote:
+    'Medias elaboradas a partir de las fianzas de alquiler depositadas en el INCASÒL (licencia CC BY 4.0). Tienen carácter estadístico y no sustituyen el índice oficial de referencia para la contención de rentas.',
+  rentDatasetLink: 'Ver serie oficial en Barcelona Dades',
   energyScopes: {
     building: 'Certificado de edificio completo',
     dwelling_summary: 'Sin certificado de edificio',
@@ -227,6 +252,10 @@ export const ES_DICT = {
     terraces: 'Open Data BCN — Terrazas en la Vía Pública',
     catastro: 'Sede Electrónica del Catastro — Ministerio de Hacienda',
     energy: 'ICAEN — Generalitat de Catalunya (Certificados de eficiencia energética)',
+    rent: 'INCASÒL (Generalitat de Catalunya) · Portal Barcelona Dades (CC BY 4.0)',
+    rentMonthly: 'INCASÒL / Barcelona Dades — Precio medio mensual (€) del alquiler',
+    rentPerM2: 'INCASÒL / Barcelona Dades — Precio medio (€/m²) del alquiler',
+    rentContracts: 'INCASÒL / Barcelona Dades — Contratos de alquiler formalizados',
     services: 'Open Data BCN — Transporte público, Sanidad y Parques',
     servicesTransport: 'Open Data BCN — Transporte público (Metro, FGC, Rodalies, Tranvía)',
     servicesHealth: 'Open Data BCN — Centros de Atención Primaria y Urgencias (CAP / CUAP)',
@@ -234,10 +263,10 @@ export const ES_DICT = {
   },
   footerCouncilLink: 'Open Data BCN — Ayuntamiento de Barcelona',
   footerDisclaimer:
-    'Aviso: esta aplicación es independiente y no edita ni actualiza manualmente ningún dato; muestra automáticamente registros públicos del Ayuntamiento de Barcelona (Open Data BCN), Catastro, ICAEN, Bicing e ICGC, cuya vigencia depende exclusivamente de cada organismo.',
+    'Aviso: esta aplicación es independiente y no edita ni actualiza manualmente ningún dato; muestra automáticamente registros públicos del Ayuntamiento de Barcelona (Open Data BCN y Portal Barcelona Dades), Catastro, ICAEN, INCASÒL, Bicing e ICGC, cuya vigencia depende exclusivamente de cada organismo.',
   modalDisclaimerTitle: 'Responsabilidad y vigencia de los datos',
   modalDisclaimerBody:
-    'Radar Vivienda BCN es un visor independiente y no oficial. Los datos se consultan automáticamente desde los portales oficiales sin intervención ni edición manual por parte del autor. Cualquier desfase, dato histórico (como el Mapa Estratégico de Ruido) o registro pendiente de revisión depende exclusivamente del Ayuntamiento de Barcelona (Open Data BCN), Catastro, ICAEN, Bicing o el ICGC. Los nombres de calles y títulos de obras se muestran tal como los publica la fuente original. Este informe es orientativo y no sustituye una verificación registral o administrativa.',
+    'Radar Vivienda BCN es un visor independiente y no oficial. Los datos se consultan automáticamente desde los portales oficiales sin intervención ni edición manual por parte del autor. Cualquier desfase, dato histórico (como el Mapa Estratégico de Ruido) o registro pendiente de revisión depende exclusivamente del Ayuntamiento de Barcelona (Open Data BCN y Portal Barcelona Dades), Catastro, ICAEN, INCASÒL, Bicing o el ICGC. Los nombres de calles y títulos de obras se muestran tal como los publica la fuente original. Este informe es orientativo y no sustituye una verificación registral o administrativa.',
   reportDisclaimer:
-    'Datos obtenidos automáticamente del Ayuntamiento de Barcelona (Open Data BCN), Catastro, ICAEN, Bicing e ICGC. Esta aplicación no edita ni actualiza manualmente los registros; si se detecta información desactualizada, su corrección depende exclusivamente de la fuente oficial indicada en cada bloque.'
+    'Datos obtenidos automáticamente del Ayuntamiento de Barcelona (Open Data BCN y Portal Barcelona Dades), Catastro, ICAEN, INCASÒL, Bicing e ICGC. Esta aplicación no edita ni actualiza manualmente los registros; si se detecta información desactualizada, su corrección depende exclusivamente de la fuente oficial indicada en cada bloque.'
 };

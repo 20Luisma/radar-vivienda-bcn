@@ -84,6 +84,7 @@ describe('domain/addressMatch', () => {
         sedeUrl: 'https://www1.sedecatastro.gob.es/'
       }),
       energy: ok([]),
+      rent: { status: 'unavailable', fetchedAt: null, data: null },
       services: ok({ transports: [], healthCenters: [], parks: [] }),
       sourceMeta: SOURCE_META
     });

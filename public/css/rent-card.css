@@ -1,0 +1,55 @@
+.rent-context-box {
+  display: grid;
+  gap: 0.35rem;
+  margin-top: 0.75rem;
+  padding: 0.65rem 0.75rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-subtle);
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+}
+
+.rent-context-line {
+  margin: 0;
+  line-height: 1.4;
+}
+
+.rent-context-line strong {
+  color: var(--text-primary);
+}
+
+.rent-compare-line {
+  margin: 0;
+  line-height: 1.4;
+  font-variant-numeric: tabular-nums;
+}
+
+.rent-delta-up {
+  color: var(--status-red-fg);
+  font-weight: 700;
+}
+
+.rent-delta-down {
+  color: var(--status-green-fg);
+  font-weight: 700;
+}
+
+.rent-note {
+  margin: 0.65rem 0 0;
+  font-size: 0.78rem;
+  line-height: 1.45;
+  color: var(--text-muted);
+}
+
+.rent-dataset-link {
+  display: inline-block;
+  margin-top: 0.5rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--brand-primary);
+}
+
+.rent-dataset-link:hover {
+  color: var(--brand-primary-hover);
+}

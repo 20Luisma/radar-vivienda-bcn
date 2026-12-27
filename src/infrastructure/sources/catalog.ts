@@ -27,7 +27,15 @@ export const OFFICIAL_URLS = {
     'https://ovc.catastro.meh.es/OVCServWeb/OVCWcfCallejero/COVCCoordenadas.svc/json/Consulta_RCCOOR_Distancia',
   catastroDnprc:
     'https://ovc.catastro.meh.es/OVCServWeb/OVCWcfCallejero/COVCCallejero.svc/json/Consulta_DNPRC',
-  icaenEnergyJson: 'https://analisi.transparenciacatalunya.cat/resource/j6ii-t3w2.json'
+  icaenEnergyJson: 'https://analisi.transparenciacatalunya.cat/resource/j6ii-t3w2.json',
+  bcnDadesCredentials:
+    'https://portaldades.ajuntament.barcelona.cat/portal/config/apimanagerconsumercredentials.json',
+  rentMonthlyCsv:
+    'https://portaldades.ajuntament.barcelona.cat/services/backend/rest/statistic/export?id=b37xv8wcjh&fileformat=CSV',
+  rentPerM2Csv:
+    'https://portaldades.ajuntament.barcelona.cat/services/backend/rest/statistic/export?id=5ibudgqbrb&fileformat=CSV',
+  rentContractsCsv:
+    'https://portaldades.ajuntament.barcelona.cat/services/backend/rest/statistic/export?id=7i0g4usm60&fileformat=CSV'
 } as const;
 
 export const SOURCE_META = {
@@ -76,5 +84,23 @@ export const SOURCE_META = {
   energy: {
     publisher: 'ICAEN — Generalitat de Catalunya (Certificats d’eficiència energètica)',
     datasetUrl: 'https://analisi.transparenciacatalunya.cat/d/j6ii-t3w2'
+  },
+  rent: {
+    publisher: 'INCASÒL (Generalitat de Catalunya) · Portal Barcelona Dades (CC BY 4.0)',
+    datasetUrl: 'https://portaldades.ajuntament.barcelona.cat/ca/estadistiques/b37xv8wcjh',
+    extraDatasets: [
+      {
+        key: 'rentMonthly',
+        url: 'https://portaldades.ajuntament.barcelona.cat/ca/estadistiques/b37xv8wcjh'
+      },
+      {
+        key: 'rentPerM2',
+        url: 'https://portaldades.ajuntament.barcelona.cat/ca/estadistiques/5ibudgqbrb'
+      },
+      {
+        key: 'rentContracts',
+        url: 'https://portaldades.ajuntament.barcelona.cat/ca/estadistiques/7i0g4usm60'
+      }
+    ]
   }
 } as const;

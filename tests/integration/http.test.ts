@@ -55,7 +55,7 @@ describe('HTTP API and security integration', () => {
     expect(rad.status).toBe(200);
     const body = (await rad.json()) as { huts: { inRadius100mCount: number }; sources: unknown[] };
     expect(body.huts.inRadius100mCount).toBeGreaterThanOrEqual(1);
-    expect(body.sources).toHaveLength(8);
+    expect(body.sources).toHaveLength(9);
 
     const search = await fetch(`${baseUrl}/api/search?q=Balmes`);
     expect(search.status).toBe(200);
@@ -119,6 +119,7 @@ describe('HTTP API and security integration', () => {
       getNoiseTerraces: () => baseProvider.getNoiseTerraces(),
       getCatastro: (point) => baseProvider.getCatastro(point),
       getEnergyCertificates: (ref) => baseProvider.getEnergyCertificates(ref),
+      getRent: () => baseProvider.getRent(),
       getServices: () => baseProvider.getServices(),
       searchAddress: (q) => baseProvider.searchAddress(q)
     };

@@ -9,6 +9,7 @@ import type {
   HutRecord,
   NoiseTerracesDataset,
   ObraRecord,
+  RentDataset,
   SearchSuggestion
 } from '../../domain/types.js';
 import type { DiskCacheStore } from '../cache.js';
@@ -23,6 +24,7 @@ import { searchBarcelonaAddresses } from './geocoderClient.js';
 import { fetchHutsDataset } from './hutsClient.js';
 import { fetchNoiseTerracesDataset } from './noiseTerracesClient.js';
 import { fetchObrasDataset } from './obrasClient.js';
+import { fetchRentDataset } from './rentClient.js';
 import { fetchEssentialServicesDataset } from './servicesClient.js';
 
 export interface DataProvider {
@@ -33,6 +35,7 @@ export interface DataProvider {
   getNoiseTerraces(): Promise<DatasetEnvelope<NoiseTerracesDataset>>;
   getCatastro(point: Coordinates): Promise<DatasetEnvelope<CatastroBuilding>>;
   getEnergyCertificates(cadastralRef: string | null): Promise<DatasetEnvelope<EnergyCertificateRecord[]>>;
+  getRent(): Promise<DatasetEnvelope<RentDataset>>;
   getServices(): Promise<DatasetEnvelope<EssentialServicesDataset>>;
   searchAddress(query: string): Promise<SearchSuggestion[]>;
 }
@@ -116,6 +119,16 @@ export class LiveDataProvider implements DataProvider {
       cadastralRef,
       cache: this.cache,
       logger: this.logger,
+      timeoutMs: this.config.fetchTimeoutMs,
+      ...(this.fetchImpl ? { fetchImpl: this.fetchImpl } : {})
+    });
+  }
+
+  getRent(): Promise<DatasetEnvelope<RentDataset>> {
+    return fetchRentDataset({
+      cache: this.cache,
+      logger: this.logger,
+      ttlSec: WEEK_TTL_SEC,
       timeoutMs: this.config.fetchTimeoutMs,
       ...(this.fetchImpl ? { fetchImpl: this.fetchImpl } : {})
     });

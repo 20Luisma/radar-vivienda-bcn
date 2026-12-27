@@ -7,7 +7,7 @@
 [![Glama MCP](https://img.shields.io/badge/Glama%20MCP-verified-10B981)](https://glama.ai/mcp/connectors/io.github.20Luisma/radar-vivienda-bcn)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
-Aplicación web pública, open-source y gratuita (**0 cuentas obligatorias, 0 claves de API de pago**) que genera una **radiografía objetiva calle por calle antes de alquilar o comprar vivienda en Barcelona**, cruzando en tiempo real datos oficiales de **Open Data BCN** (Ayuntamiento de Barcelona), **Sede Electrónica del Catastro**, **ICAEN** (Generalitat de Catalunya), **Bicing (GBFS)** e **ICGC Catalunya**.
+Aplicación web pública, open-source y gratuita (**0 cuentas obligatorias, 0 claves de API de pago**) que genera una **radiografía objetiva calle por calle antes de alquilar o comprar vivienda en Barcelona**, cruzando en tiempo real datos oficiales de **Open Data BCN** y **Portal Barcelona Dades** (Ayuntamiento de Barcelona), **Sede Electrónica del Catastro**, **ICAEN** e **INCASÒL** (Generalitat de Catalunya), **Bicing (GBFS)** e **ICGC Catalunya**.
 
 > **Demo en vivo (HTTPS):** https://viviendabcn.creawebes.com
 
@@ -15,14 +15,15 @@ Aplicación web pública, open-source y gratuita (**0 cuentas obligatorias, 0 cl
 
 1. **Ficha del edificio (Catastro):** referencia catastral oficial con enlace a la Sede Electrónica, año de construcción y aviso orientativo de ITE en Catalunya (`≥ 45 años`), número de viviendas/locales, superficie media y **porcentaje estimado de HUTs sobre las viviendas de la finca**.
 2. **Eficiencia energética oficial (ICAEN):** certificados registrados en la parcela catastral (`A–G`) diferenciando estrictamente **certificado de edificio completo** (con consumo primario `kWh/m²·a`, emisiones `kg CO₂/m²·a`, demandas térmicas, aislamiento/ventanas frente al CTE y vigencia según RD 390/2021), **sin certificado de edificio** (solo distribución real por letra y rango observado mín–máx de los certificados individuales, sin calcular promedios) y **no localizado** (sin inferir letras por antigüedad).
-3. **Viviendas de uso turístico legales (HUTs):** número exacto en la finca (`≤ 18 m`), en un radio de `100 m`, plazas turísticas autorizadas y total en el barrio.
-4. **Obras activas en la vía pública:** intervenciones vigentes (`En execució` / `Aturada`) a `150 m` y `300 m`, motivo, estado y fecha estimada de finalización.
-5. **Calidad del aire en tiempo real:** estación oficial más cercana con lecturas horarias de `NO₂`, `PM₁₀`, `PM₂.₅` y `O₃`.
-6. **Movilidad Bicing en tiempo real:** estaciones activas en un radio de `250 m`, bicicletas mecánicas/eléctricas y anclajes libres.
-7. **Servicios esenciales a pie:** transporte público diario (Metro, FGC, Rodalies, Tramvia), centros de atención primaria/urgencias (**CAP / CUAP**) y parques/jardines cercanos con distancia y tiempo estimado a pie (activables por capas desde la barra del mapa).
-8. **Entorno acústico (ruido urbano):** niveles día, noche, índice Lden y ocio nocturno del mapa estratégico de ruido de Barcelona.
-9. **Terrazas a pie de calle (`≤ 75 m`):** número de terrazas autorizadas, mesas y sillas en una tarjeta dedicada independiente.
-10. **Informe imprimible (`@media print`):** exportación limpia a PDF directamente desde el navegador para compradores, inquilinos y profesionales inmobiliarios.
+3. **Precio medio oficial del alquiler por barrio (Incasòl / Generalitat):** renta media mensual (`€/mes`), precio por superficie (`€/m²`), variación interanual, contratos formalizados y comparación frente a la media de Barcelona a partir de las fianzas depositadas en el **INCASÒL** (publicadas vía Portal Barcelona Dades, CC BY 4.0). Si un barrio pequeño carece de dato en el último trimestre, muestra su último trimestre real con precio publicado (y respaldo explícito a distrito/ciudad si aplica).
+4. **Viviendas de uso turístico legales (HUTs):** número exacto en la finca (cruce por dirección normalizada con paridad de acera y respaldo `≤ 18 m`), en un radio de `100 m`, plazas turísticas autorizadas y total en el barrio.
+5. **Obras activas en la vía pública:** intervenciones vigentes (`En execució` / `Aturada`) a `150 m` y `300 m`, motivo, estado y fecha estimada de finalización.
+6. **Calidad del aire en tiempo real:** estación oficial más cercana con lecturas horarias de `NO₂`, `PM₁₀`, `PM₂.₅` y `O₃`.
+7. **Movilidad Bicing en tiempo real:** estaciones activas en un radio de `250 m`, bicicletas mecánicas/eléctricas y anclajes libres.
+8. **Servicios esenciales a pie:** transporte público diario (Metro, FGC, Rodalies, Tramvia), centros de atención primaria/urgencias (**CAP / CUAP**) y parques/jardines cercanos con distancia y tiempo estimado a pie (activables por capas desde la barra del mapa).
+9. **Entorno acústico (ruido urbano):** niveles día, noche, índice Lden y ocio nocturno del mapa estratégico de ruido de Barcelona.
+10. **Terrazas a pie de calle (`≤ 75 m`):** número de terrazas autorizadas, mesas y sillas en una tarjeta dedicada independiente.
+11. **Informe imprimible (`@media print`):** exportación limpia a PDF directamente desde el navegador para compradores, inquilinos y profesionales inmobiliarios.
 
 ## Ejecución rápida en local (Mac / Linux)
 
@@ -60,7 +61,7 @@ OFFLINE_FIXTURES=true npm start
 
 - `GET /api/health` — Estado del servicio y modo (`live` o `fixtures`).
 - `GET /api/search?q=<dirección>` — Autocompletado geocodificado filtrado estrictamente al término municipal de Barcelona (ICGC).
-- `GET /api/radiografia?lat=<lat>&lng=<lng>` — Radiografía JSON completa con las 8 capas oficiales, semáforos y trazabilidad de fuentes.
+- `GET /api/radiografia?lat=<lat>&lng=<lng>` — Radiografía JSON completa con las 9 capas oficiales, semáforos y trazabilidad de fuentes.
 - `GET / POST /mcp` — Servidor **Model Context Protocol (MCP)** público, gratuito y sin estado (*Streamable HTTP*).
 
 ## Servidor MCP público (`/mcp` y `stdio`)
@@ -99,7 +100,7 @@ flowchart LR
   APP["Aplicación (RadiografiaService · Promise.allSettled)"]
   DOM["Dominio Puro (Haversine · UTM 31N a WGS84 · CSV)"]
   INF["Infraestructura (Cola + Retry 429/503 · Caché Disco)"]
-  SRC["Fuentes Oficiales (Catastro · Open Data BCN · Bicing GBFS · ICGC)"]
+  SRC["Fuentes Oficiales (Catastro · ICAEN · INCASÒL · Open Data BCN · Bicing · ICGC)"]
 
   WEB --> INT
   MCP --> INT
@@ -135,6 +136,9 @@ flowchart LR
 - [ICGC Catalunya — Geocodificador oficial](https://www.icgc.cat/)
 - [Sede Electrónica del Catastro — Ministerio de Hacienda](https://www.sedecatastro.gob.es/)
 - [ICAEN — Generalitat de Catalunya (Certificats d'eficiència energètica)](https://analisi.transparenciacatalunya.cat/d/j6ii-t3w2)
+- [INCASÒL / Portal Barcelona Dades — Preu mitjà mensual (€) del lloguer d'habitatges](https://portaldades.ajuntament.barcelona.cat/ca/estadistiques/b37xv8wcjh)
+- [INCASÒL / Portal Barcelona Dades — Preu mitjà (€/m²) del lloguer d'habitatges](https://portaldades.ajuntament.barcelona.cat/ca/estadistiques/5ibudgqbrb)
+- [INCASÒL / Portal Barcelona Dades — Contractes de lloguer constituïts](https://portaldades.ajuntament.barcelona.cat/ca/estadistiques/7i0g4usm60)
 
 ## Aviso sobre el origen y actualización de los datos
 

@@ -7,7 +7,8 @@ import type {
   EssentialServicesDataset,
   HutRecord,
   NoiseTerracesDataset,
-  ObraRecord
+  ObraRecord,
+  RentDataset
 } from '../../domain/types.js';
 import type { DataProvider } from './liveProvider.js';
 
@@ -227,6 +228,98 @@ const FIXTURE_ENERGY: Record<string, EnergyCertificateRecord[]> = {
   ]
 };
 
+const FIXTURE_RENT: RentDataset = {
+  latestPeriodDate: '2026-04-01',
+  city: {
+    territory: 'Barcelona',
+    territoryKey: 'barcelona',
+    type: 'municipi',
+    order: -1,
+    periodDate: '2026-04-01',
+    year: 2026,
+    quarter: 2,
+    monthlyEur: 1140.89,
+    eurPerM2: 17.13,
+    contractsCount: 7845,
+    prevYearMonthlyEur: 1135.55,
+    prevYearEurPerM2: 16.56
+  },
+  districts: [
+    {
+      territory: 'Eixample',
+      territoryKey: 'eixample',
+      type: 'districte',
+      order: 2,
+      periodDate: '2026-04-01',
+      year: 2026,
+      quarter: 2,
+      monthlyEur: 1340.5,
+      eurPerM2: 18.9,
+      contractsCount: 1210,
+      prevYearMonthlyEur: 1298.2,
+      prevYearEurPerM2: 18.1
+    },
+    {
+      territory: 'Ciutat Vella',
+      territoryKey: 'ciutat vella',
+      type: 'districte',
+      order: 1,
+      periodDate: '2026-04-01',
+      year: 2026,
+      quarter: 2,
+      monthlyEur: 1180.0,
+      eurPerM2: 19.2,
+      contractsCount: 620,
+      prevYearMonthlyEur: 1145.0,
+      prevYearEurPerM2: 18.4
+    }
+  ],
+  neighborhoods: [
+    {
+      territory: "l'Antiga Esquerra de l'Eixample",
+      territoryKey: 'l antiga esquerra de l eixample',
+      type: 'barri',
+      order: 8,
+      periodDate: '2026-04-01',
+      year: 2026,
+      quarter: 2,
+      monthlyEur: 1365.4,
+      eurPerM2: 18.85,
+      contractsCount: 312,
+      prevYearMonthlyEur: 1312.9,
+      prevYearEurPerM2: 18.1
+    },
+    {
+      territory: 'el Raval',
+      territoryKey: 'el raval',
+      type: 'barri',
+      order: 1,
+      periodDate: '2026-04-01',
+      year: 2026,
+      quarter: 2,
+      monthlyEur: 1042.1,
+      eurPerM2: 18.4,
+      contractsCount: 245,
+      prevYearMonthlyEur: 1010.0,
+      prevYearEurPerM2: 17.85
+    },
+    {
+      territory: "la Dreta de l'Eixample",
+      territoryKey: 'la dreta de l eixample',
+      type: 'barri',
+      order: 7,
+      periodDate: '2026-04-01',
+      year: 2026,
+      quarter: 2,
+      monthlyEur: 1520.0,
+      eurPerM2: 19.6,
+      contractsCount: 280,
+      prevYearMonthlyEur: 1470.0,
+      prevYearEurPerM2: 18.9
+    }
+  ]
+};
+
 const FIXTURE_SUGGESTIONS: SearchSuggestion[] = [
   {
     label: 'Carrer de Balmes 98-100, Barcelona',
@@ -335,6 +428,10 @@ export class FixtureDataProvider implements DataProvider {
   ): Promise<DatasetEnvelope<EnergyCertificateRecord[]>> {
     const ref = cadastralRef?.trim().toUpperCase() ?? '';
     return { status: 'ok', fetchedAt: FIXED_TIME, data: FIXTURE_ENERGY[ref] ?? [] };
+  }
+
+  async getRent(): Promise<DatasetEnvelope<RentDataset>> {
+    return { status: 'ok', fetchedAt: FIXED_TIME, data: FIXTURE_RENT };
   }
 
   async getServices(): Promise<DatasetEnvelope<EssentialServicesDataset>> {

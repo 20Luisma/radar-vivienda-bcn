@@ -1,5 +1,6 @@
 import { DICTIONARIES, getPublisherName, t, translateObraStatus } from './i18n.js';
 import { renderEnergyCard } from './renderEnergy.js';
+import { renderRentCard } from './renderRent.js';
 import { renderServicesCard } from './renderServices.js';
 
 function el(tag, className, text) {
@@ -343,6 +344,7 @@ export function renderRadiografia(container, printHeader, data, addressLabel, la
   };
   grid.appendChild(renderCatastroCard(data, sourceByKey.catastro, lang));
   grid.appendChild(renderEnergyCard(data, sourceByKey.energy, lang, cardHelpers));
+  grid.appendChild(renderRentCard(data, sourceByKey.rent, lang, cardHelpers));
   grid.appendChild(renderHutsCard(data, sourceByKey.huts, lang));
   grid.appendChild(renderObrasCard(data, sourceByKey.obras, lang));
   grid.appendChild(renderAirCard(data, sourceByKey.airQuality, lang));
