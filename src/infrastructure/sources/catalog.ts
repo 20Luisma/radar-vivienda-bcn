@@ -23,6 +23,8 @@ export const OFFICIAL_URLS = {
   parksCsv:
     'https://opendata-ajuntament.barcelona.cat/data/dataset/5d43ed16-f93a-442f-8853-4bf2191b2d39/resource/b64d32a8-aea5-47a8-9826-479b211f5d46/download',
   icgcGeocoder: 'https://eines.icgc.cat/geocodificador/autocompletar',
+  cartociudadCandidates: 'https://www.cartociudad.es/geocoder/api/geocoder/candidates',
+  nominatimSearch: 'https://nominatim.openstreetmap.org/search',
   catastroRcCoorDist:
     'https://ovc.catastro.meh.es/OVCServWeb/OVCWcfCallejero/COVCCoordenadas.svc/json/Consulta_RCCOOR_Distancia',
   catastroDnprc:
