@@ -16,6 +16,7 @@ export const CA_DICT = {
   pillarHuts: 'Pisos turístics legals (HUTs) a l’edifici i a 100 m',
   pillarCatastro: 'Fitxa de l’edifici (Cadastre): any de construcció, habitatges i ITE',
   pillarEnergy: 'Eficiència energètica oficial (ICAEN): etiqueta A–G, consum i emissions',
+  pillarRent: 'Preu mitjà oficial del lloguer per barri (Incasòl / Generalitat)',
   pillarObras: 'Obres actives a 150 m i 300 m amb data prevista de fi',
   pillarAir: 'Qualitat de l’aire oficial (NO₂, PM₁₀, PM₂.₅ i O₃)',
   pillarBicing: 'Estacions Bicing en un radi de 250 m',
@@ -24,7 +25,6 @@ export const CA_DICT = {
   roadmapTitle: 'Pròximament · Roadmap obert',
   roadmapBadge: 'Pròxima versió · Gener',
   roadmapIntro: 'Projecte open-source en evolució activa. Properes millores previstes:',
-  roadmapItemIncasol: 'Preu mitjà oficial del lloguer per barri (Incasòl / Generalitat)',
   roadmapItemCompare: 'Comparador visual de dues adreces cara a cara',
   roadmapItemIteBoe: 'Avaluació de certificats d’aptitud ITE (Transparència Catalunya)',
   roadmapFooterPrefix: 'També disponible com a servidor MCP públic',
@@ -61,6 +61,31 @@ export const CA_DICT = {
   cardTerracesTitle: 'Terrasses a peu de carrer (≤ 75 m)',
   cardCatastroTitle: 'Fitxa de l’edifici (Cadastre)',
   cardEnergyTitle: 'Eficiència energètica (ICAEN)',
+  cardRentTitle: 'Preu mitjà del lloguer (Incasòl)',
+  rentBands: {
+    below_city: 'Per sota de la mitjana BCN',
+    near_city: 'Entorn de la mitjana BCN',
+    above_city: 'Per sobre de la mitjana BCN',
+    unavailable: 'No disponible'
+  },
+  rentScopeLabels: {
+    neighborhood: 'Barri',
+    district: 'Districte (respald)',
+    city: 'Ciutat'
+  },
+  rentMonthlyLabel: 'Renda mitjana mensual',
+  rentEurM2Label: 'Preu mitjà per superfície',
+  rentYoyLabel: 'Variació interanual',
+  rentContractsLabel: 'Contractes constituïts',
+  rentPeriodLabel: 'Trimestre',
+  rentQuarterPrefix: 'T',
+  rentCityAvgLabel: 'Mitjana Barcelona',
+  rentVsCityLabel: 'respecte a la ciutat',
+  rentUnavailableText:
+    'No hi ha dades oficials de preu mitjà del lloguer disponibles en aquest moment per a aquesta ubicació.',
+  rentLegalNote:
+    'Mitjanes elaborades a partir de les fiances de lloguer dipositades a l’INCASÒL (llicència CC BY 4.0). Tenen caràcter estadístic i no substitueixen l’índex oficial de referència per a la contenció de rendes.',
+  rentDatasetLink: 'Veure sèrie oficial a Barcelona Dades',
   energyScopes: {
     building: 'Certificat d’edifici complet',
     dwelling_summary: 'Sense certificat d’edifici',
@@ -227,6 +252,10 @@ export const CA_DICT = {
     terraces: 'Open Data BCN — Terrasses en Via Pública',
     catastro: 'Seu Electrònica del Cadastre — Ministeri d’Hisenda',
     energy: 'ICAEN — Generalitat de Catalunya (Certificats d’eficiència energètica)',
+    rent: 'INCASÒL (Generalitat de Catalunya) · Portal Barcelona Dades (CC BY 4.0)',
+    rentMonthly: 'INCASÒL / Barcelona Dades — Preu mitjà mensual (€) del lloguer',
+    rentPerM2: 'INCASÒL / Barcelona Dades — Preu mitjà (€/m²) del lloguer',
+    rentContracts: 'INCASÒL / Barcelona Dades — Contractes de lloguer constituïts',
     services: 'Open Data BCN — Transport públic, Sanitat i Parcs',
     servicesTransport: 'Open Data BCN — Transports públics (Metro, FGC, Rodalies, Tramvia)',
     servicesHealth: 'Open Data BCN — Centres d’Atenció Primària i Urgències (CAP / CUAP)',
@@ -234,10 +263,10 @@ export const CA_DICT = {
   },
   footerCouncilLink: 'Open Data BCN — Ajuntament de Barcelona',
   footerDisclaimer:
-    'Avís: aquesta aplicació és independent i no edita ni actualitza manualment cap dada; mostra automàticament registres públics de l’Ajuntament de Barcelona (Open Data BCN), Cadastre, ICAEN, Bicing i ICGC, la vigència dels quals depèn exclusivament de cada organisme.',
+    'Avís: aquesta aplicació és independent i no edita ni actualitza manualment cap dada; mostra automàticament registres públics de l’Ajuntament de Barcelona (Open Data BCN i Portal Barcelona Dades), Cadastre, ICAEN, INCASÒL, Bicing i ICGC, la vigència dels quals depèn exclusivament de cada organisme.',
   modalDisclaimerTitle: 'Responsabilitat i vigència de les dades',
   modalDisclaimerBody:
-    'Radar Vivienda BCN és un visor independent i no oficial. Les dades es consulten automàticament dels portals oficials sense intervenció ni edició manual per part de l’autor. Qualsevol desfasament, dada històrica (com el Mapa Estratègic de Soroll) o registre pendent de revisió depèn exclusivament de l’Ajuntament de Barcelona (Open Data BCN), Cadastre, ICAEN, Bicing o l’ICGC. Els noms de carrers i títols d’obres es mostren tal com els publica la font original. Aquest informe és orientatiu i no substitueix una verificació registral o administrativa.',
+    'Radar Vivienda BCN és un visor independent i no oficial. Les dades es consulten automàticament dels portals oficials sense intervenció ni edició manual per part de l’autor. Qualsevol desfasament, dada històrica (com el Mapa Estratègic de Soroll) o registre pendent de revisió depèn exclusivament de l’Ajuntament de Barcelona (Open Data BCN i Portal Barcelona Dades), Cadastre, ICAEN, INCASÒL, Bicing o l’ICGC. Els noms de carrers i títols d’obres es mostren tal com els publica la font original. Aquest informe és orientatiu i no substitueix una verificació registral o administrativa.',
   reportDisclaimer:
-    'Dades obtingudes automàticament de l’Ajuntament de Barcelona (Open Data BCN), Cadastre, ICAEN, Bicing i ICGC. Aquesta aplicació no edita ni actualitza manualment els registres; si detectes dades desactualitzades, la seva correcció depèn exclusivament de la font oficial indicada a cada bloc.'
+    'Dades obtingudes automàticament de l’Ajuntament de Barcelona (Open Data BCN i Portal Barcelona Dades), Cadastre, ICAEN, INCASÒL, Bicing i ICGC. Aquesta aplicació no edita ni actualitza manualment els registres; si detectes dades desactualitzades, la seva correcció depèn exclusivament de la font oficial indicada a cada bloc.'
 };

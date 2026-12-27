@@ -1,5 +1,6 @@
 import { evaluateCatastro } from './catastro.js';
 import { evaluateEnergyCertificates } from './energy.js';
+import { evaluateRentPrice, resolveNearestNeighborhood, type RentDataset } from './rent.js';
 import { evaluateEssentialServices } from './services.js';
 import {
   evaluateAirQuality,
@@ -34,9 +35,18 @@ export interface RadiografiaInput {
   noiseTerraces: DatasetEnvelope<NoiseTerracesDataset>;
   catastro: DatasetEnvelope<CatastroBuilding>;
   energy: DatasetEnvelope<EnergyCertificateRecord[]>;
+  rent: DatasetEnvelope<RentDataset>;
   services: DatasetEnvelope<EssentialServicesDataset>;
   sourceMeta: Record<
-    'huts' | 'obras' | 'airQuality' | 'bicing' | 'noiseTerraces' | 'catastro' | 'services' | 'energy',
+    | 'huts'
+    | 'obras'
+    | 'airQuality'
+    | 'bicing'
+    | 'noiseTerraces'
+    | 'catastro'
+    | 'services'
+    | 'energy'
+    | 'rent',
     {
       publisher: string;
       datasetUrl: string;
@@ -125,6 +135,15 @@ export function computeRadiografia(input: RadiografiaInput): RadiografiaResult {
     huts.status,
     referenceYear
   );
+  const nearestTerritory = resolveNearestNeighborhood(input.point, {
+    huts: input.huts.data,
+    obras: input.obras.data,
+    terraces: input.noiseTerraces.data?.terraces ?? null
+  });
+  const targetTerritory = {
+    neighborhood: nearestTerritory.neighborhood ?? huts.neighborhoodName,
+    district: nearestTerritory.district ?? huts.districtName
+  };
   const partial: Omit<RadiografiaResult, 'summary'> = {
     query: input.point,
     generatedAt: input.generatedAt,
@@ -140,6 +159,7 @@ export function computeRadiografia(input: RadiografiaInput): RadiografiaResult {
       input.generatedAt,
       input.sourceMeta.energy.datasetUrl
     ),
+    rent: evaluateRentPrice(input.rent, targetTerritory, input.sourceMeta.rent.datasetUrl),
     services: evaluateEssentialServices(input.point, input.services),
     sources: [
       buildSourceAttribution('huts', input.huts, input.sourceMeta.huts),
@@ -149,6 +169,7 @@ export function computeRadiografia(input: RadiografiaInput): RadiografiaResult {
       buildSourceAttribution('noiseTerraces', input.noiseTerraces, input.sourceMeta.noiseTerraces),
       buildSourceAttribution('catastro', input.catastro, input.sourceMeta.catastro),
       buildSourceAttribution('energy', input.energy, input.sourceMeta.energy),
+      buildSourceAttribution('rent', input.rent, input.sourceMeta.rent),
       buildSourceAttribution('services', input.services, input.sourceMeta.services)
     ]
   };

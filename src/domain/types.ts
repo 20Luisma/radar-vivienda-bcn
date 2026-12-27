@@ -1,3 +1,14 @@
+import type { RentEvaluation } from './rent.js';
+
+export type {
+  RentDataset,
+  RentEvaluation,
+  RentPriceBand,
+  RentScope,
+  RentTerritorySnapshot,
+  RentTerritoryType
+} from './rent.js';
+
 export interface Coordinates {
   lat: number;
   lng: number;
@@ -250,7 +261,8 @@ export interface SourceAttribution {
     | 'noiseTerraces'
     | 'catastro'
     | 'services'
-    | 'energy';
+    | 'energy'
+    | 'rent';
   status: LayerStatus;
   fetchedAt: string | null;
   publisher: string;
@@ -374,6 +386,7 @@ export interface RadiografiaResult {
     expiresDate: string | null;
     datasetUrl: string;
   };
+  rent: RentEvaluation;
   services: {
     status: LayerStatus;
     accessLevel: 'excellent' | 'good' | 'moderate' | 'unavailable';

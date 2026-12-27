@@ -50,7 +50,8 @@ export function decodeTextBuffer(bytes: Uint8Array): string {
 export async function fetchText(
   url: string,
   timeoutMs: number,
-  fetchImpl: FetchImpl = globalThis.fetch
+  fetchImpl: FetchImpl = globalThis.fetch,
+  extraHeaders?: Record<string, string>
 ): Promise<string> {
   return runWithHostQueue(url, async () => {
     let lastError: Error | null = null;
@@ -59,7 +60,8 @@ export async function fetchText(
         method: 'GET',
         headers: {
           Accept: 'application/json, text/csv, text/plain, */*',
-          'User-Agent': 'radar-vivienda-bcn/1.0'
+          'User-Agent': 'radar-vivienda-bcn/1.0',
+          ...extraHeaders
         },
         signal: AbortSignal.timeout(timeoutMs)
       });
@@ -86,8 +88,9 @@ export async function fetchText(
 export async function fetchJson<T>(
   url: string,
   timeoutMs: number,
-  fetchImpl: FetchImpl = globalThis.fetch
+  fetchImpl: FetchImpl = globalThis.fetch,
+  extraHeaders?: Record<string, string>
 ): Promise<T> {
-  const text = await fetchText(url, timeoutMs, fetchImpl);
+  const text = await fetchText(url, timeoutMs, fetchImpl, extraHeaders);
   return JSON.parse(text) as T;
 }

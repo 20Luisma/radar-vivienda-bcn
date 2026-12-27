@@ -17,7 +17,8 @@ test.describe('Radar Vivienda BCN E2E', () => {
     await expect(page.locator('html')).toHaveAttribute('lang', 'es');
     await expect(page.getByRole('heading', { name: 'Radiografía antes de firmar' })).toBeVisible();
     await expect(page.getByRole('heading', { name: 'Próximamente · Roadmap abierto' })).toBeVisible();
-    await expect(page.locator('.empty-roadmap')).toContainText('Incasòl');
+    await expect(page.locator('.empty-pillars')).toContainText('Incasòl');
+    await expect(page.locator('.empty-roadmap')).not.toContainText('Incasòl');
 
     await page.locator('[data-preset="eixample"]').click();
     await expect(page.locator('#empty-state')).toBeHidden();
@@ -60,7 +61,12 @@ test.describe('Radar Vivienda BCN E2E', () => {
     await hutsLegendToggle.click();
     await expect(hutsLegendToggle).toHaveAttribute('aria-pressed', 'true');
     await expect(page.locator('#map .radar-pin-hut').first()).toBeVisible();
-    await expect(page.locator('#report-content article.info-card')).toHaveCount(9);
+    await expect(page.locator('#report-content article.info-card')).toHaveCount(10);
+    await expect(page.getByRole('heading', { name: 'Precio medio del alquiler (Incasòl)' })).toBeVisible();
+    await expect(page.getByText(/1\.?365,40 €\/mes/)).toBeVisible();
+    await expect(page.getByText('18,85 €/m²')).toBeVisible();
+    await expect(page.getByText('312')).toBeVisible();
+    await expect(page.getByText(/2T 2026/)).toBeVisible();
     await expect(page.getByRole('heading', { name: 'Eficiencia energética (ICAEN)' })).toBeVisible();
     await expect(page.getByText('Certificado de edificio completo', { exact: true })).toBeVisible();
     await expect(page.getByText('176.4 kWh/m²·a')).toBeVisible();
@@ -122,6 +128,7 @@ test.describe('Radar Vivienda BCN E2E', () => {
     await expect(modal.locator('a[href*="sanitat-hospitals-atencio-primaria"]')).toBeVisible();
     await expect(modal.locator('a[href*="culturailleure-parcsjardins"]')).toBeVisible();
     await expect(modal.locator('a[href*="j6ii-t3w2"]')).toBeVisible();
+    await expect(modal.locator('a[href*="estadistiques/b37xv8wcjh"]')).toBeVisible();
     const closeBtn = page.locator('#btn-close-modal');
     await expect(closeBtn).toBeInViewport();
     await closeBtn.click();

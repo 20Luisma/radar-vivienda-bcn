@@ -139,11 +139,19 @@ describe('MCP JSON-RPC handler', () => {
     if (compare.kind === 'response') {
       const res = compare.body['result'] as {
         isError: boolean;
-        structuredContent: { comparison: { a: { yearBuilt: number }; b: { yearBuilt: number } } };
+        structuredContent: {
+          comparison: {
+            a: { yearBuilt: number; rentMonthlyEur: number; rentEurPerM2: number };
+            b: { yearBuilt: number; rentMonthlyEur: number; rentEurPerM2: number };
+          };
+        };
       };
       expect(res.isError).toBe(false);
       expect(res.structuredContent.comparison.a.yearBuilt).toBe(1924);
       expect(res.structuredContent.comparison.b.yearBuilt).toBe(1924);
+      expect(res.structuredContent.comparison.a.rentMonthlyEur).toBe(1365.4);
+      expect(res.structuredContent.comparison.a.rentEurPerM2).toBe(18.85);
+      expect(res.structuredContent.comparison.b.rentMonthlyEur).toBe(1042.1);
     }
 
     // Error cases

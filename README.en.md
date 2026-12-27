@@ -7,7 +7,7 @@
 [![Glama MCP](https://img.shields.io/badge/Glama%20MCP-verified-10B981)](https://glama.ai/mcp/connectors/io.github.20Luisma/radar-vivienda-bcn)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
-Public, open-source, zero-cost web application (**no mandatory accounts, no paid API keys**) providing an **objective street-by-street urban report before renting or buying housing in Barcelona**, combining live official datasets from **Open Data BCN** (Barcelona City Council), the **Spanish Cadastre**, **ICAEN** (Generalitat de Catalunya), **Bicing (GBFS)**, and **ICGC Catalunya**.
+Public, open-source, zero-cost web application (**no mandatory accounts, no paid API keys**) providing an **objective street-by-street urban report before renting or buying housing in Barcelona**, combining live official datasets from **Open Data BCN** and **Portal Barcelona Dades** (Barcelona City Council), the **Spanish Cadastre**, **ICAEN** and **INCASÒL** (Generalitat de Catalunya), **Bicing (GBFS)**, and **ICGC Catalunya**.
 
 > **Live demo (HTTPS):** https://viviendabcn.creawebes.com
 
@@ -15,14 +15,15 @@ Public, open-source, zero-cost web application (**no mandatory accounts, no paid
 
 1. **Building profile (Cadastre):** official cadastral reference linking to the Spanish Cadastre portal, year built and indicative Catalonia ITE notice (`≥ 45 years`), residential/commercial unit counts, average area, and **estimated HUT share over building residences**.
 2. **Official energy efficiency (ICAEN):** registered certificates linked by 14-char cadastral parcel (`A–G`), strictly distinguishing **whole-building certificate** (primary energy `kWh/m²·a`, CO₂ emissions `kg CO₂/m²·a`, heating/cooling demand, insulation/windows vs CTE reference, and RD 390/2021 validity), **no building certificate** (real per-letter distribution and observed min–max range of individual certificates, without computing averages), and **not found** (never inferring ratings).
-3. **Licensed tourist apartments (HUTs):** exact count in the building (`≤ 18 m`), within `100 m`, licensed tourist beds, and neighborhood total.
-4. **Active public-space construction works:** ongoing works (`En execució` / `Aturada`) within `150 m` and `300 m`, scope, status, and estimated completion date.
-5. **Real-time air quality:** nearest official monitoring station with hourly readings for `NO₂`, `PM₁₀`, `PM₂.₅`, and `O₃`.
-6. **Live Bicing bike-sharing availability:** active stations within `250 m`, mechanical/electric bikes, and free docks.
-7. **Walking-distance essential services:** daily public transit (Metro, FGC, Rodalies, Tram), public primary/urgent health care centers (**CAP / CUAP**), and nearby parks/gardens with distance and walking time (toggleable independently from the map bar).
-8. **Acoustic environment (urban noise):** day, night, Lden index, and nightlife bands from Barcelona's Strategic Noise Map.
-9. **Street terraces (`≤ 75 m`):** licensed terrace count, tables, and chairs displayed in a dedicated card.
-10. **Printable report (`@media print`):** clean browser-to-PDF export tailored for homebuyers, tenants, and real-estate advisors.
+3. **Official average rent by neighborhood (Incasòl / Generalitat):** average monthly rent (`€/mes`), price per area (`€/m²`), year-over-year variation, signed contracts, and comparison against Barcelona's citywide average from **INCASÒL** rental deposit records (published via Portal Barcelona Dades, CC BY 4.0). Small neighborhoods without data in the latest quarter show their latest real published quarter (with explicit district/city fallback when applicable).
+4. **Licensed tourist apartments (HUTs):** exact count in the building (normalized street address match with same-side parity and `≤ 18 m` fallback), within `100 m`, licensed tourist beds, and neighborhood total.
+5. **Active public-space construction works:** ongoing works (`En execució` / `Aturada`) within `150 m` and `300 m`, scope, status, and estimated completion date.
+6. **Real-time air quality:** nearest official monitoring station with hourly readings for `NO₂`, `PM₁₀`, `PM₂.₅`, and `O₃`.
+7. **Live Bicing bike-sharing availability:** active stations within `250 m`, mechanical/electric bikes, and free docks.
+8. **Walking-distance essential services:** daily public transit (Metro, FGC, Rodalies, Tram), public primary/urgent health care centers (**CAP / CUAP**), and nearby parks/gardens with distance and walking time (toggleable independently from the map bar).
+9. **Acoustic environment (urban noise):** day, night, Lden index, and nightlife bands from Barcelona's Strategic Noise Map.
+10. **Street terraces (`≤ 75 m`):** licensed terrace count, tables, and chairs displayed in a dedicated card.
+11. **Printable report (`@media print`):** clean browser-to-PDF export tailored for homebuyers, tenants, and real-estate advisors.
 
 ## Quick local run (Mac / Linux)
 
@@ -60,7 +61,7 @@ OFFLINE_FIXTURES=true npm start
 
 - `GET /api/health` — Service health and runtime mode (`live` or `fixtures`).
 - `GET /api/search?q=<address>` — Address autocomplete strictly filtered to Barcelona municipality (ICGC).
-- `GET /api/radiografia?lat=<lat>&lng=<lng>` — Full JSON report across all 8 official layers, traffic-light summaries, and source attribution.
+- `GET /api/radiografia?lat=<lat>&lng=<lng>` — Full JSON report across all 9 official layers, traffic-light summaries, and source attribution.
 - `GET / POST /mcp` — Public, stateless, zero-auth **Model Context Protocol (MCP)** server (*Streamable HTTP*).
 
 ## Public MCP server (`/mcp` & `stdio`)
@@ -99,7 +100,7 @@ flowchart LR
   APP["Application (RadiografiaService · Promise.allSettled)"]
   DOM["Pure Domain (Haversine · UTM 31N to WGS84 · CSV)"]
   INF["Infrastructure (Queue + Retry 429/503 · Disk Cache)"]
-  SRC["Official Sources (Cadastre · Open Data BCN · Bicing GBFS · ICGC)"]
+  SRC["Official Sources (Cadastre · ICAEN · INCASÒL · Open Data BCN · Bicing · ICGC)"]
 
   WEB --> INT
   MCP --> INT
@@ -135,6 +136,9 @@ flowchart LR
 - [ICGC Catalunya — Official geocoder](https://www.icgc.cat/)
 - [Spanish Cadastre (Sede Electrónica del Catastro)](https://www.sedecatastro.gob.es/)
 - [ICAEN — Generalitat de Catalunya (Energy efficiency certificates)](https://analisi.transparenciacatalunya.cat/d/j6ii-t3w2)
+- [INCASÒL / Portal Barcelona Dades — Average monthly rent (€)](https://portaldades.ajuntament.barcelona.cat/ca/estadistiques/b37xv8wcjh)
+- [INCASÒL / Portal Barcelona Dades — Average rent per area (€/m²)](https://portaldades.ajuntament.barcelona.cat/ca/estadistiques/5ibudgqbrb)
+- [INCASÒL / Portal Barcelona Dades — New rental contracts](https://portaldades.ajuntament.barcelona.cat/ca/estadistiques/7i0g4usm60)
 
 ## Data ownership & freshness disclaimer
 
