@@ -31,6 +31,15 @@ describe('infrastructure/geocoderClient', () => {
         lng: 0
       },
       {
+        muniCode: '08019',
+        muni: 'Barcelona',
+        type: 'toponimo',
+        address: 'PODOLOGIA TRAVESSERA, Barcelona',
+        postalCode: '08012',
+        lat: 41.39927,
+        lng: 2.15443
+      },
+      {
         muniCode: '28079',
         muni: 'Madrid',
         type: 'portal',

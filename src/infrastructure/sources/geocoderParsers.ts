@@ -20,6 +20,7 @@ export interface IcgcFeatureCollection {
 interface CartociudadCandidate {
   muniCode?: string;
   muni?: string;
+  type?: string;
   address?: string;
   postalCode?: string | null;
   lat?: number;
@@ -112,11 +113,12 @@ export function parseCartociudadResults(payload: unknown): SearchSuggestion[] {
 
   for (const raw of payload) {
     const item = raw as CartociudadCandidate;
+    const isPortal = cleanText(item.type).toLowerCase() === 'portal';
     const isBcn =
       item.muniCode === '08019' || cleanText(item.muni).toLowerCase() === 'barcelona';
     const lat = Number(item.lat);
     const lng = Number(item.lng);
-    if (!isBcn || lat === 0 || lng === 0 || !isInsideBarcelona(lat, lng)) {
+    if (!isPortal || !isBcn || lat === 0 || lng === 0 || !isInsideBarcelona(lat, lng)) {
       continue;
     }
     const label = cleanText(item.address);
