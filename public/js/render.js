@@ -21,10 +21,25 @@ function createMetric(value, label) {
   return box;
 }
 
-function createCard(title, badgeText, lightClass) {
-  const card = el('article', 'info-card');
+function isNewFeatureActive(untilDate) {
+  if (!untilDate) {
+    return false;
+  }
+  return new Date().toISOString().slice(0, 10) <= untilDate;
+}
+
+function createCard(title, badgeText, lightClass, options = {}) {
+  const showNew = Boolean(options.newBadge && isNewFeatureActive(options.newUntil));
+  const card = el('article', showNew ? 'info-card is-new-feature' : 'info-card');
   const head = el('div', 'card-head');
-  head.appendChild(el('h3', '', title));
+  if (showNew) {
+    const titleGroup = el('div', 'card-title-group');
+    titleGroup.appendChild(el('h3', '', title));
+    titleGroup.appendChild(el('span', 'badge-new', options.newBadge));
+    head.appendChild(titleGroup);
+  } else {
+    head.appendChild(el('h3', '', title));
+  }
   head.appendChild(el('span', `badge light-${lightClass}`, badgeText));
   card.appendChild(head);
   return card;

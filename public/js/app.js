@@ -262,11 +262,22 @@ async function fetchSuggestions(query) {
   return Array.isArray(payload.suggestions) ? payload.suggestions : [];
 }
 
+function hideExpiredNewBadges() {
+  const today = new Date().toISOString().slice(0, 10);
+  for (const badge of document.querySelectorAll('[data-new-until]')) {
+    const until = badge.getAttribute('data-new-until');
+    if (until && today > until) {
+      badge.hidden = true;
+    }
+  }
+}
+
 function setLanguage(lang) {
   state.lang = lang === 'es' ? 'es' : 'ca';
   els.langCa.setAttribute('aria-pressed', state.lang === 'ca' ? 'true' : 'false');
   els.langEs.setAttribute('aria-pressed', state.lang === 'es' ? 'true' : 'false');
   applyStaticTranslations(state.lang);
+  hideExpiredNewBadges();
   if (state.lastData) {
     renderRadiografia(
       els.reportContent,

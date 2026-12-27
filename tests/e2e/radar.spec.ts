@@ -18,6 +18,8 @@ test.describe('Radar Vivienda BCN E2E', () => {
     await expect(page.getByRole('heading', { name: 'Radiografía antes de firmar' })).toBeVisible();
     await expect(page.getByRole('heading', { name: 'Próximamente · Roadmap abierto' })).toBeVisible();
     await expect(page.locator('.empty-pillars')).toContainText('Incasòl');
+    await expect(page.locator('.empty-pillars .badge-new')).toHaveCount(2);
+    await expect(page.locator('.empty-pillars .badge-new').first()).toHaveText('Novedad');
     await expect(page.locator('.empty-roadmap')).not.toContainText('Incasòl');
 
     await page.locator('[data-preset="eixample"]').click();
@@ -62,6 +64,8 @@ test.describe('Radar Vivienda BCN E2E', () => {
     await expect(hutsLegendToggle).toHaveAttribute('aria-pressed', 'true');
     await expect(page.locator('#map .radar-pin-hut').first()).toBeVisible();
     await expect(page.locator('#report-content article.info-card')).toHaveCount(10);
+    await expect(page.locator('#report-content article.info-card.is-new-feature')).toHaveCount(2);
+    await expect(page.locator('#report-content .badge-new').first()).toHaveText('Novedad');
     await expect(page.getByRole('heading', { name: 'Precio medio del alquiler (Incasòl)' })).toBeVisible();
     await expect(page.getByText(/1\.?365,40 €\/mes/)).toBeVisible();
     await expect(page.getByText('18,85 €/m²')).toBeVisible();

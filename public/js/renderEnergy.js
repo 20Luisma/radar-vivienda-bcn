@@ -120,7 +120,10 @@ export function renderEnergyCard(data, source, lang, helpers) {
   const e = data.energy;
   const scope = e?.scope || 'unavailable';
   const badgeText = DICTIONARIES[lang].energyScopes?.[scope] || scope;
-  const card = createCard(t(lang, 'cardEnergyTitle'), badgeText, scopeBadgeLight(scope));
+  const card = createCard(t(lang, 'cardEnergyTitle'), badgeText, scopeBadgeLight(scope), {
+    newBadge: t(lang, 'newBadge'),
+    newUntil: '2027-01-31'
+  });
 
   if (e && scope === 'not_found') {
     card.appendChild(el('p', 'energy-empty-note', t(lang, 'energyNotFoundText')));

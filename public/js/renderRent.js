@@ -69,7 +69,10 @@ export function renderRentCard(data, source, lang, helpers) {
   const band = r?.priceBand || 'unavailable';
   const dict = DICTIONARIES[lang];
   const badgeText = dict.rentBands?.[band] || band;
-  const card = createCard(t(lang, 'cardRentTitle'), badgeText, bandLight(band));
+  const card = createCard(t(lang, 'cardRentTitle'), badgeText, bandLight(band), {
+    newBadge: t(lang, 'newBadge'),
+    newUntil: '2027-01-31'
+  });
 
   if (!r || scope === 'unavailable') {
     card.appendChild(el('p', 'rent-note', t(lang, 'rentUnavailableText')));
