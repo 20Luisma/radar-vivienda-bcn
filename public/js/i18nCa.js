@@ -17,6 +17,7 @@ export const CA_DICT = {
   pillarCatastro: 'Fitxa de l’edifici (Cadastre): any de construcció, habitatges i ITE',
   pillarEnergy: 'Eficiència energètica oficial (ICAEN): etiqueta A–G, consum i emissions',
   pillarRent: 'Preu mitjà oficial del lloguer per barri (Incasòl / Generalitat)',
+  newBadge: 'Novetat',
   pillarObras: 'Obres actives a 150 m i 300 m amb data prevista de fi',
   pillarAir: 'Qualitat de l’aire oficial (NO₂, PM₁₀, PM₂.₅ i O₃)',
   pillarBicing: 'Estacions Bicing en un radi de 250 m',

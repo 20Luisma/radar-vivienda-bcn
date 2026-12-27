@@ -5,7 +5,8 @@
 .modal-backdrop,
 .skip-link,
 .card-map-toggle,
-.report-share-actions {
+.report-share-actions,
+.badge-new {
   display: none !important;
 }
 
@@ -38,11 +39,13 @@ body {
 }
 
 .info-card,
+.info-card.is-new-feature,
 .report-header-card,
 .report-disclaimer {
   box-shadow: none;
   break-inside: avoid;
   border-color: #cbd5e1;
+  border-left-width: 1px;
 }
 
 .cards-grid {

@@ -53,3 +53,35 @@
 .rent-dataset-link:hover {
   color: var(--brand-primary-hover);
 }
+
+.info-card.is-new-feature {
+  border-left: 3px solid var(--brand-primary);
+}
+
+.card-title-group {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.badge-new {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 7px;
+  border-radius: 999px;
+  border: 1px solid var(--border-subtle);
+  background: var(--bg-subtle);
+  color: var(--brand-primary);
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.empty-pillars .badge-new {
+  margin-left: 6px;
+  vertical-align: middle;
+}
