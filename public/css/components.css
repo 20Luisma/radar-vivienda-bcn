@@ -197,6 +197,10 @@
   margin: 0;
 }
 
+.site-footer .footer-links {
+  margin-top: 6px;
+}
+
 .site-footer .footer-disclaimer {
   margin: 4px auto 0;
   font-size: 0.74rem;
