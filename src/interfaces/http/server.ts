@@ -152,7 +152,13 @@ export function createHttpServer(options: HttpServerOptions): Server {
     const method = req.method ?? 'GET';
 
     try {
-      const url = new URL(req.url ?? '/', `http://${req.headers.host ?? '127.0.0.1'}`);
+      let url: URL;
+      try {
+        url = new URL(req.url ?? '/', 'http://127.0.0.1');
+      } catch {
+        sendJson(res, 400, { error: 'invalid_url', message: 'URL de solicitud no válida.' }, method);
+        return;
+      }
       if (url.pathname === '/mcp' || url.pathname === '/mcp/') {
         await handleMcpHttpRequest(req, res, options.service, rateLimiter);
         return;
