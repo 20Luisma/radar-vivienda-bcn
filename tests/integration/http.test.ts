@@ -1,3 +1,4 @@
+import http from 'node:http';
 import type { AddressInfo } from 'node:net';
 import path from 'node:path';
 import { afterEach, describe, expect, it } from 'vitest';
@@ -219,5 +220,33 @@ describe('HTTP API and security integration', () => {
     expect(callRes.status).toBe(200);
     const callBody = (await callRes.json()) as { result: { isError: boolean } };
     expect(callBody.result.isError).toBe(false);
+  });
+
+  it('returns 400 on malformed raw URLs and ignores invalid Host headers', async () => {
+    const baseUrl = await startTestServer(new FixtureDataProvider());
+    const port = Number(new URL(baseUrl).port);
+
+    const badUrlStatus = await new Promise<number>((resolveStatus, reject) => {
+      const req = http.request({ host: '127.0.0.1', port, method: 'GET', path: '//[' }, (res) => {
+        res.resume();
+        res.on('end', () => resolveStatus(res.statusCode ?? 0));
+      });
+      req.on('error', reject);
+      req.end();
+    });
+    expect(badUrlStatus).toBe(400);
+
+    const badHostStatus = await new Promise<number>((resolveStatus, reject) => {
+      const req = http.request(
+        { host: '127.0.0.1', port, method: 'GET', path: '/api/health', headers: { Host: 'bad host:99999' } },
+        (res) => {
+          res.resume();
+          res.on('end', () => resolveStatus(res.statusCode ?? 0));
+        }
+      );
+      req.on('error', reject);
+      req.end();
+    });
+    expect(badHostStatus).toBe(200);
   });
 });
