@@ -144,6 +144,29 @@ describe('HTTP API and security integration', () => {
     expect(third.headers.get('retry-after')).toBeTruthy();
   });
 
+  it('prevents rate-limit bypass via spoofed first X-Forwarded-For hop', async () => {
+    const baseUrl = await startTestServer(new FixtureDataProvider(), 2);
+    const r1 = await fetch(`${baseUrl}/api/search?q=Balmes`, {
+      headers: { 'X-Forwarded-For': '192.0.2.1, 198.51.100.10' }
+    });
+    const r2 = await fetch(`${baseUrl}/api/search?q=Balmes`, {
+      headers: { 'X-Forwarded-For': '192.0.2.2, 198.51.100.10' }
+    });
+    const r3 = await fetch(`${baseUrl}/api/search?q=Balmes`, {
+      headers: { 'X-Forwarded-For': '192.0.2.3, 198.51.100.10' }
+    });
+    const realIp = await fetch(`${baseUrl}/api/search?q=Balmes`, {
+      headers: {
+        'X-Real-IP': '203.0.113.50',
+        'X-Forwarded-For': '192.0.2.4, 198.51.100.10'
+      }
+    });
+    expect(r1.status).toBe(200);
+    expect(r2.status).toBe(200);
+    expect(r3.status).toBe(429);
+    expect(realIp.status).toBe(200);
+  });
+
   it('serves stateless MCP endpoint (/mcp) with CORS, discovery, JSON-RPC and limits', async () => {
     const baseUrl = await startTestServer(new FixtureDataProvider(), 20);
 

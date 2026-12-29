@@ -18,3 +18,5 @@ test-results/
 # Sistema operativo
 .DS_Store
 Thumbs.db
+MEMORY.md
+memory_backups/

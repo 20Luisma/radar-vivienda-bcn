@@ -23,13 +23,32 @@ export function applySecurityHeaders(res: ServerResponse): void {
   res.setHeader('Content-Security-Policy', CSP_POLICY);
 }
 
-/** Extracts client IP without trusting malformed proxy chains blindly. */
+function readHeaderValue(req: IncomingMessage, name: string): string {
+  const raw = req.headers[name];
+  const value = Array.isArray(raw) ? raw[0] : raw;
+  return typeof value === 'string' ? value.trim() : '';
+}
+
+/**
+ * Extracts client IP safely behind a reverse proxy.
+ * Prefers `X-Real-IP` and falls back to the last entry of `X-Forwarded-For`
+ * (appended by the trusted proxy), never the client-spoofable first entry.
+ */
 export function getClientIp(req: IncomingMessage): string {
+  const realIp = readHeaderValue(req, 'x-real-ip');
+  if (realIp.length > 0) {
+    return realIp;
+  }
   const forwarded = req.headers['x-forwarded-for'];
-  if (typeof forwarded === 'string' && forwarded.trim().length > 0) {
-    const first = forwarded.split(',')[0]?.trim();
-    if (first) {
-      return first;
+  const rawList = Array.isArray(forwarded) ? forwarded.join(',') : forwarded;
+  if (typeof rawList === 'string' && rawList.length > 0) {
+    const hops = rawList
+      .split(',')
+      .map((part) => part.trim())
+      .filter((part) => part.length > 0);
+    const lastHop = hops[hops.length - 1];
+    if (lastHop) {
+      return lastHop;
     }
   }
   return req.socket.remoteAddress ?? 'unknown';

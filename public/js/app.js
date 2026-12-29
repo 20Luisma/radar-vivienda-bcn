@@ -1,3 +1,4 @@
+import { trapModalTabKey } from './focusTrap.js';
 import { applyStaticTranslations, t } from './i18n.js';
 import { initRadarMap } from './map.js';
 import { renderRadiografia, renderSourcesModalBody } from './render.js';
@@ -394,9 +395,9 @@ document.addEventListener('click', (event) => {
   }
 });
 document.addEventListener('keydown', (event) => {
-  if (event.key === 'Escape' && !els.sourcesModal.hidden) {
-    closeModal();
-  }
+  if (els.sourcesModal.hidden) return;
+  if (event.key === 'Escape') closeModal();
+  else trapModalTabKey(event, els.sourcesModal);
 });
 
 els.btnGeolocate.addEventListener('click', () => {

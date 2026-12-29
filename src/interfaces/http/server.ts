@@ -1,3 +1,4 @@
+import { access } from 'node:fs/promises';
 import { createServer, type IncomingMessage, type Server, type ServerResponse } from 'node:http';
 import path from 'node:path';
 import type { RadiografiaService } from '../../application/radiografiaService.js';
@@ -50,22 +51,41 @@ async function handleApiRoute(
   res: ServerResponse,
   service: RadiografiaService,
   config: AppConfig,
-  rateLimiter: RateLimiter
+  rateLimiter: RateLimiter,
+  staticRoots: StaticRoots
 ): Promise<void> {
   const method = req.method ?? 'GET';
 
   if (url.pathname === '/api/health') {
-    sendJson(
-      res,
-      200,
-      {
-        status: 'ok',
-        service: 'radar-vivienda-bcn',
-        mode: config.offlineFixtures ? 'fixtures' : 'live',
-        timestamp: new Date().toISOString()
-      },
-      method
-    );
+    const uptimeSeconds = Math.round(process.uptime());
+    try {
+      await access(path.join(staticRoots.publicDir, 'index.html'));
+      sendJson(
+        res,
+        200,
+        {
+          status: 'ok',
+          service: 'radar-vivienda-bcn',
+          mode: config.offlineFixtures ? 'fixtures' : 'live',
+          uptimeSeconds,
+          timestamp: new Date().toISOString()
+        },
+        method
+      );
+    } catch {
+      sendJson(
+        res,
+        503,
+        {
+          status: 'degraded',
+          service: 'radar-vivienda-bcn',
+          error: 'public_assets_unavailable',
+          uptimeSeconds,
+          timestamp: new Date().toISOString()
+        },
+        method
+      );
+    }
     return;
   }
 
@@ -144,7 +164,7 @@ export function createHttpServer(options: HttpServerOptions): Server {
       }
 
       if (url.pathname.startsWith('/api/')) {
-        await handleApiRoute(url, req, res, options.service, options.config, rateLimiter);
+        await handleApiRoute(url, req, res, options.service, options.config, rateLimiter, staticRoots);
         return;
       }
 
