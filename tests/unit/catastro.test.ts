@@ -273,4 +273,133 @@ describe('catastro domain and client', () => {
     expect(unavailRes.status).toBe('unavailable');
     expect(unavailRes.data).toBeNull();
   });
+
+  it('decouples slow DNPRC to background, returns parcel metadata without caching partial, and caches full building', async () => {
+    const dir = await makeTempDir();
+    const cache = new DiskCacheStore(dir);
+    const logger = new ErrorLogger(dir);
+    const point = { lat: 41.3929, lng: 2.1513 };
+
+    const coordResp = {
+      Consulta_RCCOOR_DistanciaResult: {
+        control: { cuerr: 0 },
+        coordenadas_distancias: {
+          coordd: {
+            lpcd: [
+              {
+                pc: { pc1: '9129617', pc2: 'DF2892G' },
+                ldt: 'CL MUNTANER 196 BARCELONA (BARCELONA)',
+                dis: '0'
+              }
+            ]
+          }
+        }
+      }
+    };
+    const dnprcResp = {
+      consulta_dnprcResult: {
+        control: { cuerr: 0 },
+        lrcdnp: {
+          rcdnp: Array.from({ length: 245 }, () => ({
+            debi: { luso: 'Residencial', sfc: '90', ant: '1981' }
+          }))
+        }
+      }
+    };
+
+    let dnprcCalls = 0;
+    const firstStart = Date.now();
+    const first = await fetchCatastroBuilding({
+      point,
+      cache,
+      logger,
+      ttlSec: 3600,
+      timeoutMs: 2000,
+      dnprcWaitMs: 30,
+      dnprcBackgroundTimeoutMs: 2000,
+      fetchImpl: async (url) => {
+        if (String(url).includes('Consulta_DNPRC')) {
+          dnprcCalls += 1;
+          await new Promise((resolve) => setTimeout(resolve, 180));
+          return new Response(JSON.stringify(dnprcResp), { status: 200 });
+        }
+        return new Response(JSON.stringify(coordResp), { status: 200 });
+      }
+    });
+    const firstElapsed = Date.now() - firstStart;
+
+    expect(firstElapsed).toBeLessThan(150);
+    expect(first.status).toBe('stale');
+    expect(first.data?.cadastralRef).toBe('9129617DF2892G');
+    expect(first.data?.sedeUrl).toContain('9129617');
+    expect(first.data?.yearBuilt).toBeNull();
+    expect(first.error).toContain('segundo plano');
+
+    // Wait for background DNPRC completion
+    await new Promise((resolve) => setTimeout(resolve, 240));
+
+    // Second call must hit full disk cache without calling network
+    const second = await fetchCatastroBuilding({
+      point,
+      cache,
+      logger,
+      ttlSec: 3600,
+      timeoutMs: 2000,
+      fetchImpl: async () => {
+        throw new Error('should serve full building from cache');
+      }
+    });
+    expect(second.status).toBe('ok');
+    expect(second.data?.yearBuilt).toBe(1981);
+    expect(second.data?.totalUnits).toBe(245);
+    expect(dnprcCalls).toBe(1);
+  });
+
+  it('preserves RCCOOR parcel metadata without caching partial when DNPRC fails', async () => {
+    const dir = await makeTempDir();
+    const cache = new DiskCacheStore(dir);
+    const logger = new ErrorLogger(dir);
+    const point = { lat: 41.4123, lng: 2.1745 };
+
+    const coordResp = {
+      Consulta_RCCOOR_DistanciaResult: {
+        control: { cuerr: 0 },
+        coordenadas_distancias: {
+          coordd: {
+            lpcd: [
+              {
+                pc: { pc1: '1040501', pc2: 'DF3814A' },
+                ldt: 'CL MARINA 253 BARCELONA (BARCELONA)',
+                dis: '0'
+              }
+            ]
+          }
+        }
+      }
+    };
+
+    const res = await fetchCatastroBuilding({
+      point,
+      cache,
+      logger,
+      ttlSec: 3600,
+      timeoutMs: 2000,
+      dnprcWaitMs: 500,
+      dnprcBackgroundTimeoutMs: 500,
+      fetchImpl: async (url) => {
+        if (String(url).includes('Consulta_DNPRC')) {
+          throw new Error('dnprc upstream failure');
+        }
+        return new Response(JSON.stringify(coordResp), { status: 200 });
+      }
+    });
+
+    expect(res.status).toBe('stale');
+    expect(res.data?.cadastralRef).toBe('1040501DF3814A');
+    expect(res.data?.address).toContain('CL MARINA 253');
+    expect(res.error).toContain('dnprc upstream failure');
+
+    const key = `catastro_v1_${Math.round(point.lat * 10000)}_${Math.round(point.lng * 10000)}`;
+    expect(await cache.read(key)).toBeNull();
+  });
 });
