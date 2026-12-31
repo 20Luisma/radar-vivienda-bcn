@@ -120,4 +120,17 @@ describe('domain/addressMatch', () => {
     expect(farRes.buildingMatchMode).toBe('address');
     expect(farRes.inBuildingCount).toBe(0);
   });
+
+  it('rejects overlapping even and odd ranges in both directions', () => {
+    const firstRange = 'CL BALMES 90-94';
+    const oppositeSide = 'Carrer de Balmes, 91-95';
+    expect(addressesMatchBuilding(firstRange, oppositeSide)).toBe(false);
+    expect(addressesMatchBuilding(oppositeSide, firstRange)).toBe(false);
+    expect(addressesMatchBuilding('CL BALMES 94-90', 'Carrer de Balmes, 95-91')).toBe(false);
+  });
+
+  it('keeps overlapping ranges with a shared portal', () => {
+    expect(addressesMatchBuilding('CL BALMES 92-96', 'Carrer de Balmes, 96-98')).toBe(true);
+    expect(addressesMatchBuilding('CL BALMES 99-103', 'Carrer de Balmes, 101-105')).toBe(true);
+  });
 });

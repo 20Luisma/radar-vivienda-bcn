@@ -67,14 +67,10 @@ function numberRangesMatch(a: NormalizedStreetAddress, b: NormalizedStreetAddres
   if (a.minNum > b.maxNum || b.minNum > a.maxNum) {
     return false;
   }
-  // In Barcelona, same-side building ranges (e.g. 98-100) keep parity.
-  if (a.minNum < a.maxNum && a.minNum % 2 === a.maxNum % 2 && b.minNum === b.maxNum) {
-    return b.minNum % 2 === a.minNum % 2;
-  }
-  if (b.minNum < b.maxNum && b.minNum % 2 === b.maxNum % 2 && a.minNum === a.maxNum) {
-    return a.minNum % 2 === b.minNum % 2;
-  }
-  return true;
+  // Single addresses and same-side ranges have a fixed parity.
+  const aFixed = a.minNum % 2 === a.maxNum % 2;
+  const bFixed = b.minNum % 2 === b.maxNum % 2;
+  return !aFixed || !bFixed || a.minNum % 2 === b.minNum % 2;
 }
 
 /** Returns true when two addresses resolve to the same normalized street and overlapping portal number. */
